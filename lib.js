@@ -109,19 +109,27 @@ const DEFAULT_MEAL = "🍽️";
 const mealName = (c) => (MEAL_CATS.find(([e]) => e === c) || [, ""])[1];
 const SLOTS = [["🍳", "Breakfast"], ["🥪", "Lunch"], ["🍿", "Snack"], ["🍽️", "Dinner"]]; // the meals shown for each day
 const slotOf = (cat) => (cat === "🍳" || cat === "🥪" || cat === "🍿" ? cat : "🍽️"); // sides and desserts sit with dinner
-// Plan entries with a recipe (not Dine out / None) from today through next week: [{ id, wk, day, meal }].
+// Plan entries that need food (a recipe, or a list of items like a snack of Bananas + Graham Crackers; not Dine out / None)
+// from today through next week: [{ id | items, wk, day, meal }].
 function upcomingPlan(data, now = new Date()) {
   const today = now.getDay(), out = [];
   for (const w of [0, 1]) {
     const wk = weekOf(now, w);
-    for (const m of planEntries(data, wk)) if (m.id && !m.special && (w || m.day == null || m.day >= today)) out.push({ ...m, wk });
+    for (const m of planEntries(data, wk)) if ((m.id || m.items?.length) && !m.special && (w || m.day == null || m.day >= today)) out.push({ ...m, wk });
   }
   return out;
 }
-// Names of the upcoming planned meals that use an item (what the grocery list shows it's "for").
+// The food names an entry needs: its items, or its recipe's ingredients.
+const entryNames = (data, m) => m.items || live(data.recipes).find((r) => r.id === m.id)?.ingredients || [];
+// What the grocery list says an item is "for": upcoming recipes that use it, or the meal it was picked for ("🍿 Thu").
 function plannedFor(data, item, now = new Date()) {
-  const ids = new Set(upcomingPlan(data, now).map((m) => m.id));
-  return live(data.recipes).filter((r) => ids.has(r.id) && (r.ingredients || []).some((n) => key(n) === key(item.name))).map((r) => r.name);
+  const uses = (names) => names.some((n) => key(n) === key(item.name)), out = [];
+  for (const m of upcomingPlan(data, now)) {
+    if (!uses(entryNames(data, m))) continue;
+    const label = m.items ? `${m.meal || ""} ${m.day == null ? "" : DAYS[m.day]}`.trim() : live(data.recipes).find((r) => r.id === m.id)?.name;
+    if (label && !out.includes(label)) out.push(label);
+  }
+  return out;
 }
 const CUISINES = [["🥢", "Asian"], ["🫒", "Mediterranean"], ["🍛", "Indian"], ["🌮", "Mexican"], ["🍝", "Italian"],
   ["🧆", "Middle Eastern"], ["🍔", "American"], ["🍲", "Other"]];
@@ -197,4 +205,4 @@ function merge(a, b, now = Date.now()) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, upcomingPlan, plannedFor, CATS, catName, catOf, key, closeItem, suggestItems, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };
+if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, upcomingPlan, plannedFor, entryNames, CATS, catName, catOf, key, closeItem, suggestItems, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };

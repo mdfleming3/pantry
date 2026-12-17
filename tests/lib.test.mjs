@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { upcomingPlan, plannedFor, tagsIn, usedIn, nextStatus, catName, findItem, closeItem, suggestItems, inSeason, seasonOf, inventoryItems, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
+const { upcomingPlan, plannedFor, entryNames, tagsIn, usedIn, nextStatus, catName, findItem, closeItem, suggestItems, inSeason, seasonOf, inventoryItems, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
 
 assert.equal(nextStatus("have"), "low");
 assert.equal(nextStatus("low"), "out");
@@ -115,3 +115,9 @@ const plans = { ...EMPTY(), recipes: [{ id: "a", name: "Tacos", ingredients: ["T
 assert.deepEqual(upcomingPlan(plans, thu).map((m) => `${m.wk}:${m.id}`), ["2026-12-13:a", "2026-12-20:b"]); // Monday's soup is past
 assert.deepEqual(plannedFor(plans, { name: "salsa" }, thu), ["Tacos"]);
 assert.deepEqual(plannedFor(plans, { name: "Cheese" }, thu), []);
+
+// items as a meal: they count as planned food, labelled by meal and day
+const snacks = { ...plans, weeks: { ...plans.weeks, "2026-12-20": { meals: [{ items: ["Bananas", "Graham Crackers"], day: 2, meal: "🍿" }] } } };
+assert.deepEqual(plannedFor(snacks, { name: "Banana" }, thu), ["🍿 Tue"]);
+assert.deepEqual(entryNames(snacks, { items: ["Apples"] }), ["Apples"]);
+assert.deepEqual(entryNames(snacks, { id: "a" }), ["Tortillas", "Salsa"]);

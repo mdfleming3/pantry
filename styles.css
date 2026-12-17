@@ -221,3 +221,12 @@ dialog .ing-line .ing-item { flex: 1; width: auto; }
 #rv-days { display: block; }
 .rv-week { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.5rem; }
 .rv-week .muted { flex-basis: 100%; }
+
+/* Items as a meal: chosen items on top, then chips to pick from (dim = not in stock) */
+.pick-quick { flex-wrap: wrap; }
+#items-search { margin-top: 0.6rem !important; }
+#items-chosen { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.7rem 0 0.2rem; border-bottom: 1px solid var(--line); }
+#items-list .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+#items-list .sub { padding-top: 0.8rem; padding-bottom: 0.35rem; }
+.pick-item.need { color: var(--muted); }
+.pick-item.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }

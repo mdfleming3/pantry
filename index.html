@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Pantry">
   <meta name="theme-color" content="#212121">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <nav class="tabs">
@@ -120,6 +120,7 @@
       <button type="button" class="btn chip" id="pick-new">+ New recipe</button>
     </div>
     <div class="pick-quick">
+      <button type="button" class="btn chip" id="pick-items">🍎 Pick items</button>
       <button type="button" class="btn chip" id="pick-out">🍴 Dine out</button>
       <button type="button" class="btn chip" id="pick-none">— None</button>
     </div>
@@ -127,6 +128,20 @@
     <div class="actions">
       <span class="spacer"></span>
       <button type="button" class="btn btn-ghost" id="pick-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="items-dialog">
+    <span tabindex="-1" autofocus class="focus-start"></span>
+    <h2 id="items-title"></h2>
+    <p class="hint">Pick one or more items. Anything you don't have goes on the grocery list.</p>
+    <input id="items-search" type="search" placeholder="Search, or type a new item" autocomplete="off" enterkeyhint="done" aria-label="Search items">
+    <div class="chips" id="items-chosen"></div>
+    <div id="items-list"></div>
+    <div class="actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="items-cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="items-save">Add</button>
     </div>
   </dialog>
 
@@ -145,7 +160,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="lib.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

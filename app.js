@@ -170,7 +170,7 @@ const dayLabel = (day, w = sel.w) => `${DAYS[day]} ${dayDate(day, w).getDate()}`
 function choose(w, day) { sel = { w, day }; localStorage.setItem("pantry.sel", JSON.stringify(sel)); render(); }
 
 // A week's planned meals, each with its recipe (x) and meal slot.
-const weekPlan = (wk, byId) => planEntries(db, wk).map((m, i) => ({ ...m, i, x: byId.get(m.id) })).filter((m) => m.x || SPECIAL[m.special])
+const weekPlan = (wk, byId) => planEntries(db, wk).map((m, i) => ({ ...m, i, x: byId.get(m.id) })).filter((m) => m.x || m.items?.length || SPECIAL[m.special])
   .map((m) => ({ ...m, meal: SLOT_ORDER.includes(m.meal) ? m.meal : m.x ? slotOf(m.x.r.cat) : "🍽️" }));
 
 function renderMeals(root) {
@@ -219,26 +219,93 @@ function addBtn(cls, text, wk, day, meal) {
   b.addEventListener("click", () => pickRecipe(wk, day, meal));
   return b;
 }
-// A planned meal: tap to open the recipe, ✕ to take it off the plan.
+// A planned meal: tap to open the recipe (or change the items), ✕ to take it off the plan.
 function mealCard(m) {
+  const names = m.x ? m.x.r.ingredients : m.items;
   const del = el("button", { type: "button", className: "x", textContent: "✕" });
-  del.setAttribute("aria-label", `Remove ${m.x ? m.x.r.name : SPECIAL[m.special]}`);
-  del.addEventListener("click", () => setPlan(selWeek(), (entries) => entries.splice(m.i, 1), null, m.x?.r));
+  del.setAttribute("aria-label", `Remove ${m.x ? m.x.r.name : m.items ? m.items.join(", ") : SPECIAL[m.special]}`);
+  del.addEventListener("click", () => setPlan(selWeek(), (entries) => entries.splice(m.i, 1), null, names));
+  if (m.items) {
+    const missing = m.items.filter((n) => !inStock(db.items, n));
+    return el("article", { className: "meal-card" }, ...row(m.items.map((n) => findItem(db.items, n)?.name || n).join(" · "),
+      missing.length ? `need ${missing.join(", ")}` : "All in stock", () => pickItems(selWeek(), m.day, m.meal, m)), del);
+  }
   if (!m.x) return el("article", { className: "meal-card special" }, ...row(SPECIAL[m.special], ""), del);
   return el("article", { className: "meal-card" }, ...row(`${m.x.r.cuisine || DEFAULT_CUISINE} ${m.x.r.name}`, stockMeta(m.x), () => viewRecipe(m.x.r)), del);
 }
 
-// Edit one week's plan. Planning a recipe puts its missing ingredients on the grocery list; removing one takes them off.
-function setPlan(wk, fn, recipe, removed) {
+// Edit one week's plan. Planned food that's missing goes on the grocery list; food a removed meal put there comes off.
+function setPlan(wk, fn, addNames, removeNames) {
   change((d) => {
     const entries = planEntries(d, wk);
     fn(entries);
     d.weeks = { ...d.weeks, [wk]: { meals: entries, updated: stamp() } };
-    if (recipe) addMissing(d, recipe.ingredients || [], true);
-    if (removed) releaseMissing(d, removed);
+    if (addNames) addMissing(d, addNames, true);
+    if (removeNames) releaseMissing(d, removeNames);
   });
 }
-const plan = (r, wk, day, meal) => setPlan(wk, (entries) => entries.push({ id: r.id, day, meal }), r);
+const plan = (r, wk, day, meal) => setPlan(wk, (entries) => entries.push({ id: r.id, day, meal }), r.ingredients || []);
+
+// ---------- items as a meal (a snack of Bananas + Graham Crackers, oatmeal for breakfast...) ----------
+const itemsDialog = $("#items-dialog"), itemsSearch = $("#items-search");
+let itemsPick = null; // { wk, day, meal, at: index of the entry being changed, chosen: [names] }
+function pickItems(wk, day, meal, entry = null) {
+  itemsPick = { wk, day, meal, at: entry ? entry.i : null, before: entry?.items || [], chosen: [...(entry?.items || [])] };
+  $("#items-title").textContent = `${slotName(meal)} · ${dayDate(day, wk === weekOf() ? 0 : 1).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })}`;
+  $("#items-save").textContent = entry ? "Save" : "Add";
+  itemsSearch.value = "";
+  showItemPicks();
+  itemsDialog.showModal();
+}
+const ITEM_CATS = ["🍎", "🍿", "🧀", "🥔", "🥑"]; // what's shown before searching: fruit, snacks, dairy, carbs, nuts
+function toggleChosen(name) {
+  const c = itemsPick.chosen, at = c.findIndex((n) => key(n) === key(name));
+  if (at >= 0) c.splice(at, 1); else c.push(findItem(db.items, name)?.name || name);
+  itemsSearch.value = "";
+  showItemPicks();
+}
+function itemChip(i, extra = "") {
+  const on = itemsPick.chosen.some((n) => key(n) === key(i.name));
+  const b = el("button", { type: "button", className: `btn chip pick-item${on ? " on" : ""}${inStock(db.items, i.name) ? "" : " need"}`, textContent: `${on ? "✓ " : ""}${i.name}${extra}` });
+  b.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the keyboard up while searching
+  b.addEventListener("click", () => toggleChosen(i.name));
+  return b;
+}
+function showItemPicks() {
+  const q = itemsSearch.value.trim(), list = $("#items-list");
+  $("#items-chosen").replaceChildren(...itemsPick.chosen.map((n) => itemChip({ name: n }, " ✕")));
+  $("#items-chosen").hidden = !itemsPick.chosen.length;
+  $("#items-save").disabled = !itemsPick.chosen.length && itemsPick.at == null;
+  list.replaceChildren();
+  if (q) {
+    const hits = suggestItems(db.items, q, 12);
+    list.append(el("div", { className: "chips" }, ...hits.map((i) => itemChip(i)),
+      ...(findItem(db.items, q) ? [] : [itemChip({ name: q }, " (new)")])));
+    return;
+  }
+  for (const [cat, items] of byCat(inventoryItems(db).filter((i) => ITEM_CATS.includes(catOf(i.cat))))) {
+    list.append(el("div", { className: "sub", textContent: `${cat} ${catName(cat)}` }),
+      el("div", { className: "chips" }, ...items.sort((a, b) => inStock(db.items, b.name) - inStock(db.items, a.name)).map((i) => itemChip(i))));
+  }
+}
+itemsSearch.addEventListener("input", showItemPicks);
+itemsSearch.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const q = itemsSearch.value.trim();
+  if (q) toggleChosen(findItem(db.items, q)?.name || suggestItems(db.items, q, 1)[0]?.name || q);
+});
+$("#items-save").addEventListener("click", () => {
+  const { wk, day, meal, at, before, chosen } = itemsPick;
+  itemsDialog.close();
+  const dropped = before.filter((n) => !chosen.some((c) => key(c) === key(n)));
+  setPlan(wk, (entries) => {
+    if (at == null) entries.push({ items: chosen, day, meal });
+    else if (chosen.length) entries[at] = { ...entries[at], items: chosen };
+    else entries.splice(at, 1);
+  }, chosen, dropped);
+});
+$("#items-cancel").addEventListener("click", () => itemsDialog.close());
 // Dine out / None: the meal is taken care of, no recipe.
 const SPECIAL = { out: "🍴 Dine out", none: "— No meal" };
 const planSpecial = (special, wk, day, meal) => setPlan(wk, (entries) => entries.push({ special, day, meal }));
@@ -272,6 +339,7 @@ function showPicks() {
   }
   if (!fits.length && !rest.length) list.append(el("p", { className: "muted", textContent: q ? "No matches. Make it a new recipe?" : `No ${slotName(meal).toLowerCase()} recipes yet. Search to pick any recipe.` }));
 }
+$("#pick-items").addEventListener("click", () => { const { wk, day, meal } = picking; pickDialog.close(); pickItems(wk, day, meal); });
 for (const [id, special] of [["#pick-out", "out"], ["#pick-none", "none"]]) {
   $(id).addEventListener("click", () => { const { wk, day, meal } = picking; pickDialog.close(); planSpecial(special, wk, day, meal); });
 }
@@ -448,9 +516,9 @@ function addMissing(d, names, planning = false) {
   }
 }
 // A meal came off the plan: its ingredients that only it put on the list (and not yet bought) go back to how they were.
-function releaseMissing(d, recipe) {
-  const still = new Set(upcomingPlan(d).flatMap((m) => live(d.recipes).find((r) => r.id === m.id)?.ingredients || []).map(key));
-  for (const name of recipe?.ingredients || []) {
+function releaseMissing(d, names) {
+  const still = new Set(upcomingPlan(d).flatMap((m) => entryNames(d, m)).map(key));
+  for (const name of names || []) {
     const x = findItem(d.items, name);
     if (!x || !x.forPlan || x.status !== "out" || still.has(key(name))) continue;
     Object.assign(x, { status: x.forPlan, forPlan: undefined, updated: stamp() });
@@ -483,7 +551,7 @@ $("#recipe-cancel").addEventListener("click", () => recipeDialog.close());
 // Tap outside a popup (on the dimmed backdrop) closes it without saving.
 const phone = matchMedia("(max-width: 599px)");
 const settingsDialog = $("#settings-dialog"), settingsForm = $("#settings-form");
-for (const d of [itemDialog, recipeDialog, viewDialog, pickDialog, settingsDialog]) {
+for (const d of [itemDialog, recipeDialog, viewDialog, pickDialog, itemsDialog, settingsDialog]) {
   let downOutside = false;
   const outside = (e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
   d.addEventListener("pointerdown", (e) => { downOutside = e.target === d && outside(e); });
