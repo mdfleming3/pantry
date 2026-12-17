@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pantry</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pantry">
+  <meta name="theme-color" content="#212121">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body>
+  <nav class="tabs">
+    <a href="#/" data-view="">Meals</a>
+    <a href="#/inventory" data-view="inventory">Inventory</a>
+    <a href="#/list" data-view="list" id="grocery-tab">Grocery</a>
+    <a href="#" id="settings-btn" class="gear" aria-label="Settings">⚙</a>
+    <button class="add" id="add-btn" aria-label="Add item">+</button>
+  </nav>
+  <p id="status" class="status" hidden></p>
+  <main id="view"></main>
+
+  <dialog id="item-dialog">
+    <form method="dialog" id="item-form">
+      <span tabindex="-1" autofocus class="focus-start"></span>
+      <label>Name<input name="name" required autocomplete="off" enterkeyhint="done"></label>
+      <div class="field-label">Category</div>
+      <div class="tags" id="cat-picker">
+        <label title="Fruits"><input type="radio" name="cat" value="🍎"><span>🍎</span></label>
+        <label title="Vegetables"><input type="radio" name="cat" value="🥬"><span>🥬</span></label>
+        <label title="Protein"><input type="radio" name="cat" value="🍗"><span>🍗</span></label>
+        <label title="Dairy"><input type="radio" name="cat" value="🧀"><span>🧀</span></label>
+        <label title="Pantry"><input type="radio" name="cat" value="🥫"><span>🥫</span></label>
+        <label title="Grains"><input type="radio" name="cat" value="🍞"><span>🍞</span></label>
+        <label title="Spices"><input type="radio" name="cat" value="🧂"><span>🧂</span></label>
+        <label title="Frozen"><input type="radio" name="cat" value="🧊"><span>🧊</span></label>
+        <label title="Snacks"><input type="radio" name="cat" value="🍿"><span>🍿</span></label>
+        <label title="Drinks"><input type="radio" name="cat" value="🥤"><span>🥤</span></label>
+        <label title="Household"><input type="radio" name="cat" value="🧻"><span>🧻</span></label>
+      </div>
+      <div class="field-label">Status</div>
+      <div class="tags words">
+        <label><input type="radio" name="status" value="have"><span>Have</span></label>
+        <label><input type="radio" name="status" value="low"><span>Low</span></label>
+        <label><input type="radio" name="status" value="out"><span>Out</span></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-danger" id="item-delete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="item-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="recipe-dialog">
+    <form method="dialog" id="recipe-form">
+      <span tabindex="-1" autofocus class="focus-start"></span>
+      <label>Recipe<input name="name" required autocomplete="off"></label>
+      <div class="field-label">Meal</div>
+      <div class="tags words" id="meal-picker">
+        <label><input type="radio" name="meal" value="🍳"><span>🍳 Breakfast</span></label>
+        <label><input type="radio" name="meal" value="🥪"><span>🥪 Lunch</span></label>
+        <label><input type="radio" name="meal" value="🍽️"><span>🍽️ Dinner</span></label>
+        <label><input type="radio" name="meal" value="🍿"><span>🍿 Snack</span></label>
+        <label><input type="radio" name="meal" value="🥗"><span>🥗 Side</span></label>
+        <label><input type="radio" name="meal" value="🍰"><span>🍰 Dessert</span></label>
+      </div>
+      <div class="field-label">Cuisine</div>
+      <div class="tags words" id="cuisine-picker">
+        <label><input type="radio" name="cuisine" value="🥢"><span>🥢 Asian</span></label>
+        <label><input type="radio" name="cuisine" value="🫒"><span>🫒 Mediterranean</span></label>
+        <label><input type="radio" name="cuisine" value="🍛"><span>🍛 Indian</span></label>
+        <label><input type="radio" name="cuisine" value="🌮"><span>🌮 Mexican</span></label>
+        <label><input type="radio" name="cuisine" value="🍝"><span>🍝 Italian</span></label>
+        <label><input type="radio" name="cuisine" value="🧆"><span>🧆 Middle Eastern</span></label>
+        <label><input type="radio" name="cuisine" value="🍔"><span>🍔 American</span></label>
+        <label><input type="radio" name="cuisine" value="🍲"><span>🍲 Other</span></label>
+      </div>
+      <label>Ingredients: one per line, pantry items in [brackets], e.g. 3 [eggs]<textarea name="ingredients" rows="6"></textarea></label>
+      <button type="button" class="btn chip" id="tag-btn">[ ] Tag selected ingredient</button>
+      <div class="chips" id="recipe-tags"></div>
+      <label>Steps: one per line<textarea name="steps" rows="6"></textarea></label>
+      <div class="actions">
+        <button type="button" class="btn btn-danger" id="recipe-delete">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="recipe-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="recipe-view">
+    <span tabindex="-1" autofocus class="focus-start"></span>
+    <h2 id="rv-title"></h2>
+    <p class="hint" id="rv-meta"></p>
+    <h3>Ingredients</h3>
+    <ul class="rv-list" id="rv-ing"></ul>
+    <h3>Steps</h3>
+    <ol class="rv-list" id="rv-steps"></ol>
+    <h3 id="rv-add-label">Add to this week</h3>
+    <div class="chips" id="rv-days"></div>
+    <div class="actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="rv-close">Close</button>
+      <button type="button" class="btn btn-primary" id="rv-edit">Edit</button>
+    </div>
+  </dialog>
+
+  <dialog id="pick-dialog">
+    <span tabindex="-1" autofocus class="focus-start"></span>
+    <h2 id="pick-title"></h2>
+    <div class="pick-tools">
+      <input id="pick-search" type="search" placeholder="Search recipes or ingredients" autocomplete="off" enterkeyhint="search" aria-label="Search recipes">
+      <button type="button" class="btn chip" id="pick-new">+ New recipe</button>
+    </div>
+    <div id="pick-list"></div>
+    <div class="actions">
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost" id="pick-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog">
+    <form method="dialog" id="settings-form">
+      <h2>Settings</h2>
+      <p class="hint">Your pantry is stored in <code>data/pantry.json</code> in your GitHub repo. The token is kept only on this device.</p>
+      <label>Repo (owner/name)<input name="repo" placeholder="owner/pantry" required autocomplete="off"></label>
+      <label>Branch<input name="branch" placeholder="main" autocomplete="off"></label>
+      <label>Fine-grained token (Contents: read and write)<input name="token" type="password" autocomplete="off" required></label>
+      <div class="actions">
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="settings-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="lib.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

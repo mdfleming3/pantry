@@ -1,0 +1,427 @@
+// Pantry MVP: data/pantry.json in GitHub via the Contents API. Token lives only in localStorage.
+// Offline first: every edit is saved on this device, then sync() merges it with GitHub's copy (merge() in lib.js).
+const PATH = "data/pantry.json";
+const LS = { repo: "pantry.repo", branch: "pantry.branch", token: "pantry.token", cache: "pantry.cache" };
+
+// ---------- GitHub storage ----------
+const b64encode = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const b64decode = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+
+function settings() {
+  return { repo: localStorage.getItem(LS.repo), branch: localStorage.getItem(LS.branch) || "main", token: localStorage.getItem(LS.token) };
+}
+
+async function gh(method, body) {
+  const { repo, branch, token } = settings();
+  const url = `https://api.github.com/repos/${repo}/contents/${PATH}` + (method === "GET" ? `?ref=${encodeURIComponent(branch)}` : "");
+  return fetch(url, {
+    method,
+    cache: "no-store",
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+    body: body && JSON.stringify({ ...body, branch }),
+  });
+}
+
+let db = merge(EMPTY(), JSON.parse(localStorage.getItem(LS.cache) || "null"));
+let rev = 0, busy = false, again = false;
+const stamp = () => new Date().toISOString();
+const keep = () => localStorage.setItem(LS.cache, JSON.stringify(db));
+
+// Every edit: apply here, show it, then push.
+function change(fn) { fn(db); rev++; keep(); render(); sync(); }
+
+// Refetch → merge → write with sha; on a conflict (someone saved first), retry once. Errors leave the edit on this device.
+async function sync() {
+  if (!settings().token || !settings().repo) return; // not connected yet: everything stays on this device
+  if (busy) { again = true; return; }
+  busy = true;
+  const start = rev;
+  try {
+    for (let tries = 0; ; tries++) {
+      const res = await gh("GET");
+      if (!res.ok && res.status !== 404) throw new Error(`Sync failed (${res.status}).`);
+      const file = res.ok ? await res.json() : null;
+      const remote = file ? JSON.parse(b64decode(file.content) || "{}") : EMPTY();
+      const merged = merge(db, remote);
+      if (JSON.stringify(merged) !== JSON.stringify(remote)) {
+        const put = await gh("PUT", { message: "Pantry update", content: b64encode(JSON.stringify(merged, null, 2) + "\n"), ...(file ? { sha: file.sha } : {}) });
+        if ((put.status === 409 || put.status === 422) && tries === 0) continue;
+        if (!put.ok) throw new Error(`Sync failed (${put.status}).`);
+      }
+      db = merge(db, merged); // keeps edits made while this ran
+      keep();
+      break;
+    }
+    setStatus("");
+  } catch (e) {
+    setStatus(e instanceof TypeError ? "Offline. Changes are saved on this device and sync when you're back online." : `${e.message} Changes are saved on this device.`, !(e instanceof TypeError));
+  }
+  busy = false;
+  render();
+  again = false;
+  if (rev !== start) sync(); // edits made while this ran
+}
+
+// ---------- UI ----------
+const $ = (s) => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const statusEl = $("#status");
+const LABEL = { have: "Have", low: "Low", out: "Out" };
+const VIEWS = { "": renderMeals, inventory: renderInventory, list: renderGrocery };
+
+function setStatus(msg, isError = false) {
+  statusEl.hidden = !msg;
+  statusEl.textContent = msg || "";
+  statusEl.classList.toggle("error", isError);
+}
+
+const currentView = () => { const v = location.hash.replace(/^#\/?/, ""); return v in VIEWS ? v : ""; };
+function render() {
+  const view = currentView(), root = $("#view");
+  document.querySelectorAll(".tabs a[data-view]").forEach((a) => a.classList.toggle("on", a.dataset.view === view));
+  const n = groceryItems(db).length;
+  $("#grocery-tab").textContent = n ? `Grocery · ${n}` : "Grocery";
+  root.replaceChildren();
+  VIEWS[view](root);
+}
+const empty = (text) => el("p", { className: "empty", textContent: text });
+
+// A section whose heading folds it away; remembers its state ("1" = closed).
+function collapsible(name, count, card, key, closedByDefault = false, cls = "") {
+  const saved = localStorage.getItem(key);
+  const closed = saved === null ? closedByDefault : saved === "1";
+  const toggle = el("button", { type: "button", className: "group-toggle" + (closed ? " closed" : ""), textContent: `${name} · ${count}` });
+  toggle.setAttribute("aria-expanded", String(!closed));
+  toggle.addEventListener("click", () => { localStorage.setItem(key, closed ? "0" : "1"); render(); });
+  card.hidden = closed;
+  return el("section", { className: "group " + cls }, el("h2", {}, toggle), card);
+}
+
+function row(title, meta, onOpen, ...end) {
+  const body = el("div", { className: "task-body" }, el("div", { className: "task-title", textContent: title }));
+  if (meta) body.append(el("div", { className: "task-meta", textContent: meta }));
+  if (onOpen) body.addEventListener("click", onOpen);
+  return [body, ...end];
+}
+function checkbox(checked, label, onChange) {
+  const cb = el("input", { type: "checkbox", checked });
+  cb.setAttribute("aria-label", label);
+  cb.addEventListener("change", () => onChange(cb.checked));
+  return cb;
+}
+
+// ---------- Inventory ----------
+function renderInventory(root) {
+  const groups = byCat(live(db.items));
+  if (!groups.length) return root.append(empty("Your pantry is empty. Tap + to add an item."));
+  for (const [cat, items] of groups) {
+    const card = el("div", { className: "card" }, ...items.map((i) => {
+      const pill = el("button", { type: "button", className: `pill ${i.status}`, textContent: LABEL[i.status] });
+      pill.addEventListener("click", () => change((d) => { const x = d.items.find((y) => y.id === i.id); x.status = nextStatus(x.status); x.updated = stamp(); }));
+      return el("article", { className: "task" }, ...row(i.name, "", () => openItem(i), pill));
+    }));
+    root.append(collapsible(`${cat} ${catName(cat)}`, items.length, card, `pantry.${cat}Closed`));
+  }
+}
+
+// ---------- Grocery ----------
+function renderGrocery(root) {
+  const need = groceryItems(db);
+  if (!need.length) return root.append(empty("Nothing to buy. Items marked Low or Out show up here."));
+  const checked = new Set(db.checked.filter((id) => need.some((i) => i.id === id)));
+  const copy = el("button", { type: "button", className: "btn chip", textContent: "Copy as text" });
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(groceryText(db)); setStatus("Copied."); setTimeout(() => setStatus(""), 1500); }
+    catch { setStatus("Couldn't copy.", true); }
+  });
+  const done = el("button", { type: "button", className: "btn btn-primary chip", textContent: `Done shopping (${checked.size})`, disabled: !checked.size });
+  done.addEventListener("click", () => change((d) => {
+    for (const x of d.items) if (checked.has(x.id)) Object.assign(x, { status: "have", updated: stamp() });
+    d.checked = []; d.checkedAt = stamp();
+  }));
+  root.append(el("div", { className: "toolbar" }, copy, el("span", { className: "spacer" }), done));
+  for (const [cat, items] of byCat(need)) {
+    root.append(collapsible(`${cat} ${catName(cat)}`, items.length, el("div", { className: "card" }, ...items.map((i) => {
+      const cb = checkbox(checked.has(i.id), `Got ${i.name}`, (on) => change((d) => {
+        d.checked = on ? [...new Set([...d.checked, i.id])] : d.checked.filter((x) => x !== i.id);
+        d.checkedAt = stamp();
+      }));
+      return el("article", { className: "task" + (checked.has(i.id) ? " done" : "") }, cb, ...row(i.name, [LABEL[i.status], usedIn(db, i).join(", ")].filter(Boolean).join(" · for "), () => openItem(i)));
+    })), `pantry.list${cat}Closed`));
+  }
+}
+
+// ---------- Meals ----------
+// Planner: This week / Next week, a strip of days, and the chosen day's Breakfast, Lunch and Dinner.
+const SLOT_ORDER = SLOTS.map(([c]) => c);
+const slotName = (meal) => SLOTS.find(([c]) => c === meal)[1];
+let sel = { w: 0, day: new Date().getDay(), ...JSON.parse(localStorage.getItem("pantry.sel") || "{}") }; // w: 0 this week, 1 next
+if (![0, 1].includes(sel.w)) sel.w = 0;
+const selWeek = () => weekOf(new Date(), sel.w);
+const dayDate = (day, w = sel.w) => { const d = new Date(weekOf(new Date(), w) + "T00:00"); d.setDate(d.getDate() + day); return d; };
+const dayLabel = (day, w = sel.w) => `${DAYS[day]} ${dayDate(day, w).getDate()}`;
+function choose(w, day) { sel = { w, day }; localStorage.setItem("pantry.sel", JSON.stringify(sel)); render(); }
+
+// A week's planned meals, each with its recipe (x) and meal slot.
+const weekPlan = (wk, byId) => planEntries(db, wk).map((m, i) => ({ ...m, i, x: byId.get(m.id) })).filter((m) => m.x)
+  .map((m) => ({ ...m, meal: SLOT_ORDER.includes(m.meal) ? m.meal : slotOf(m.x.r.cat) }));
+
+function renderMeals(root) {
+  const ranked = rankRecipes(db), byId = new Map(ranked.map((x) => [x.r.id, x]));
+  const wk = selWeek(), plan = weekPlan(wk, byId), today = new Date().getDay();
+  const seg = el("div", { className: "seg" }, ...["This week", "Next week"].map((t, w) => {
+    const b = el("button", { type: "button", className: w === sel.w ? "on" : "", textContent: t });
+    b.addEventListener("click", () => choose(w, w ? sel.day : Math.max(sel.day, today)));
+    return b;
+  }));
+  const strip = el("div", { className: "strip" }, ...DAYS.map((name, day) => {
+    const n = plan.filter((m) => m.day === day).length;
+    const cls = ["dchip", day === sel.day && "on", sel.w === 0 && day < today && "past", sel.w === 0 && day === today && "today"].filter(Boolean).join(" ");
+    const b = el("button", { type: "button", className: cls }, el("span", { className: "dname", textContent: name }),
+      el("span", { className: "dnum", textContent: dayDate(day).getDate() }), el("span", { className: "dots", textContent: "•".repeat(Math.min(n, 3)) }));
+    b.setAttribute("aria-label", `${dayLabel(day)}, ${n} planned`);
+    b.addEventListener("click", () => choose(sel.w, day));
+    return b;
+  }));
+  const dayTitle = dayDate(sel.day).toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" });
+  root.append(el("div", { className: "planner" }, seg, strip, el("h2", { className: "day-title", textContent: dayTitle })));
+  const mine = plan.filter((m) => m.day === sel.day);
+  for (const [meal, name] of SLOTS) {
+    const here = mine.filter((m) => m.meal === meal);
+    const head = el("div", { className: "slot-head" }, el("span", { textContent: `${meal} ${name}` }));
+    if (here.length) head.append(addBtn("slot-more", "+ Add", wk, sel.day, meal));
+    root.append(el("section", { className: "slot" }, head, ...(here.length ? here.map(mealCard) : [addBtn("slot-add", `+ Add ${name.toLowerCase()}`, wk, sel.day, meal)])));
+  }
+  const loose = plan.filter((m) => m.day == null); // planned before days existed
+  if (loose.length) root.append(el("section", { className: "slot" }, el("div", { className: "slot-head" }, el("span", { textContent: "No day set" })), ...loose.map(mealCard)));
+  // Recipes by meal, then cuisine, best stocked first. Breakfast, Lunch and Dinner always show.
+  const add = el("button", { type: "button", className: "btn chip", textContent: "+ New recipe" });
+  add.addEventListener("click", () => openRecipe(null));
+  root.append(el("div", { className: "toolbar recipes-head" }, el("h2", { textContent: "Recipes" }), el("span", { className: "spacer" }), add));
+  for (const [cat, list] of byMeal(ranked)) {
+    const card = el("div", { className: "card" });
+    if (!list.length) card.append(el("article", { className: "task" }, ...row(`No ${mealName(cat).toLowerCase()} recipes yet`, "Tap to add one", () => openRecipe(null, cat))));
+    for (const [cu, l] of byCuisine(list)) card.append(el("div", { className: "sub", textContent: `${cu} ${cuisineName(cu)}` }), ...l.map((x) => recipeRow(x)));
+    root.append(collapsible(`${cat} ${mealName(cat)}`, list.length, card, `pantry.meal${cat}Closed`));
+  }
+}
+const stockMeta = ({ pct, missing }) => `${pct}% in stock` + (missing.length ? ` · need ${missing.join(", ")}` : "");
+const recipeRow = (x, onOpen = () => viewRecipe(x.r)) => el("article", { className: "task" }, ...row(x.r.name, stockMeta(x), onOpen));
+function addBtn(cls, text, wk, day, meal) {
+  const b = el("button", { type: "button", className: cls, textContent: text });
+  b.addEventListener("click", () => pickRecipe(wk, day, meal));
+  return b;
+}
+// A planned meal: tap to open the recipe, ✕ to take it off the plan.
+function mealCard(m) {
+  const del = el("button", { type: "button", className: "x", textContent: "✕" });
+  del.setAttribute("aria-label", `Remove ${m.x.r.name}`);
+  del.addEventListener("click", () => setPlan(selWeek(), (entries) => entries.splice(m.i, 1)));
+  return el("article", { className: "meal-card" }, ...row(`${m.x.r.cuisine || DEFAULT_CUISINE} ${m.x.r.name}`, stockMeta(m.x), () => viewRecipe(m.x.r)), del);
+}
+
+// Edit one week's plan. Planning a recipe puts its missing ingredients on the grocery list.
+function setPlan(wk, fn, recipe) {
+  change((d) => {
+    const entries = planEntries(d, wk);
+    fn(entries);
+    d.weeks = { ...d.weeks, [wk]: { meals: entries, updated: stamp() } };
+    if (recipe) addMissing(d, recipe.ingredients || []);
+  });
+}
+const plan = (r, wk, day, meal) => setPlan(wk, (entries) => entries.push({ id: r.id, day, meal }), r);
+
+// Pick a recipe for one meal: search, or make a new one; that meal's recipes first, best stocked first.
+const pickDialog = $("#pick-dialog"), pickSearch = $("#pick-search");
+let picking = null;
+function pickRecipe(wk, day, meal) {
+  picking = { wk, day, meal };
+  $("#pick-title").textContent = `${slotName(meal)} · ${dayDate(day).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })}`;
+  pickSearch.value = "";
+  showPicks();
+  pickDialog.showModal();
+}
+function showPicks() {
+  const { wk, day, meal } = picking, q = pickSearch.value.trim().toLowerCase();
+  const ranked = rankRecipes(db).filter((x) => !q || x.r.name.toLowerCase().includes(q) || (x.r.ingredients || []).some((n) => n.toLowerCase().includes(q)));
+  const fits = ranked.filter((x) => slotOf(x.r.cat) === meal), rest = ranked.filter((x) => slotOf(x.r.cat) !== meal);
+  const go = (x) => () => { pickDialog.close(); plan(x.r, wk, day, meal); };
+  const pickRow = (x) => recipeRow({ ...x, r: { ...x.r, name: `${x.r.cuisine || DEFAULT_CUISINE} ${x.r.name}` } }, go(x));
+  const list = $("#pick-list");
+  list.replaceChildren();
+  if (fits.length) list.append(el("div", { className: "sub", textContent: `${meal} ${slotName(meal)} recipes` }), ...fits.map(pickRow));
+  if (rest.length) list.append(el("div", { className: "sub", textContent: "Other recipes" }), ...rest.map(pickRow));
+  if (!ranked.length) list.append(el("p", { className: "muted", textContent: q ? "No matches. Make it a new recipe?" : "No recipes yet." }));
+}
+pickSearch.addEventListener("input", showPicks);
+$("#pick-new").addEventListener("click", () => {
+  const { wk, day, meal } = picking, name = pickSearch.value.trim();
+  pickDialog.close();
+  openRecipe(null, meal, (r) => plan(r, wk, day, meal), name);
+});
+$("#pick-cancel").addEventListener("click", () => pickDialog.close());
+
+// ---------- recipe view ----------
+const viewDialog = $("#recipe-view");
+let viewing = null;
+function viewRecipe(r) {
+  viewing = r;
+  const { ingredientText, steps } = recipeParts(r);
+  const { pct } = rankRecipes({ items: db.items, recipes: [r] })[0];
+  const cat = r.cat || DEFAULT_MEAL, cu = r.cuisine || DEFAULT_CUISINE;
+  $("#rv-title").textContent = r.name;
+  $("#rv-meta").textContent = `${cat} ${mealName(cat)} · ${cu} ${cuisineName(cu)} · ${pct}% in stock`;
+  const lines = ingredientText.split("\n").map((l) => l.trim()).filter(Boolean);
+  $("#rv-ing").replaceChildren(...(lines.length ? lines.map((l) => el("li", {}, l.replace(/\[([^\[\]\n]+)\]/g, "$1"), ...tagsIn(l).map(tagPill))) : [el("li", { className: "muted", textContent: "None yet." })]));
+  $("#rv-steps").replaceChildren(...(steps.length ? steps.map((t) => el("li", { textContent: t })) : [el("li", { className: "muted", textContent: "None yet." })]));
+  const meal = slotOf(cat);
+  $("#rv-add-label").textContent = `Add to ${sel.w ? "next" : "this"} week as ${slotName(meal).toLowerCase()}`;
+  $("#rv-days").replaceChildren(...DAYS.map((_, day) => {
+    const b = el("button", { type: "button", className: "btn chip", textContent: dayLabel(day) });
+    b.addEventListener("click", () => { viewDialog.close(); sel.day = day; localStorage.setItem("pantry.sel", JSON.stringify(sel)); plan(r, selWeek(), day, meal); });
+    return b;
+  }));
+  viewDialog.showModal();
+}
+// Status of a pantry item named in a recipe: Have / Low / Out, or New if it isn't in the pantry yet.
+function tagPill(n) {
+  const it = findItem(db.items, n);
+  return el("span", { className: `pill ${it?.status || "out"}`, textContent: `${n} · ${it ? LABEL[it.status] : "New"}` });
+}
+$("#rv-close").addEventListener("click", () => viewDialog.close());
+$("#rv-edit").addEventListener("click", () => { viewDialog.close(); openRecipe(viewing); });
+
+// ---------- item sheet ----------
+const itemDialog = $("#item-dialog"), itemForm = $("#item-form"), fi = itemForm.elements;
+let editingItem = null;
+function openItem(i) {
+  editingItem = i?.id || null;
+  itemForm.reset();
+  fi.name.value = i?.name || "";
+  for (const r of fi.cat) r.checked = !!i && r.value === i.cat;
+  for (const r of fi.status) r.checked = r.value === (i?.status || "have");
+  $("#item-delete").hidden = !i;
+  itemDialog.showModal();
+  if (!i && !phone.matches) fi.name.focus();
+}
+itemForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = fi.name.value.trim();
+  if (!name) return;
+  const data = { name, cat: fi.cat.value || DEFAULT_CAT, status: fi.status.value || "have", updated: stamp() };
+  itemDialog.close();
+  change((d) => {
+    const x = editingItem ? d.items.find((y) => y.id === editingItem) : findItem(d.items, name); // adding a name you have updates it
+    if (x) Object.assign(x, data); else d.items.push({ id: crypto.randomUUID(), ...data });
+  });
+});
+$("#item-delete").addEventListener("click", () => {
+  const id = editingItem;
+  itemDialog.close();
+  change((d) => { Object.assign(d.items.find((y) => y.id === id), { deleted: true, updated: stamp() }); });
+});
+$("#item-cancel").addEventListener("click", () => itemDialog.close());
+
+// ---------- recipe sheet ----------
+const recipeDialog = $("#recipe-dialog"), recipeForm = $("#recipe-form"), fr = recipeForm.elements;
+let editingRecipe = null, afterSave = null;
+// cat: meal for a new recipe; after(recipe): run once it's saved (e.g. plan it); name: a starting name.
+function openRecipe(r, cat, after = null, name = "") {
+  editingRecipe = r?.id || null;
+  afterSave = after;
+  recipeForm.reset();
+  const { ingredientText, steps } = r ? recipeParts(r) : { ingredientText: "", steps: [] };
+  fr.name.value = r?.name || name;
+  for (const x of fr.meal) x.checked = x.value === (r?.cat || cat || DEFAULT_MEAL);
+  for (const x of fr.cuisine) x.checked = x.value === (r?.cuisine || DEFAULT_CUISINE);
+  fr.ingredients.value = ingredientText;
+  fr.steps.value = steps.map((t, i) => `${i + 1}. ${t}`).join("\n");
+  $("#recipe-delete").hidden = !r;
+  showTags();
+  recipeDialog.showModal();
+  if (!r && !phone.matches) fr.name.focus();
+}
+// Live check of the tagged ingredients against the pantry.
+function showTags() {
+  const tags = tagsIn(fr.ingredients.value);
+  $("#recipe-tags").replaceChildren(...(tags.length ? tags.map(tagPill) : [el("span", { className: "muted", textContent: "Tag ingredients to check them against your pantry." })]));
+}
+fr.ingredients.addEventListener("input", showTags);
+// Wrap the selected words (or the word at the cursor) in [ ].
+const tagBtn = $("#tag-btn");
+tagBtn.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the textarea's selection
+tagBtn.addEventListener("click", () => {
+  const t = fr.ingredients, v = t.value;
+  let a = t.selectionStart, b = t.selectionEnd;
+  if (a === b) { while (a > 0 && /[\w'-]/.test(v[a - 1])) a--; while (b < v.length && /[\w'-]/.test(v[b])) b++; }
+  const word = v.slice(a, b).trim();
+  if (!word) return;
+  t.setRangeText(`[${word}]`, a, b, "end");
+  t.focus();
+  showTags();
+});
+// Tagged ingredients you don't have go on the grocery list (new ones are added to the pantry as Out).
+function addMissing(d, names) {
+  for (const name of names) if (!findItem(d.items, name)) d.items.push({ id: crypto.randomUUID(), name, cat: DEFAULT_CAT, status: "out", updated: stamp() });
+}
+recipeForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = fr.name.value.trim();
+  if (!name) return;
+  const ingredientText = fr.ingredients.value.trim(), ingredients = tagsIn(ingredientText);
+  const data = { name, cat: fr.meal.value || DEFAULT_MEAL, cuisine: fr.cuisine.value || DEFAULT_CUISINE, ingredients, ingredientText, steps: parseSteps(fr.steps.value), notes: undefined, updated: stamp() }; // notes: the old single-text format
+  const id = editingRecipe || crypto.randomUUID(), then = afterSave;
+  afterSave = null;
+  recipeDialog.close();
+  change((d) => {
+    const x = d.recipes.find((y) => y.id === id);
+    if (x) Object.assign(x, data); else d.recipes.push({ id, ...data });
+    addMissing(d, ingredients);
+  });
+  if (then) then(db.recipes.find((y) => y.id === id));
+});
+$("#recipe-delete").addEventListener("click", () => {
+  const id = editingRecipe;
+  recipeDialog.close();
+  change((d) => { Object.assign(d.recipes.find((y) => y.id === id), { deleted: true, updated: stamp() }); });
+});
+$("#recipe-cancel").addEventListener("click", () => recipeDialog.close());
+
+// Tap outside a popup (on the dimmed backdrop) closes it without saving.
+const phone = matchMedia("(max-width: 599px)");
+const settingsDialog = $("#settings-dialog"), settingsForm = $("#settings-form");
+for (const d of [itemDialog, recipeDialog, viewDialog, pickDialog, settingsDialog]) {
+  let downOutside = false;
+  const outside = (e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  d.addEventListener("pointerdown", (e) => { downOutside = e.target === d && outside(e); });
+  d.addEventListener("click", (e) => { if (downOutside && e.target === d && outside(e)) d.close(); downOutside = false; });
+}
+$("#add-btn").addEventListener("click", () => openItem(null));
+
+// ---------- settings ----------
+function openSettings() {
+  const s = settings();
+  settingsForm.elements.repo.value = s.repo || "";
+  settingsForm.elements.branch.value = s.branch;
+  settingsForm.elements.token.value = s.token || "";
+  settingsDialog.showModal();
+}
+$("#settings-btn").addEventListener("click", (e) => { e.preventDefault(); openSettings(); });
+$("#settings-cancel").addEventListener("click", () => settingsDialog.close());
+settingsForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const s = settingsForm.elements;
+  localStorage.setItem(LS.repo, s.repo.value.trim());
+  localStorage.setItem(LS.branch, s.branch.value.trim() || "main");
+  localStorage.setItem(LS.token, s.token.value.trim());
+  settingsDialog.close();
+  sync();
+});
+
+window.addEventListener("hashchange", render);
+window.addEventListener("online", sync);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(); });
+setInterval(() => { if (document.visibilityState === "visible") sync(); }, 60_000); // pick up the household's edits
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+render();
+sync();

@@ -1,0 +1,188 @@
+/* Pantry: the Tasks styles (tokens, pills, cards, sheets, emoji chips) minus the calendar. Always dark. */
+:root {
+  color-scheme: dark; /* always dark (#212121), whatever the device setting; native pickers and keyboards match */
+  --bg: #212121; --surface: #2f2f2f; --line: #3a3a3a; --text: #ececec; --muted: #9b9b9b;
+  --primary: #ececec; --primary-ink: #0d0d0d; --warn: #f59e0b; --danger: #dc2626; --ok: #10a37f;
+  --radius: 16px;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(80px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 720px; margin: 0 auto; padding: 0.25rem 1rem 2rem; }
+.status { max-width: 720px; margin: 0.8rem auto 0; padding: 0 1rem; color: var(--muted); font-size: 0.85rem; }
+.status.error { color: var(--danger); }
+
+/* Buttons: Daybook pills */
+.btn {
+  display: inline-block; font: 500 0.95rem var(--sans); color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.65rem 1.1rem; text-align: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.btn-ghost { background: var(--bg); }
+.btn-danger { color: var(--danger); border-color: transparent; background: transparent; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Bottom bar: the Tasks .tabs, plus a round add button */
+.tabs {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; align-items: center; gap: 0.25rem;
+  background: var(--bg); border-top: 1px solid var(--line);
+  padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+}
+.tabs a { flex: 0 1 6.5rem; text-align: center; padding: 0.5rem 0; color: var(--muted); font-size: 0.9rem; border-radius: 999px; text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.tabs a.on { color: var(--text); background: var(--surface); font-weight: 600; }
+.tabs a.gear { flex: 0 0 2.6rem; font-size: 1.1rem; }
+.tabs .add {
+  flex: none; width: 2.6rem; height: 2.6rem; margin-left: 0.25rem; padding: 0; border-radius: 50%; border: none;
+  background: var(--primary); color: var(--primary-ink); font: 400 1.6rem/1 var(--sans); cursor: pointer;
+}
+
+/* Groups and rows */
+.group:first-child h2, .toolbar + .group h2 { margin-top: 0.8rem; }
+.recipes-head + .group h2 { margin-top: 0.6rem; }
+.group h2 { margin: 1.6rem 0 0.4rem; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+.group .card { background: var(--surface); border-radius: var(--radius); padding: 0 1rem; }
+.task { display: flex; gap: 0.75rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.task:last-child { border-bottom: none; }
+.task input[type=checkbox] {
+  appearance: none; -webkit-appearance: none; flex: none; width: 1.3rem; height: 1.3rem; margin: 0;
+  border: 1.5px solid var(--muted); border-radius: 50%; background: transparent no-repeat center / 0.8rem;
+  cursor: pointer; transition: background-color 0.15s, border-color 0.15s; -webkit-tap-highlight-color: transparent;
+}
+.task input[type=checkbox]:checked {
+  border-color: var(--ok); background-color: var(--ok);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.task input[type=checkbox]:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+.task-body { flex: 1; min-width: 0; cursor: pointer; }
+.task-title { font-weight: 600; overflow-wrap: anywhere; }
+.task-meta { color: var(--muted); font-size: 0.85rem; }
+.task.done .task-title { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+.empty { color: var(--muted); text-align: center; margin-top: 3rem; font-size: 0.9rem; }
+.toolbar { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.8rem; }
+.muted { color: var(--muted); font-size: 0.85rem; }
+
+/* Have / Low / Out: one tap cycles */
+.pill {
+  flex: none; min-width: 4.2rem; padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid currentColor;
+  background: transparent; font: 600 0.8rem var(--sans); cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.pill.have { color: var(--ok); }
+.pill.low { color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, transparent); }
+.pill.out { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+
+/* Sheet (dialog) */
+dialog {
+  max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); color: var(--text); border: none; border-radius: var(--radius);
+  width: min(560px, calc(100vw - 24px)); padding: 1.1rem 1.1rem 0.8rem; overflow-x: hidden; box-shadow: 0 0 0 1px var(--line);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+dialog:focus { outline: none; }
+dialog h2 { font: 600 1.15rem/1.3 var(--sans); margin: 0 0 0.25rem; }
+dialog label { display: block; margin: 1rem 0; font-size: 0.85rem; color: var(--muted); }
+dialog input:not([type=checkbox]):not([type=radio]), dialog textarea {
+  display: block; width: 100%; margin-top: 0.35rem; font: 16px/1.6 var(--sans); color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.85rem;
+}
+dialog textarea { resize: none; min-height: 90px; }
+dialog input:focus, dialog textarea:focus { outline: none; border-color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; }
+.actions .btn { white-space: nowrap; }
+.spacer { flex: 1; }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0; }
+.focus-start { position: absolute; width: 1px; height: 1px; overflow: hidden; outline: none; }
+
+/* Emoji chips (the Tasks tag picker); .words = text chips */
+.field-label { font-size: 0.85rem; color: var(--muted); margin: 1rem 0 0.35rem; }
+.tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.tags label { margin: 0; position: relative; }
+.tags input { position: absolute; opacity: 0; pointer-events: none; }
+.tags span {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; font-size: 1.35rem; color: var(--text);
+  border: 1px solid var(--line); border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.tags.words span { width: auto; height: 2.4rem; padding: 0 1.1rem; font-size: 0.9rem; }
+.tags input:checked + span { border-color: var(--text); background: var(--surface); box-shadow: 0 0 0 1px var(--text); }
+.tags input:focus-visible + span { outline: 2px solid var(--muted); outline-offset: 2px; }
+.chip { padding: 0.4rem 0.85rem; font-size: 0.85rem; }
+
+/* Collapsible groups */
+.group-toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+.group-toggle::after { content: ""; width: 0.4rem; height: 0.4rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.15s; }
+.group-toggle.closed::after { transform: rotate(-45deg); }
+.group-toggle:focus-visible { outline: 2px solid var(--muted); outline-offset: 3px; border-radius: 4px; }
+
+/* Phones: sheets become bottom sheets; Save on top, Delete alone at the bottom; 5 emoji per row */
+@media (max-width: 599px) {
+  dialog {
+    width: calc(100% - 20px); max-width: calc(100% - 20px); margin: auto 10px 0; border-radius: 16px 16px 0 0;
+    max-height: 92dvh; padding: 1rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  }
+  dialog label { margin: 0.75rem 0; }
+  .field-label { margin-top: 0.75rem; }
+  form .actions .spacer { display: none; }
+  form .actions .btn-ghost { order: 1; }
+  form .actions .btn-primary { order: 2; flex: 1; }
+  form .actions .btn-danger { order: 3; flex-basis: 100%; }
+  #cat-picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; }
+  #cat-picker span { width: 100%; }
+  .tabs a { font-size: 0.85rem; }
+}
+
+/* Recipe sheet: tag button and ingredient check */
+#tag-btn { margin-top: -0.4rem; }
+#recipe-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+#recipe-tags .pill { cursor: default; font-weight: 500; white-space: nowrap; }
+
+
+/* Meals: day label, remove button, recipe view */
+.x { flex: none; width: 2rem; height: 2rem; border: none; border-radius: 50%; background: transparent; color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+.x:hover { background: var(--bg); color: var(--text); }
+#meal-picker, #cuisine-picker { gap: 0.4rem; }
+#meal-picker span, #cuisine-picker span { height: 2.2rem; padding: 0 0.8rem; font-size: 0.85rem; }
+dialog h3 { font: 600 0.8rem var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 1.2rem 0 0.4rem; }
+.rv-list { margin: 0; padding-left: 1.3rem; }
+.rv-list li { margin: 0.35rem 0; line-height: 1.45; }
+.rv-list .pill { margin-left: 0.5rem; padding: 0.1rem 0.55rem; min-width: 0; font-size: 0.72rem; font-weight: 500; white-space: nowrap; cursor: default; display: inline-block; }
+#rv-days { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* Planner: week switch, day strip, the day's meals */
+.planner { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 0.7rem 0 0.2rem; }
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface); }
+.seg button { flex: 1; border: none; background: transparent; color: var(--muted); padding: 0.45rem 0.5rem; font: 500 0.9rem var(--sans); border-radius: 999px; cursor: pointer; }
+.seg button.on { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+.strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; margin-top: 0.6rem; }
+.dchip { display: flex; flex-direction: column; align-items: center; padding: 0.35rem 0 0.15rem; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--text); font-family: var(--sans); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dchip .dname { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.dchip .dnum { font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+.dchip .dots { height: 0.8rem; font-size: 0.8rem; line-height: 0.8rem; color: var(--ok); letter-spacing: 1px; }
+.dchip.past { opacity: 0.45; }
+.dchip.today { border-color: var(--line); }
+.dchip.on { background: var(--primary); border-color: var(--primary); opacity: 1; }
+.dchip.on .dname, .dchip.on .dnum { color: var(--primary-ink); }
+.dchip.on .dots { color: var(--primary-ink); }
+.day-title { margin: 0.9rem 0 0.1rem; font: 600 1.1rem/1.3 var(--sans); }
+.slot { margin-top: 0.8rem; }
+.slot-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem; color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+.slot-more { all: unset; cursor: pointer; color: var(--text); font-size: 0.85rem; padding: 0.1rem 0.3rem; }
+.slot-add { display: block; width: 100%; padding: 0.85rem; border: 1.5px dashed var(--line); border-radius: var(--radius); background: transparent; color: var(--muted); font: 500 0.95rem var(--sans); cursor: pointer; text-align: center; }
+.slot-add:hover, .slot-add:active { border-color: var(--muted); color: var(--text); }
+.meal-card { display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border-radius: var(--radius); padding: 0.7rem 0.5rem 0.7rem 1rem; margin-bottom: 0.4rem; }
+.x { flex: none; width: 2.2rem; height: 2.2rem; border: none; border-radius: 50%; background: transparent; color: var(--muted); font-size: 0.95rem; cursor: pointer; }
+.recipes-head { margin-top: 2rem; }
+.recipes-head h2 { margin: 0; font: 600 1.1rem/1.3 var(--sans); }
+.pick-tools { display: flex; gap: 0.5rem; align-items: center; margin: 0.6rem 0 0.2rem; }
+.pick-tools input { flex: 1; margin: 0 !important; }
+.pick-tools .btn { flex: none; white-space: nowrap; }
+/* Cuisine subheads inside a meal card, and in the picker */
+.sub { padding: 0.6rem 0 0.1rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.card .sub + .task, .card .sub:first-child { border-top: none; }
+#pick-list .task { padding: 0.6rem 0; }

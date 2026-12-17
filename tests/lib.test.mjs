@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const { tagsIn, usedIn, nextStatus, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
+
+assert.equal(nextStatus("have"), "low");
+assert.equal(nextStatus("low"), "out");
+assert.equal(nextStatus("out"), "have");
+
+// merge: newest `updated` wins per id; tombstones beat older edits; adds from both sides survive
+const now = Date.parse("2026-12-16T12:00:00Z");
+const I = (id, status, updated, extra = {}) => ({ id, name: id, cat: "🥬", status, updated, ...extra });
+const a = { ...EMPTY(), items: [I("milk", "low", "2026-12-16T10:00Z"), I("eggs", "have", "2026-12-16T09:00Z"), I("rice", "have", "2026-12-16T08:00Z")] };
+const b = { ...EMPTY(), items: [I("milk", "out", "2026-12-16T11:00Z"), I("eggs", "have", "2026-12-16T09:30Z", { deleted: true }), I("rice", "low", "2026-12-15T08:00Z"), I("kale", "out", "2026-12-16T07:00Z")] };
+const m = merge(a, b, now);
+const get = (id) => m.items.find((x) => x.id === id);
+assert.equal(get("milk").status, "out"); // b newer
+assert.equal(get("eggs").deleted, true); // delete newer than a's edit
+assert.equal(get("rice").status, "have"); // a newer
+assert.ok(get("kale"));
+assert.deepEqual(merge(a, b, now), merge(b, a, now)); // order doesn't matter
+assert.deepEqual(merge(m, m, now), m); // idempotent
+// old tombstones are dropped
+assert.equal(merge({ items: [I("old", "have", "2026-10-01T00:00Z", { deleted: true })] }, {}, now).items.length, 0);
+// weeks and checked: newest copy wins; old-format plan folds in; weeks over a week old are dropped
+const p = merge({ plan: { weekOf: "2026-12-13", meals: ["x"], updated: "2026-12-16T01:00Z" }, weeks: { "2026-12-20": { meals: [{ id: "n", day: 1 }], updated: "2026-12-16T01:00Z" } }, checked: ["milk"], checkedAt: "2026-12-16T02:00Z" },
+  { weeks: { "2026-12-13": { meals: [], updated: "2026-12-16T00:00Z" }, "2026-11-29": { meals: ["old"], updated: "x" } }, checked: [], checkedAt: "2026-12-16T03:00Z" }, now);
+assert.deepEqual(Object.keys(p.weeks), ["2026-12-13", "2026-12-20"]);
+assert.deepEqual(p.weeks["2026-12-13"].meals, ["x"]);
+assert.equal(p.plan, undefined);
+assert.deepEqual(p.checked, []);
+
+// grocery: Low and Out only, grouped by category order
+const data = { ...EMPTY(), items: [I("milk", "low", "t", { cat: "🧀" }), I("kale", "out", "t"), I("eggs", "have", "t"), I("gone", "out", "t", { deleted: true })] };
+assert.deepEqual(groceryItems(data).map((i) => i.id).sort(), ["kale", "milk"]);
+assert.deepEqual(byCat(groceryItems(data)).map(([c]) => c), ["🥬", "🧀"]);
+assert.equal(groceryText(data), "🥬 Vegetables\n- kale\n\n🧀 Dairy\n- milk (low)");
+
+// recipes ranked by share in stock (Have or Low count; names match case-insensitively)
+data.recipes = [{ id: "r1", name: "Omelette", ingredients: ["Eggs", "milk", "cheese"] }, { id: "r2", name: "Salad", ingredients: ["kale"] }];
+const r = rankRecipes(data);
+assert.deepEqual(r.map((x) => [x.r.id, x.pct]), [["r1", 67], ["r2", 0]]);
+assert.deepEqual(r[0].missing, ["cheese"]);
+
+// tagged ingredients
+assert.deepEqual(tagsIn("Whisk 3 [Eggs] with [milk ], add [eggs] and [] or [a\nb]. [olive oil]"), ["Eggs", "milk", "olive oil"]);
+assert.deepEqual(tagsIn(""), []);
+assert.deepEqual(usedIn(data, { name: "MILK" }), ["Omelette"]);
+
+// plan only counts for the current week
+const d = new Date(2026, 11, 16);
+assert.equal(weekOf(d), "2026-12-13");
+assert.equal(weekOf(d, 1), "2026-12-20");
+assert.deepEqual(planEntries({ plan: { weekOf: "2026-12-06", meals: ["r1"] } }, "2026-12-13"), []);
+assert.deepEqual(planEntries({ plan: { weekOf: "2026-12-13", meals: ["r1", { id: "r2", day: 3 }] } }, "2026-12-13"), [{ id: "r1", day: null }, { id: "r2", day: 3 }]);
+assert.deepEqual(planEntries({ weeks: { "2026-12-20": { meals: [{ id: "r3", day: 0, meal: "🍳" }] } } }, "2026-12-20"), [{ id: "r3", day: 0, meal: "🍳" }]);
+
+// steps and older recipes
+assert.deepEqual(parseSteps("1. Chop\n\n2) Fry\n- Serve\nTaste"), ["Chop", "Fry", "Serve", "Taste"]);
+assert.deepEqual(recipeParts({ notes: "Ingredients:\n2 [eggs]\n\nWhisk well.\nCook.", ingredients: ["eggs", "salt"] }),
+  { ingredientText: "2 [eggs]\n[salt]", steps: ["Whisk well.", "Cook."] });
+assert.deepEqual(recipeParts({ ingredientText: "[a]", steps: ["x"] }), { ingredientText: "[a]", steps: ["x"] });
+assert.deepEqual(byMeal([{ r: { cat: "🍳" } }, { r: {} }, { r: { cat: "🍰" } }]).map(([c, l]) => [c, l.length]), [["🍳", 1], ["🥪", 0], ["🍽️", 1], ["🍰", 1]]);
+assert.deepEqual(byCuisine([{ r: { cuisine: "🍛" } }, { r: {} }, { r: { cuisine: "🥢" } }]).map(([c]) => c), ["🥢", "🍛", "🍲"]);
+assert.equal(slotOf("🍰"), "🍽️");
+assert.equal(slotOf("🥪"), "🥪");
+
+console.log("ok");
