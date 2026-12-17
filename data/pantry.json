@@ -352,6 +352,14 @@
       "updated": "2026-12-17T05:03:25.817Z"
     },
     {
+      "id": "8ab0e73d-6dd4-459e-aa52-8e47a17efe0b",
+      "name": "Toilet Paper",
+      "cat": "🥫",
+      "status": "out",
+      "updated": "2026-12-17T16:56:57.299Z",
+      "oneOff": true
+    },
+    {
       "id": "8c95d6ff-8844-450d-a58d-425962247bdf",
       "name": "Shrimp",
       "cat": "🍗",
