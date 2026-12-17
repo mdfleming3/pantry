@@ -1750,9 +1750,8 @@
       "id": "f97830dd-8bd1-44ca-af6d-dc2b409e8770",
       "name": "Persimmons",
       "cat": "🍎",
-      "status": "out",
-      "updated": "2026-12-17T18:02:37.977Z",
-      "forPlan": "none"
+      "status": "none",
+      "updated": "2026-12-17T18:02:39.901Z"
     },
     {
       "id": "f9e6f899-3e74-48f1-a94c-46a4bbd01e75",
@@ -3170,16 +3169,9 @@
           ],
           "day": 4,
           "meal": "🍿"
-        },
-        {
-          "items": [
-            "Persimmons"
-          ],
-          "day": 4,
-          "meal": "🍳"
         }
       ],
-      "updated": "2026-12-17T18:02:37.977Z"
+      "updated": "2026-12-17T18:02:39.901Z"
     },
     "2026-12-20": {
       "meals": [
