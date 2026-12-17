@@ -47,8 +47,8 @@
       "id": "21ee9459-7a31-42a9-a7cd-5820dea9d4c7",
       "name": "Lemons",
       "cat": "🍎",
-      "status": "none",
-      "updated": "2026-12-17T16:22:09.000Z"
+      "status": "have",
+      "updated": "2026-12-17T16:27:20.670Z"
     },
     {
       "id": "27f3372a-40ea-43a5-a682-0cac3f5a30d9",
@@ -537,8 +537,8 @@
       "id": "cfa5fb71-49e7-4f94-a81c-34e9ae6c24db",
       "name": "Kiwis",
       "cat": "🍎",
-      "status": "have",
-      "updated": "2026-12-17T16:27:18.571Z"
+      "status": "out",
+      "updated": "2026-12-17T16:27:19.978Z"
     },
     {
       "id": "d271767d-7e99-423a-a5cb-56003028c583",
