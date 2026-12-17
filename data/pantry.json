@@ -482,8 +482,9 @@
       "name": "Croissants",
       "cat": "🥫",
       "status": "out",
-      "updated": "2026-12-17T17:15:37.688Z",
-      "oneOff": true
+      "updated": "2026-12-17T17:25:43.919Z",
+      "oneOff": true,
+      "deleted": true
     },
     {
       "id": "5de985ac-99ec-4328-a288-4d1f0b2eb5db",
