@@ -666,8 +666,8 @@
       "id": "60d9af21-d758-4293-b095-41f119233fca",
       "name": "Garam Masala",
       "cat": "🧂",
-      "status": "none",
-      "updated": "2026-12-17T17:31:12.310Z"
+      "status": "out",
+      "updated": "2026-12-17T17:38:51.864Z"
     },
     {
       "id": "6189bcc5-5657-4ce4-aec1-9b0f4a1e59d6",
@@ -1586,8 +1586,8 @@
       "id": "e16bed8b-c907-4fe2-9c8d-cf54b4838789",
       "name": "Crushed Tomatoes",
       "cat": "🥫",
-      "status": "none",
-      "updated": "2026-12-17T17:31:12.310Z"
+      "status": "out",
+      "updated": "2026-12-17T17:38:51.864Z"
     },
     {
       "id": "e1c22951-6169-47a7-96ce-10dee86352e1",
@@ -3099,6 +3099,16 @@
     "2026-12-13": {
       "meals": [],
       "updated": "2026-12-17T17:07:55.144Z"
+    },
+    "2026-12-20": {
+      "meals": [
+        {
+          "id": "0fafa5e3-7b26-4c63-b37a-c50342cf74a7",
+          "day": 1,
+          "meal": "🍽️"
+        }
+      ],
+      "updated": "2026-12-17T17:38:51.864Z"
     }
   },
   "checked": [],
