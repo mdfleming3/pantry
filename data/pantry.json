@@ -356,8 +356,9 @@
       "name": "Toilet Paper",
       "cat": "🥫",
       "status": "out",
-      "updated": "2026-12-17T16:56:57.299Z",
-      "oneOff": true
+      "updated": "2026-12-17T16:57:05.821Z",
+      "oneOff": true,
+      "deleted": true
     },
     {
       "id": "8c95d6ff-8844-450d-a58d-425962247bdf",
