@@ -3147,9 +3147,18 @@
           "special": "out",
           "day": 6,
           "meal": "🍽️"
+        },
+        {
+          "items": [
+            "Apples",
+            "Bananas",
+            "Cuties"
+          ],
+          "day": 5,
+          "meal": "🍿"
         }
       ],
-      "updated": "2026-12-17T17:56:05.146Z"
+      "updated": "2026-12-17T17:59:29.889Z"
     },
     "2026-12-20": {
       "meals": [
