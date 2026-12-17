@@ -788,8 +788,9 @@
       "id": "6f8cbe0f-d88b-4a44-860d-22956571cac4",
       "name": "Bagels",
       "cat": "🥔",
-      "status": "none",
-      "updated": "2026-12-17T17:31:12.310Z"
+      "status": "out",
+      "updated": "2026-12-17T17:59:51.537Z",
+      "forPlan": "none"
     },
     {
       "id": "7013ec24-6992-4d0a-84cd-503677b5c276",
@@ -1318,8 +1319,9 @@
       "id": "ba60d54f-3072-40f2-8f05-b63e6e7b0ec1",
       "name": "Cookies",
       "cat": "🍿",
-      "status": "none",
-      "updated": "2026-12-17T17:31:12.310Z"
+      "status": "out",
+      "updated": "2026-12-17T17:59:51.537Z",
+      "forPlan": "none"
     },
     {
       "id": "bb3a4e52-9406-4004-9b42-3a9a9ae85c99",
@@ -3152,13 +3154,16 @@
           "items": [
             "Apples",
             "Bananas",
-            "Cuties"
+            "Cuties",
+            "Bagels",
+            "Cookies",
+            "Cream Cheese"
           ],
           "day": 5,
           "meal": "🍿"
         }
       ],
-      "updated": "2026-12-17T17:59:29.889Z"
+      "updated": "2026-12-17T17:59:51.537Z"
     },
     "2026-12-20": {
       "meals": [
