@@ -1,5 +1,13 @@
 {
-  "items": [],
+  "items": [
+    {
+      "id": "067e4bf3-fbf3-4e92-8725-ace38aa813c1",
+      "name": "Apples",
+      "cat": "🍎",
+      "status": "have",
+      "updated": "2026-12-17T04:10:34.133Z"
+    }
+  ],
   "recipes": [],
   "weeks": {},
   "checked": []
