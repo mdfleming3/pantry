@@ -153,7 +153,7 @@ function renderGrocery(root) {
         d.checked = on ? [...new Set([...d.checked, i.id])] : d.checked.filter((x) => x !== i.id);
         d.checkedAt = stamp();
       }));
-      return el("article", { className: "task" + (checked.has(i.id) ? " done" : "") }, cb, ...row(title(i), [i.oneOff ? "One-off" : LABEL[i.status], plannedFor(db, i).join(", ")].filter(Boolean).join(" · for "), () => openItem(i)));
+      return el("article", { className: "task" + (checked.has(i.id) ? " done" : "") }, cb, ...row(title(i), [i.oneOff ? "One-off" : LABEL[i.status], plannedFor(db, i).join(", ")].filter(Boolean).join(" · for "), () => openItem(i, false, true)));
     })), `pantry.list${cat}Closed`));
   }
 }
@@ -390,7 +390,8 @@ const itemDialog = $("#item-dialog"), itemForm = $("#item-form"), fi = itemForm.
 // Grocery mode: adding from the Grocery list, or editing a one-off. It goes on the list as Out; "Also add to inventory"
 // decides whether it stays after shopping (unticked = a one-off that drops off once bought).
 let editingItem = null, groceryMode = false;
-function openItem(i, grocery = false) {
+// fromList: opened on the Grocery list, where an item can also be tagged for a meal (Brussels Sprouts → Tue dinner).
+function openItem(i, grocery = false, fromList = grocery) {
   editingItem = i?.id || null;
   groceryMode = grocery || !!i?.oneOff;
   itemForm.reset();
@@ -401,23 +402,54 @@ function openItem(i, grocery = false) {
   $("#inv-field").hidden = !groceryMode;
   fi.inv.checked = false;
   $("#item-delete").hidden = !i;
+  $("#meal-field").hidden = !fromList;
+  if (fromList) {
+    // Days left this week, then all of next week.
+    const today = new Date().getDay(), days = [...DAYS.map((_, d) => [0, d]).filter(([, d]) => d >= today), ...DAYS.map((_, d) => [1, d])];
+    fi.forday.replaceChildren(el("option", { value: "", textContent: "No meal" }),
+      ...days.map(([w, d]) => el("option", { value: `${w}:${d}`, textContent: `${w ? "Next " : d === today ? "Today, " : ""}${dayLabel(d, w)}` })));
+    const tags = i ? plannedFor(db, i).filter((t) => !live(db.recipes).some((r) => r.name === t)) : [];
+    $("#meal-current").textContent = tags.length ? `Already for ${tags.join(", ")}` : "";
+    $("#meal-current").hidden = !tags.length;
+  }
+  showSeason();
   itemDialog.showModal();
   if (!i && !phone.matches) fi.name.focus();
 }
+// When it's in season, for fruit, vegetables and herbs.
+const SEASONAL = ["🍎", "🥬", "🌿"];
+function showSeason() {
+  const cat = fi.cat.value || catOf(db.items.find((y) => y.id === editingItem)?.cat || ""), name = fi.name.value.trim();
+  const text = name && SEASONAL.includes(cat) ? seasonText(name) : null, now = text && inSeason({ name });
+  $("#season-field").textContent = !name || !SEASONAL.includes(cat) ? "" : text ? `${now ? "🌱 In season now" : "In season"} · ${text}` : "Season unknown";
+  $("#season-field").hidden = !$("#season-field").textContent;
+}
+fi.name.addEventListener("input", showSeason);
+for (const r of fi.cat) r.addEventListener("change", showSeason);
 itemForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = fi.name.value.trim();
   if (!name) return;
   const data = { name, cat: fi.cat.value || DEFAULT_CAT, status: fi.status.value || "have", forPlan: undefined, updated: stamp() }; // set by hand: no longer tied to a plan
   if (groceryMode) Object.assign(data, { status: "out", oneOff: fi.inv.checked ? undefined : true });
+  const forDay = $("#meal-field").hidden ? "" : fi.forday.value, forMeal = fi.formeal.value || "🍽️";
   itemDialog.close();
   change((d) => {
     const x = editingItem ? d.items.find((y) => y.id === editingItem) : findItem(d.items, name); // adding a name you have updates it
     if (x && !x.oneOff && groceryMode) data.oneOff = undefined; // already in the inventory: just put it on the list
     if (x && !fi.cat.value) data.cat = x.cat; // no category picked: keep the one it has
     if (x) Object.assign(x, data); else d.items.push({ id: crypto.randomUUID(), ...data });
+    if (forDay && forMeal) tagForMeal(d, name, forDay, forMeal);
   });
 });
+// Put an item on a day's meal: joins that meal's item list, or starts one.
+function tagForMeal(d, name, forDay, meal) {
+  const [w, day] = forDay.split(":").map(Number), wk = weekOf(new Date(), w), entries = planEntries(d, wk);
+  const e = entries.find((m) => m.items && m.day === day && m.meal === meal);
+  if (e && e.items.some((n) => key(n) === key(name))) return;
+  if (e) e.items = [...e.items, name]; else entries.push({ items: [name], day, meal });
+  d.weeks = { ...d.weeks, [wk]: { meals: entries, updated: stamp() } };
+}
 $("#item-delete").addEventListener("click", () => {
   const id = editingItem;
   itemDialog.close();

@@ -44,6 +44,20 @@ function seasonOf(name) {
 }
 // Is the item in season in the given month (any category: potatoes may be filed under Grains)?
 const inSeason = (item, now = new Date()) => !!SEASON[seasonOf(item.name)]?.includes(now.getMonth() + 1);
+// When an item is in season, as text: "Sep–Dec", "Jan–Feb, Aug–Sep", "All year"; null if unknown.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function seasonText(name) {
+  const m = SEASON[seasonOf(name)];
+  if (!m) return null;
+  if (m.length === 12) return "All year";
+  const runs = [];
+  for (const x of [...m].sort((a, b) => a - b)) {
+    const last = runs[runs.length - 1];
+    if (last && x === last[1] + 1) last[1] = x; else runs.push([x, x]);
+  }
+  if (runs.length > 1 && runs[0][0] === 1 && runs[runs.length - 1][1] === 12) runs[0][0] = runs.pop()[0]; // Nov–Feb wraps the new year
+  return runs.map(([a, b]) => (a === b ? MONTHS[a - 1] : `${MONTHS[a - 1]}–${MONTHS[b - 1]}`)).join(", ");
+}
 const EMPTY = () => ({ items: [], recipes: [], weeks: {}, checked: [] });
 const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase(); // jalapeño = jalapeno
 const live = (list) => (list || []).filter((x) => !x.deleted);
@@ -126,7 +140,8 @@ function plannedFor(data, item, now = new Date()) {
   const uses = (names) => names.some((n) => key(n) === key(item.name)), out = [];
   for (const m of upcomingPlan(data, now)) {
     if (!uses(entryNames(data, m))) continue;
-    const label = m.items ? `${m.meal || ""} ${m.day == null ? "" : DAYS[m.day]}`.trim() : live(data.recipes).find((r) => r.id === m.id)?.name;
+    const date = m.day == null ? "" : `${DAYS[m.day]} ${new Date(+m.wk.slice(0, 4), +m.wk.slice(5, 7) - 1, +m.wk.slice(8) + m.day).getDate()}`;
+    const label = m.items ? `${m.meal || ""} ${date}`.trim() : live(data.recipes).find((r) => r.id === m.id)?.name;
     if (label && !out.includes(label)) out.push(label);
   }
   return out;
@@ -205,4 +220,4 @@ function merge(a, b, now = Date.now()) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, upcomingPlan, plannedFor, entryNames, CATS, catName, catOf, key, closeItem, suggestItems, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };
+if (typeof module !== "undefined") module.exports = { seasonText, tagsIn, usedIn, upcomingPlan, plannedFor, entryNames, CATS, catName, catOf, key, closeItem, suggestItems, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };

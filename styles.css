@@ -230,3 +230,9 @@ dialog .ing-line .ing-item { flex: 1; width: auto; }
 #items-list .sub { padding-top: 0.8rem; padding-bottom: 0.35rem; }
 .pick-item.need { color: var(--muted); }
 .pick-item.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+
+/* Item sheet: season line, and "For a meal" on the Grocery list */
+.season-line { margin: 0.4rem 0 0; }
+.meal-for { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.meal-for select { flex: 1 1 9rem; min-width: 0; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 0.55rem 0.6rem; font: inherit; }
+#formeal-picker { flex: 0 0 auto; }

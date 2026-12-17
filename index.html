@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Pantry">
   <meta name="theme-color" content="#212121">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <nav class="tabs">
@@ -39,6 +39,7 @@
         <label title="Spices"><input type="radio" name="cat" value="🧂"><span>🧂</span></label>
         <label title="Snacks"><input type="radio" name="cat" value="🍿"><span>🍿</span></label>
       </div>
+      <p class="hint season-line" id="season-field" hidden></p>
       <div id="status-field">
         <div class="field-label">Status</div>
         <div class="tags words">
@@ -46,6 +47,19 @@
           <label><input type="radio" name="status" value="low"><span>Low</span></label>
           <label><input type="radio" name="status" value="out"><span>Out</span></label>
           <label><input type="radio" name="status" value="none"><span>Not Needed</span></label>
+        </div>
+      </div>
+      <div id="meal-field" hidden>
+        <div class="field-label">For a meal</div>
+        <p class="hint" id="meal-current" hidden></p>
+        <div class="meal-for">
+          <select name="forday" aria-label="Day"></select>
+          <div class="tags words" id="formeal-picker">
+            <label title="Breakfast"><input type="radio" name="formeal" value="🍳" aria-label="Breakfast"><span>🍳</span></label>
+            <label title="Lunch"><input type="radio" name="formeal" value="🥪" aria-label="Lunch"><span>🥪</span></label>
+            <label title="Snack"><input type="radio" name="formeal" value="🍿" aria-label="Snack"><span>🍿</span></label>
+            <label title="Dinner (default)"><input type="radio" name="formeal" value="🍽️" aria-label="Dinner"><span>🍽️</span></label>
+          </div>
         </div>
       </div>
       <label class="check" id="inv-field"><input type="checkbox" name="inv"><span>Also add to inventory<small>Unticked, it drops off the list once you're done shopping.</small></span></label>
@@ -160,7 +174,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=12"></script>
-  <script src="app.js?v=12"></script>
+  <script src="lib.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
