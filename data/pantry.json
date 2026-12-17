@@ -708,19 +708,20 @@
         "Macadamia nuts",
         "Walnuts",
         "Brazil Nut",
-        "Chia Seed",
-        "Flaxseed",
+        "Chia Seeds",
+        "Flax Seeds",
         "Sunflower Seeds",
         "Cinnamon",
         "Cocoa Powder",
         "Blueberries",
+        "Raspberries",
         "Cherries",
         "Pomegranate Seeds",
         "Almond Milk"
       ],
-      "ingredientText": "[Macadamia nuts]\n[Walnuts]\n[Brazil Nut]\n[Chia Seed]\n[Flaxseed]\n[Sunflower Seeds]\n[Cinnamon]\n[Cocoa Powder]\n[Blueberries]\n[Raspberries\n[Cherries]\n[Pomegranate Seeds]\n[Almond Milk]",
+      "ingredientText": "[Macadamia nuts]\n[Walnuts]\n[Brazil Nut]\n[Chia Seeds]\n[Flax Seeds]\n[Sunflower Seeds]\n[Cinnamon]\n[Cocoa Powder]\n[Blueberries]\n[Raspberries]\n[Cherries]\n[Pomegranate Seeds]\n[Almond Milk]",
       "steps": [],
-      "updated": "2026-12-17T04:36:58.118Z"
+      "updated": "2026-12-17T17:02:29.602Z"
     },
     {
       "id": "1fbf0b90-a5c4-4f7a-b16c-40f107bfe97c",
