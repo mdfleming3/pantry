@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { tagsIn, usedIn, nextStatus, catName, findItem, closeItem, suggestItems, inSeason, seasonOf, inventoryItems, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
+const { upcomingPlan, plannedFor, tagsIn, usedIn, nextStatus, catName, findItem, closeItem, suggestItems, inSeason, seasonOf, inventoryItems, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
 
 assert.equal(nextStatus("have"), "low");
 assert.equal(nextStatus("low"), "out");
@@ -85,10 +85,11 @@ assert.deepEqual(parseSteps("1. Chop\n\n2) Fry\n- Serve\nTaste"), ["Chop", "Fry"
 assert.deepEqual(recipeParts({ notes: "Ingredients:\n2 [eggs]\n\nWhisk well.\nCook.", ingredients: ["eggs", "salt"] }),
   { ingredientText: "2 [eggs]\n[salt]", steps: ["Whisk well.", "Cook."] });
 assert.deepEqual(recipeParts({ ingredientText: "[a]", steps: ["x"] }), { ingredientText: "[a]", steps: ["x"] });
-assert.deepEqual(byMeal([{ r: { cat: "🍳" } }, { r: {} }, { r: { cat: "🍰" } }]).map(([c, l]) => [c, l.length]), [["🍳", 1], ["🥪", 0], ["🍽️", 1], ["🍰", 1]]);
+assert.deepEqual(byMeal([{ r: { cat: "🍳" } }, { r: {} }, { r: { cat: "🍰" } }]).map(([c, l]) => [c, l.length]), [["🍳", 1], ["🥪", 0], ["🍽️", 1], ["🍿", 0], ["🍰", 1]]);
 assert.deepEqual(byCuisine([{ r: { cuisine: "🍛" } }, { r: {} }, { r: { cuisine: "🥢" } }]).map(([c]) => c), ["🥢", "🍛", "🍲"]);
 assert.equal(slotOf("🍰"), "🍽️");
 assert.equal(slotOf("🥪"), "🥪");
+assert.equal(slotOf("🍿"), "🍿"); // snacks have their own slot
 
 console.log("ok");
 
@@ -106,3 +107,11 @@ assert.deepEqual(tagsIn("[Eggs]\n2 [egg]\n[Chia Seed]"), ["Eggs", "Chia Seed"]);
 assert.deepEqual(suggestItems(pantry, "br").map((i) => i.name), ["Broccoli", "Brown Rice"]);
 assert.deepEqual(suggestItems(pantry, "rice").map((i) => i.name), ["Brown Rice"]);
 assert.equal(catName("🍞"), "Carbs"); // old Grains items show under Carbs
+
+// upcoming plan: from today on this week, all of next week; Dine out / None have no recipe
+const thu = new Date(2026, 11, 17); // Thursday; week of Sun Dec 13, next week Dec 20
+const plans = { ...EMPTY(), recipes: [{ id: "a", name: "Tacos", ingredients: ["Tortillas", "Salsa"] }, { id: "b", name: "Soup", ingredients: ["Onions"] }],
+  weeks: { "2026-12-13": { meals: [{ id: "a", day: 5 }, { id: "b", day: 1 }, { special: "out", day: 6 }] }, "2026-12-20": { meals: [{ id: "b", day: 0 }] } } };
+assert.deepEqual(upcomingPlan(plans, thu).map((m) => `${m.wk}:${m.id}`), ["2026-12-13:a", "2026-12-20:b"]); // Monday's soup is past
+assert.deepEqual(plannedFor(plans, { name: "salsa" }, thu), ["Tacos"]);
+assert.deepEqual(plannedFor(plans, { name: "Cheese" }, thu), []);

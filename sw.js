@@ -1,5 +1,5 @@
 // Offline shell: network first (so updates show up), cached copy when offline. GitHub API calls are never cached.
-const CACHE = "pantry-v5";
+const CACHE = "pantry-v6";
 const SHELL = ["./", "index.html", "styles.css", "lib.js", "app.js", "manifest.webmanifest", "icon-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));

@@ -107,8 +107,22 @@ const inventoryItems = (data) => live(data.items).filter((i) => !i.oneOff);
 const MEAL_CATS = [["🍳", "Breakfast"], ["🥪", "Lunch"], ["🍽️", "Dinner"], ["🍿", "Snack"], ["🥗", "Side"], ["🍰", "Dessert"]];
 const DEFAULT_MEAL = "🍽️";
 const mealName = (c) => (MEAL_CATS.find(([e]) => e === c) || [, ""])[1];
-const SLOTS = [["🍳", "Breakfast"], ["🥪", "Lunch"], ["🍽️", "Dinner"]]; // the three meals shown for each day
-const slotOf = (cat) => (cat === "🍳" || cat === "🥪" ? cat : "🍽️"); // snacks, sides and desserts sit with dinner
+const SLOTS = [["🍳", "Breakfast"], ["🥪", "Lunch"], ["🍿", "Snack"], ["🍽️", "Dinner"]]; // the meals shown for each day
+const slotOf = (cat) => (cat === "🍳" || cat === "🥪" || cat === "🍿" ? cat : "🍽️"); // sides and desserts sit with dinner
+// Plan entries with a recipe (not Dine out / None) from today through next week: [{ id, wk, day, meal }].
+function upcomingPlan(data, now = new Date()) {
+  const today = now.getDay(), out = [];
+  for (const w of [0, 1]) {
+    const wk = weekOf(now, w);
+    for (const m of planEntries(data, wk)) if (m.id && !m.special && (w || m.day == null || m.day >= today)) out.push({ ...m, wk });
+  }
+  return out;
+}
+// Names of the upcoming planned meals that use an item (what the grocery list shows it's "for").
+function plannedFor(data, item, now = new Date()) {
+  const ids = new Set(upcomingPlan(data, now).map((m) => m.id));
+  return live(data.recipes).filter((r) => ids.has(r.id) && (r.ingredients || []).some((n) => key(n) === key(item.name))).map((r) => r.name);
+}
 const CUISINES = [["🥢", "Asian"], ["🫒", "Mediterranean"], ["🍛", "Indian"], ["🌮", "Mexican"], ["🍝", "Italian"],
   ["🧆", "Middle Eastern"], ["🍔", "American"], ["🍲", "Other"]];
 const DEFAULT_CUISINE = "🍲";
@@ -141,7 +155,7 @@ function groupBy(ranked, cats, field, fallback, keepEmpty = []) {
   for (const x of ranked) m.get(m.has(x.r[field]) ? x.r[field] : fallback).push(x);
   return [...m].filter(([c, l]) => l.length || keepEmpty.includes(c));
 }
-const byMeal = (ranked) => groupBy(ranked, MEAL_CATS, "cat", DEFAULT_MEAL, SLOTS.map(([c]) => c)); // Breakfast, Lunch, Dinner always show
+const byMeal = (ranked) => groupBy(ranked, MEAL_CATS, "cat", DEFAULT_MEAL, SLOTS.map(([c]) => c)); // Breakfast, Lunch, Snack, Dinner always show
 const byCuisine = (ranked) => groupBy(ranked, CUISINES, "cuisine", DEFAULT_CUISINE);
 
 // Recipes with the share of their ingredients in stock (Have or Low), best first.
@@ -183,4 +197,4 @@ function merge(a, b, now = Date.now()) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, CATS, catName, catOf, key, closeItem, suggestItems, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };
+if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, upcomingPlan, plannedFor, CATS, catName, catOf, key, closeItem, suggestItems, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };

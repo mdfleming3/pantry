@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Pantry">
   <meta name="theme-color" content="#212121">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <nav class="tabs">
@@ -119,6 +119,10 @@
       <input id="pick-search" type="search" placeholder="Search recipes or ingredients" autocomplete="off" enterkeyhint="search" aria-label="Search recipes">
       <button type="button" class="btn chip" id="pick-new">+ New recipe</button>
     </div>
+    <div class="pick-quick">
+      <button type="button" class="btn chip" id="pick-out">🍴 Dine out</button>
+      <button type="button" class="btn chip" id="pick-none">— None</button>
+    </div>
     <div id="pick-list"></div>
     <div class="actions">
       <span class="spacer"></span>
@@ -141,7 +145,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="lib.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

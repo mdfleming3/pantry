@@ -207,3 +207,17 @@ dialog .ing-line .ing-item { flex: 1; width: auto; }
 .ing-hint:empty { display: none; }
 .ing-hint button { all: unset; color: var(--warn); cursor: pointer; text-decoration: underline; }
 #ing-add { margin-top: 0.1rem; }
+
+/* Recipe picker: Dine out / None, and recipes grouped by cuisine (folding) */
+.pick-quick { display: flex; gap: 0.4rem; margin: 0.5rem 0 0.2rem; }
+.pick-group > summary { list-style: none; cursor: pointer; padding: 0.7rem 0 0.2rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; gap: 0.4rem; }
+.pick-group > summary::-webkit-details-marker { display: none; }
+.pick-group > summary::after { content: ""; width: 0.35rem; height: 0.35rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.15s; }
+.pick-group:not([open]) > summary::after { transform: rotate(-45deg); }
+.pick-group .task:last-child { border-bottom: none; }
+/* Dine out / None on the plan */
+.meal-card.special .task-title { color: var(--muted); font-weight: 500; }
+/* Recipe view: this week's remaining days, then next week */
+#rv-days { display: block; }
+.rv-week { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.5rem; }
+.rv-week .muted { flex-basis: 100%; }
