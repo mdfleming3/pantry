@@ -539,8 +539,9 @@
       "id": "557ed793-cb78-448a-b63e-5a63752a4940",
       "name": "Blueberries",
       "cat": "🍎",
-      "status": "none",
-      "updated": "2026-12-17T17:08:06.368Z"
+      "status": "out",
+      "updated": "2026-12-17T18:54:12.192Z",
+      "forPlan": "none"
     },
     {
       "id": "55ad8afe-86a7-42ae-a34e-d184287e0b2e",
@@ -1520,8 +1521,9 @@
       "id": "d6be084c-fce8-4341-982f-f5000e534513",
       "name": "Cherries",
       "cat": "🍎",
-      "status": "none",
-      "updated": "2026-12-17T17:08:09.308Z"
+      "status": "out",
+      "updated": "2026-12-17T18:54:12.193Z",
+      "forPlan": "none"
     },
     {
       "id": "d799a692-fd12-4878-a7ee-a91743f8fd97",
@@ -3202,9 +3204,14 @@
           "id": "0fafa5e3-7b26-4c63-b37a-c50342cf74a7",
           "day": 1,
           "meal": "🍽️"
+        },
+        {
+          "id": "1ab4dabd-cea3-4691-9195-731fbaacbda8",
+          "day": 6,
+          "meal": "🍳"
         }
       ],
-      "updated": "2026-12-17T17:38:51.864Z"
+      "updated": "2026-12-17T18:54:12.192Z"
     }
   },
   "checked": [],
