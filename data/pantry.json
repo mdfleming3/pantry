@@ -926,7 +926,8 @@
       "name": "Canned Tuna",
       "cat": "🍗",
       "status": "none",
-      "updated": "2026-12-17T17:04:14.000Z"
+      "updated": "2026-12-17T17:10:05.051Z",
+      "deleted": true
     },
     {
       "id": "af0e212d-3ba1-439d-ab3b-4bce6a42dafb",
