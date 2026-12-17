@@ -744,7 +744,7 @@
     },
     {
       "id": "492bd47f-dd35-46d8-848b-36b49eef054f",
-      "name": "Yogurt Bowl",
+      "name": "Yogurt Oatmeal Bowl",
       "cat": "🍳",
       "cuisine": "🍲",
       "ingredients": [
@@ -758,7 +758,7 @@
       ],
       "ingredientText": "[Oatmeal]\n[Greek Yogurt]\n[Apples]\n[Cinnamon]\n[Honey]\n[Pumpkin Seeds]\n[Flax Seeds]",
       "steps": [],
-      "updated": "2026-12-17T04:17:24.607Z"
+      "updated": "2026-12-17T17:02:09.800Z"
     }
   ],
   "weeks": {
