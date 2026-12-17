@@ -195,8 +195,9 @@
       "id": "24df56e5-c8fb-4c69-9612-039fd8219363",
       "name": "Yellow Potatoes",
       "cat": "🥔",
-      "status": "none",
-      "updated": "2026-12-17T17:31:12.310Z"
+      "status": "out",
+      "updated": "2026-12-17T18:02:30.131Z",
+      "forPlan": "none"
     },
     {
       "id": "26f0dba1-11c5-4cd2-a9ac-3ae49d594b64",
@@ -3169,9 +3170,14 @@
           ],
           "day": 4,
           "meal": "🍿"
+        },
+        {
+          "id": "6599727d-4e76-45b4-92b1-f644bcb68b7d",
+          "day": 4,
+          "meal": "🍳"
         }
       ],
-      "updated": "2026-12-17T18:02:03.827Z"
+      "updated": "2026-12-17T18:02:30.130Z"
     },
     "2026-12-20": {
       "meals": [
