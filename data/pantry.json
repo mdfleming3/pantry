@@ -286,8 +286,9 @@
       "id": "2fb783d4-64c6-453b-a31e-8ff144dd99da",
       "name": "Burger Buns",
       "cat": "🥔",
-      "status": "none",
-      "updated": "2026-12-17T17:31:12.310Z"
+      "status": "out",
+      "updated": "2026-12-17T17:51:09.146Z",
+      "forPlan": "none"
     },
     {
       "id": "306940e9-34bd-4b7d-a34b-0796857a95d7",
@@ -1762,8 +1763,9 @@
       "id": "ffdf8081-a174-4315-a2c9-e5e7729e51ad",
       "name": "Cheddar Cheese",
       "cat": "🧀",
-      "status": "none",
-      "updated": "2026-12-17T17:04:14.000Z"
+      "status": "out",
+      "updated": "2026-12-17T17:51:09.146Z",
+      "forPlan": "none"
     }
   ],
   "recipes": [
@@ -3122,9 +3124,14 @@
           "special": "none",
           "day": 5,
           "meal": "🍿"
+        },
+        {
+          "id": "c24bf19a-ac75-4603-b9f9-f5baa31d58c3",
+          "day": 5,
+          "meal": "🍽️"
         }
       ],
-      "updated": "2026-12-17T17:50:32.534Z"
+      "updated": "2026-12-17T17:51:09.146Z"
     },
     "2026-12-20": {
       "meals": [
