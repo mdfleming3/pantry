@@ -15,11 +15,25 @@
       "updated": "2026-12-17T16:22:09.000Z"
     },
     {
+      "id": "021cd4af-962a-442a-b522-b17eb9cd9581",
+      "name": "Taco Seasoning",
+      "cat": "🧂",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "02a46d92-2581-4b12-ad70-b0154ea7d5b7",
       "name": "Red Pepper Flakes",
       "cat": "🧂",
       "status": "have",
       "updated": "2026-12-17T17:13:46.131Z"
+    },
+    {
+      "id": "04ec32a0-ae02-44c3-ba41-6bf9f43ca82c",
+      "name": "Gochujang",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "04ed6bc2-6c88-43ba-a3b6-1decb8f1608a",
@@ -114,6 +128,20 @@
       "updated": "2026-12-17T17:04:14.000Z"
     },
     {
+      "id": "16c7cc44-57fb-469f-805a-8b70b5fc35c9",
+      "name": "Semi-Sweet Chocolate Chips",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "1762d70b-4703-4300-976e-9429d0597e1c",
+      "name": "Sparkling Water",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "17b3ab3d-dc1c-4e08-a889-6b0f468afd5c",
       "name": "Milk",
       "cat": "🧀",
@@ -135,6 +163,20 @@
       "updated": "2026-12-17T17:13:37.341Z"
     },
     {
+      "id": "1d90cddb-a8ac-45f9-8e40-9af60e7854de",
+      "name": "Steak",
+      "cat": "🍗",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "20dae6aa-9f02-425a-b805-14041e5fdb63",
+      "name": "Coconut Water",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "20e2a394-a305-49bd-a30d-af110f33a8ba",
       "name": "Pinto Beans",
       "cat": "🍗",
@@ -147,6 +189,20 @@
       "cat": "🍎",
       "status": "have",
       "updated": "2026-12-17T16:27:20.670Z"
+    },
+    {
+      "id": "24df56e5-c8fb-4c69-9612-039fd8219363",
+      "name": "Yellow Potatoes",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "26f0dba1-11c5-4cd2-a9ac-3ae49d594b64",
+      "name": "Graham Crackers",
+      "cat": "🍿",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "27cfd398-d165-483d-a492-55751c30470b",
@@ -168,6 +224,13 @@
       "cat": "🥫",
       "status": "have",
       "updated": "2026-12-17T17:12:39.635Z"
+    },
+    {
+      "id": "29f4b3af-bd29-41a2-aeab-a0b85ba0fe9d",
+      "name": "Red Curry Paste",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "2b0130a9-9676-453e-80a7-dc101f029da3",
@@ -219,6 +282,13 @@
       "updated": "2026-12-17T16:22:09.000Z"
     },
     {
+      "id": "2fb783d4-64c6-453b-a31e-8ff144dd99da",
+      "name": "Burger Buns",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "306940e9-34bd-4b7d-a34b-0796857a95d7",
       "name": "Rosemary",
       "cat": "🌿",
@@ -231,6 +301,20 @@
       "cat": "🍎",
       "status": "none",
       "updated": "2026-12-17T16:22:09.000Z"
+    },
+    {
+      "id": "3190efed-c88d-438b-899f-1a5479419aa1",
+      "name": "Pesto",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "322d37ce-eb16-421f-902d-7d6628e0cc80",
+      "name": "Cheese Sticks",
+      "cat": "🧀",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "326f4d13-0c7f-4212-a0b3-04808f51411b",
@@ -289,6 +373,13 @@
       "updated": "2026-12-17T16:22:09.000Z"
     },
     {
+      "id": "3d944362-e58f-4ea3-8498-495f4b6aa639",
+      "name": "Doenjang",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "3ff6149d-60f2-4be7-a4f2-1aaac5beeffb",
       "name": "Kefir",
       "cat": "🧀",
@@ -301,6 +392,13 @@
       "cat": "🥔",
       "status": "have",
       "updated": "2026-12-17T16:43:52.000Z"
+    },
+    {
+      "id": "42c101e9-1046-4114-84b6-3b11569abf96",
+      "name": "Wild Rice",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "43d1f1a9-2344-47b6-adad-58d35d11a230",
@@ -343,6 +441,13 @@
       "cat": "🧂",
       "status": "have",
       "updated": "2026-12-17T17:13:39.789Z"
+    },
+    {
+      "id": "46ca875a-a19c-41df-b47b-0f606a7ec229",
+      "name": "Ghee",
+      "cat": "🥑",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "47bbae21-9178-49ce-a65b-9bd72d66c0bd",
@@ -394,6 +499,20 @@
       "updated": "2026-12-17T17:12:07.683Z"
     },
     {
+      "id": "4ea37fb3-0222-472e-97ff-51f6ac551adc",
+      "name": "Butternut Squash",
+      "cat": "🥬",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "5178157e-9d29-4ca5-85a6-28302bb32ce4",
+      "name": "Matzah",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "51c178e0-4b42-496e-ae88-dec75ce29c4f",
       "name": "White Rice",
       "cat": "🥔",
@@ -406,6 +525,13 @@
       "cat": "🍗",
       "status": "none",
       "updated": "2026-12-17T17:04:14.000Z"
+    },
+    {
+      "id": "54c01356-e8b1-4c70-874f-a62651738c56",
+      "name": "Jerk Seasoning",
+      "cat": "🧂",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "557ed793-cb78-448a-b63e-5a63752a4940",
@@ -441,6 +567,13 @@
       "cat": "🧂",
       "status": "have",
       "updated": "2026-12-17T17:13:27.364Z"
+    },
+    {
+      "id": "57375fd1-8ff6-498e-af53-7d4e0a301a5a",
+      "name": "Soba Noodles",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "5799c33b-43cb-4c72-a7fe-e6a0fde331df",
@@ -501,6 +634,20 @@
       "updated": "2026-12-17T17:10:51.877Z"
     },
     {
+      "id": "5f984988-da0a-40dd-95c7-d43cf7a9694a",
+      "name": "Cereal",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "5fb4e73c-f57b-4508-b915-bf8f45d24b74",
+      "name": "Marinara Sauce",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "60a3caa6-4d3a-4b67-b4c6-2d1820ae4f71",
       "name": "Sesame Oil",
       "cat": "🥫",
@@ -513,6 +660,13 @@
       "cat": "🥔",
       "status": "out",
       "updated": "2026-12-17T16:43:52.000Z"
+    },
+    {
+      "id": "60d9af21-d758-4293-b095-41f119233fca",
+      "name": "Garam Masala",
+      "cat": "🧂",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "6189bcc5-5657-4ce4-aec1-9b0f4a1e59d6",
@@ -558,6 +712,13 @@
       "updated": "2026-12-17T05:02:17.853Z"
     },
     {
+      "id": "6653046b-15c8-41ac-bb69-4bc266527c20",
+      "name": "Peppermint Bark",
+      "cat": "🍿",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "6920d62d-9855-434a-ad96-6a13ee7b28bc",
       "name": "Nutmeg",
       "cat": "🧂",
@@ -578,6 +739,13 @@
       "cat": "🍎",
       "status": "have",
       "updated": "2026-12-17T04:19:20.165Z"
+    },
+    {
+      "id": "6a6ac2e5-8cd5-47e8-8ed2-a9419ab64c66",
+      "name": "Shredded Mexican Cheese",
+      "cat": "🧀",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "6a9e0a02-e8d2-4d88-a1f1-cbbba7e1a937",
@@ -615,6 +783,20 @@
       "updated": "2026-12-17T16:43:52.000Z"
     },
     {
+      "id": "6f8cbe0f-d88b-4a44-860d-22956571cac4",
+      "name": "Bagels",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "7013ec24-6992-4d0a-84cd-503677b5c276",
+      "name": "Dried Cranberries",
+      "cat": "🍎",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "714c9a2e-5ddd-4bc8-94d0-90ebc20cd3de",
       "name": "Almond Milk",
       "cat": "🧀",
@@ -643,6 +825,13 @@
       "updated": "2026-12-17T04:44:59.113Z"
     },
     {
+      "id": "74d53b94-bae6-4728-99ae-a38a5c4959d3",
+      "name": "Refried Beans",
+      "cat": "🍗",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "76020e36-23af-43bc-ad3e-6981b47d972a",
       "name": "Brown Sugar",
       "cat": "🥫",
@@ -664,11 +853,32 @@
       "updated": "2026-12-17T04:38:35.746Z"
     },
     {
+      "id": "7c0ad4c4-f04e-4fa3-b70e-b61e1baa6a3c",
+      "name": "Protein Bars",
+      "cat": "🍿",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "7dc607a1-fb2c-40c4-85fe-ebd7084f985b",
       "name": "Black Beans",
       "cat": "🍗",
       "status": "have",
       "updated": "2026-12-17T05:01:51.918Z"
+    },
+    {
+      "id": "7e14f570-6be8-455d-a4ea-86bb1c7d5aa8",
+      "name": "Toaster Pastries",
+      "cat": "🍿",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "7eb41b0b-7ecf-46d6-89fd-9967b8eebe23",
+      "name": "Applesauce",
+      "cat": "🍿",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "8076c57e-2b29-47d3-aeb5-b6e4c5e82ecd",
@@ -785,6 +995,13 @@
       "updated": "2026-12-17T16:43:52.000Z"
     },
     {
+      "id": "920bdd52-b92e-4687-999d-0ec917fee40b",
+      "name": "Kimchi",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "92679b31-ae81-4048-a1b9-0631d5c664d8",
       "name": "Pumpkin Seeds",
       "cat": "🥑",
@@ -799,6 +1016,20 @@
       "updated": "2026-12-17T17:04:14.000Z"
     },
     {
+      "id": "942bcd5c-3f36-4f61-9b16-94c92afd76f1",
+      "name": "Beef Broth",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "94ecba69-22da-411c-90e1-b2b2a8cdcc10",
+      "name": "Cod",
+      "cat": "🍗",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "951cf655-bf3a-42d2-a963-fa835f72207c",
       "name": "Baking Soda",
       "cat": "🥫",
@@ -811,6 +1042,13 @@
       "cat": "🥬",
       "status": "out",
       "updated": "2026-12-17T16:54:11.689Z"
+    },
+    {
+      "id": "96ada116-ea68-4f3b-800c-28d139515065",
+      "name": "Ice Cream",
+      "cat": "🍿",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "97be5c6b-dbe1-444d-92df-1313a56bfaa3",
@@ -841,6 +1079,13 @@
       "updated": "2026-12-17T16:54:24.106Z"
     },
     {
+      "id": "9c1611ca-89db-4d64-8715-79bad1eea95b",
+      "name": "Black Olives",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "9c75cd26-7fde-48fa-a6e2-2c5a1dab413f",
       "name": "Vegetable Oil",
       "cat": "🥑",
@@ -862,6 +1107,13 @@
       "updated": "2026-12-17T16:29:00.927Z"
     },
     {
+      "id": "9e84f769-8c53-4a14-a983-7eab049400cf",
+      "name": "16 Bean Soup Mix",
+      "cat": "🍗",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "9f341a5f-2139-4b17-8cef-fadfc17af8db",
       "name": "Trout",
       "cat": "🍗",
@@ -876,6 +1128,13 @@
       "updated": "2026-12-17T11:22:05.837Z"
     },
     {
+      "id": "a0e68097-45d1-4dbf-b084-35644af879f6",
+      "name": "Ramen Noodles",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "a2c5b29b-bda1-4c28-88fb-17f359c25500",
       "name": "Chia Seeds",
       "cat": "🥑",
@@ -888,6 +1147,27 @@
       "cat": "🥫",
       "status": "have",
       "updated": "2026-12-17T17:11:56.467Z"
+    },
+    {
+      "id": "a5a96c5c-5354-47ec-8b3f-608a14d896ef",
+      "name": "American Cheese Slices",
+      "cat": "🧀",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "a7339ab0-0684-4ce8-8b83-bdb5e2ff65e3",
+      "name": "Coconut Milk",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "a773a44a-9ac8-45fb-b582-c87075d067e8",
+      "name": "Coffee Creamer",
+      "cat": "🧀",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "a94baaed-f338-4e16-ae28-5ce29eaea92d",
@@ -1004,6 +1284,13 @@
       "updated": "2026-12-17T17:09:34.925Z"
     },
     {
+      "id": "b7f68469-8871-4a4e-8211-3fdf6cd3bd12",
+      "name": "Baked Beans",
+      "cat": "🍗",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "b81c0085-87bc-4231-a2cc-d8d809b42192",
       "name": "Carrots",
       "cat": "🥬",
@@ -1025,6 +1312,20 @@
       "updated": "2026-12-17T16:22:09.000Z"
     },
     {
+      "id": "ba60d54f-3072-40f2-8f05-b63e6e7b0ec1",
+      "name": "Cookies",
+      "cat": "🍿",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "bb3a4e52-9406-4004-9b42-3a9a9ae85c99",
+      "name": "Pea Protein Powder",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "bb9c0f15-b780-450b-af8f-6080a100515d",
       "name": "Fig",
       "cat": "🍎",
@@ -1044,6 +1345,13 @@
       "cat": "🥔",
       "status": "none",
       "updated": "2026-12-17T17:04:14.000Z"
+    },
+    {
+      "id": "bc9251af-4abf-44e5-afb8-0d808d584011",
+      "name": "Dairy-Free Butter",
+      "cat": "🥑",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "bca3fc0e-54c3-4f8d-ab99-a364b48a1ed6",
@@ -1116,6 +1424,20 @@
       "cat": "🌿",
       "status": "none",
       "updated": "2026-12-17T17:04:14.000Z"
+    },
+    {
+      "id": "caede5a5-3d15-45f2-aaf7-c452d7eec089",
+      "name": "Naan",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "cb2202b4-60a6-4266-8dc0-6aff48b231bf",
+      "name": "Hearts of Palm",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "ce971078-ea03-4833-abac-67cf99a5ed0f",
@@ -1202,6 +1524,13 @@
       "updated": "2026-12-17T17:12:47.731Z"
     },
     {
+      "id": "db42ac92-51ff-40b9-be34-10181f27c2e5",
+      "name": "Muesli",
+      "cat": "🥔",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "ddc43854-2f52-43c5-a593-37c1b5a33412",
       "name": "Jalapeños",
       "cat": "🥬",
@@ -1230,11 +1559,53 @@
       "updated": "2026-12-17T17:12:01.975Z"
     },
     {
+      "id": "e0a921f5-2776-4278-ba35-e6ef3de82459",
+      "name": "Canola Oil",
+      "cat": "🥑",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "e1289793-c568-4726-a4a7-90d470f28a67",
+      "name": "Baby Puree Pouches",
+      "cat": "🍿",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "e143f32f-f40f-4cf2-b811-0ddf9534b21c",
       "name": "Sesame Seeds",
       "cat": "🥑",
       "status": "have",
       "updated": "2026-12-17T16:54:20.663Z"
+    },
+    {
+      "id": "e16bed8b-c907-4fe2-9c8d-cf54b4838789",
+      "name": "Crushed Tomatoes",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "e1c22951-6169-47a7-96ce-10dee86352e1",
+      "name": "White Mushrooms",
+      "cat": "🥬",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "e2d49c58-c173-4b8a-8375-3b1f05acf89d",
+      "name": "Frozen Mixed Vegetables",
+      "cat": "🥬",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "e2de8ab5-078e-4748-891c-8a3be26b80db",
+      "name": "White Miso",
+      "cat": "🥫",
+      "status": "none",
+      "updated": "2026-12-17T17:31:12.310Z"
     },
     {
       "id": "e3e583fa-9d0b-4b67-ab7d-3a1f2e0d6fae",
@@ -1394,6 +1765,202 @@
   ],
   "recipes": [
     {
+      "id": "08ef3d82-1d80-4368-9d53-1308be126802",
+      "name": "Salmon Rice Bowls",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Salmon",
+        "Brown Rice",
+        "Butternut Squash",
+        "Kale",
+        "Onions",
+        "White Vinegar",
+        "Honey",
+        "Avocados",
+        "Soy Sauce",
+        "Sesame Seeds"
+      ],
+      "ingredientText": "2 fillets [Salmon]\n1 cup [Brown Rice]\n1/2, cubed and roasted [Butternut Squash]\n1 bunch, massaged [Kale]\n1/2 red, quick-pickled [Onions]\n1/2 cup [White Vinegar]\n1 tsp [Honey]\n1 [Avocados]\nto drizzle (or tamari) [Soy Sauce]\nto sprinkle [Sesame Seeds]",
+      "steps": [
+        "Quick-pickle sliced red onion in vinegar, a pinch of salt and honey (do this ahead).",
+        "Cook brown rice; roast squash cubes at 425°F 25 min; bake salmon 12 min.",
+        "Massage kale with a little oil and salt.",
+        "Build bowls: rice, squash, kale, pickled onion, avocado, salmon. Drizzle soy sauce and sesame."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "0a322d47-22cc-4f32-aba4-0ff40ccf4d36",
+      "name": "Potato Latkes",
+      "cat": "🥗",
+      "cuisine": "🍲",
+      "ingredients": [
+        "Russet Potatoes",
+        "Onions",
+        "Eggs",
+        "Matzah",
+        "Salt",
+        "Vegetable Oil",
+        "Sour Cream",
+        "Applesauce"
+      ],
+      "ingredientText": "2 lb [Russet Potatoes]\n1 yellow [Onions]\n2 [Eggs]\n1/4 cup meal (or flour) [Matzah]\n1/2 tsp [Salt]\nfor frying [Vegetable Oil]\nto serve [Sour Cream]\nto serve [Applesauce]",
+      "steps": [
+        "Grate potatoes and onion; squeeze out as much liquid as possible in a towel.",
+        "Mix with eggs, matzah meal and salt.",
+        "Fry spoonfuls in 1/4 inch hot oil, flattening, 3–4 min per side until deep golden.",
+        "Drain on paper towels; serve with sour cream and applesauce."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "0b47d9d9-0a51-46f1-8cb8-9bbb3ef2c3ee",
+      "name": "Lemon-Garlic Cod with Roasted Carrots & Cauliflower",
+      "cat": "🍽️",
+      "cuisine": "🫒",
+      "ingredients": [
+        "Cod",
+        "Carrots",
+        "Cauliflower",
+        "Garlic",
+        "Lemons",
+        "Olive Oil",
+        "Quinoa"
+      ],
+      "ingredientText": "1 lb [Cod]\n1 lb [Carrots]\n1/2 head [Cauliflower]\n3 cloves [Garlic]\n1 [Lemons]\n2 tbsp [Olive Oil]\n1 cup dry [Quinoa]",
+      "steps": [
+        "Roast carrots and cauliflower at 425°F for 25 min.",
+        "Add cod for the last 12 min with olive oil, garlic and lemon.",
+        "Serve with quinoa."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "0f954c74-9552-4dae-9cc4-804b0cfa3c6f",
+      "name": "Red Curry Shrimp with Sweet Potato",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Shrimp",
+        "Sweet Potatoes",
+        "Coconut Milk",
+        "Red Curry Paste",
+        "Onions",
+        "Garlic",
+        "Ginger",
+        "Limes",
+        "Cilantro",
+        "White Rice"
+      ],
+      "ingredientText": "1 lb [Shrimp]\n2 [Sweet Potatoes]\n1 can [Coconut Milk]\n2 tbsp [Red Curry Paste]\n1 [Onions]\n2 cloves [Garlic]\n1 tbsp grated [Ginger]\n1 [Limes]\nfor topping [Cilantro]\n1.5 cups [White Rice]",
+      "steps": [
+        "Cook the rice.",
+        "Sauté diced onion, garlic and ginger 3 min. Add 1/2-inch sweet potato cubes and 1/2 cup water; cover and cook 10 min.",
+        "Baby: scoop out some sweet potato (and later a little shrimp) before the curry paste goes in.",
+        "Stir in curry paste and coconut milk; simmer until the potatoes are tender.",
+        "Add shrimp and cook 3–4 min until pink. Finish with lime juice and cilantro."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "0fafa5e3-7b26-4c63-b37a-c50342cf74a7",
+      "name": "Chicken Tikka Masala",
+      "cat": "🍽️",
+      "cuisine": "🍛",
+      "ingredients": [
+        "Chicken Thighs",
+        "Greek Yogurt",
+        "Garam Masala",
+        "Turmeric",
+        "Cumin",
+        "Chili Powder",
+        "Garlic",
+        "Ginger",
+        "Onions",
+        "Crushed Tomatoes",
+        "Heavy Cream",
+        "Butter",
+        "Cilantro",
+        "Naan"
+      ],
+      "ingredientText": "1.5 lb [Chicken Thighs]\n1/2 cup [Greek Yogurt]\n2 tbsp [Garam Masala]\n1 tsp [Turmeric]\n1 tsp [Cumin]\n1 tsp [Chili Powder]\n4 cloves [Garlic]\n1 tbsp grated [Ginger]\n1 [Onions]\n15 oz [Crushed Tomatoes]\n1/2 cup [Heavy Cream]\n2 tbsp [Butter]\nto serve [Cilantro]\nto serve [Naan]",
+      "steps": [
+        "Marinate chicken pieces in yogurt, half the spices, garlic and ginger (30 min or overnight).",
+        "Broil or sear the chicken until charred in spots.",
+        "Cook onion in butter 6 min; add remaining spices, then crushed tomatoes; simmer 10 min.",
+        "Stir in cream and the chicken; simmer 5 min. Serve with naan or rice and cilantro."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "0fee3cd1-d738-412e-b8fc-555bb679c579",
+      "name": "Salmon, Sweet Potatoes & Garlicky Kale",
+      "cat": "🍽️",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Salmon",
+        "Sweet Potatoes",
+        "Kale",
+        "Garlic",
+        "Lemons",
+        "Olive Oil"
+      ],
+      "ingredientText": "4 fillets [Salmon]\n3 [Sweet Potatoes]\n1 bunch [Kale]\n3 cloves [Garlic]\n1 [Lemons]\n2 tbsp [Olive Oil]",
+      "steps": [
+        "Roast cubed sweet potatoes at 425°F for 30 min; add salmon to the pan for the last 12 min.",
+        "Sauté kale with garlic and a squeeze of lemon."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "18e88edc-57ec-4333-98f6-bc3ce2b933c9",
+      "name": "Penne with Marinara & Basil",
+      "cat": "🍽️",
+      "cuisine": "🍝",
+      "ingredients": [
+        "Pasta",
+        "Marinara Sauce",
+        "Garlic",
+        "Olive Oil",
+        "Basil",
+        "Parmesan"
+      ],
+      "ingredientText": "1 lb penne [Pasta]\n24 oz [Marinara Sauce]\n2 cloves [Garlic]\n1 tbsp [Olive Oil]\n1 handful [Basil]\nto serve [Parmesan]",
+      "steps": [
+        "Cook penne.",
+        "Warm garlic in olive oil, add marinara and simmer 5 min.",
+        "Toss with pasta; top with torn basil and Parmesan."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "1a437229-25c5-4f1b-b6b3-43b1ea7ba978",
+      "name": "16 Bean Soup",
+      "cat": "🍽️",
+      "cuisine": "🍲",
+      "ingredients": [
+        "16 Bean Soup Mix",
+        "Onions",
+        "Carrots",
+        "Celery",
+        "Garlic",
+        "Canned Diced Tomatoes",
+        "Chicken Broth",
+        "Bay Leaves",
+        "Smoked Paprika",
+        "Sourdough Bread"
+      ],
+      "ingredientText": "1 bag [16 Bean Soup Mix]\n1 [Onions]\n2 [Carrots]\n2 stalks [Celery]\n3 cloves [Garlic]\n1 can [Canned Diced Tomatoes]\n8 cups [Chicken Broth]\n2 [Bay Leaves]\n1 tsp [Smoked Paprika]\nto serve [Sourdough Bread]",
+      "steps": [
+        "Soak beans overnight (or quick-soak 1 hour); drain.",
+        "Sauté onion, carrot and celery 6 min; add garlic.",
+        "Add beans, broth, bay and paprika; simmer 1.5–2 hours until tender. Add tomatoes for the last 20 min.",
+        "Serve with a side salad and sourdough."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "1ab4dabd-cea3-4691-9195-731fbaacbda8",
       "name": "Nutty Pudding",
       "cat": "🍳",
@@ -1438,6 +2005,218 @@
       "updated": "2026-12-17T16:53:57.393Z"
     },
     {
+      "id": "26202580-f5d0-4226-b6b0-38593ebe4d53",
+      "name": "Loaded Baked Potatoes",
+      "cat": "🍽️",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Russet Potatoes",
+        "Cheddar Cheese",
+        "Sour Cream",
+        "Green Onions",
+        "Butter",
+        "Broccoli"
+      ],
+      "ingredientText": "4 [Russet Potatoes]\n1 cup shredded [Cheddar Cheese]\nto serve [Sour Cream]\nto serve [Green Onions]\n2 tbsp [Butter]\noptional [Broccoli]\n4 slices bacon, crumbled (optional)",
+      "steps": [
+        "Prick potatoes, rub with oil and salt; bake at 425°F for 50–60 min.",
+        "Cook bacon until crisp if using. Steam broccoli if using.",
+        "Split potatoes, fluff with butter, top with cheese, bacon, broccoli, sour cream and green onions."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "292f0b0a-70b9-4e98-9c6f-c2a7292bb6d9",
+      "name": "Pesto Pasta",
+      "cat": "🍽️",
+      "cuisine": "🍝",
+      "ingredients": [
+        "Pasta",
+        "Pesto",
+        "Tomatoes",
+        "Spinach",
+        "Parmesan"
+      ],
+      "ingredientText": "1 lb [Pasta]\n1/2 cup [Pesto]\n1 cup cherry [Tomatoes]\n2 handfuls [Spinach]\nto serve [Parmesan]",
+      "steps": [
+        "Cook pasta; save 1/2 cup pasta water.",
+        "Toss hot pasta with pesto, spinach and halved tomatoes, loosening with pasta water.",
+        "Top with Parmesan."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "32e0172a-36fa-4c2f-b5e0-7dc6faae2f20",
+      "name": "Mediterranean Dressing",
+      "cat": "🥗",
+      "cuisine": "🫒",
+      "ingredients": [
+        "Olive Oil",
+        "Lemons",
+        "Apple Cider Vinegar",
+        "Dijon Mustard",
+        "Garlic",
+        "Dried Oregano",
+        "Honey",
+        "Salt",
+        "Black Pepper"
+      ],
+      "ingredientText": "1/2 cup [Olive Oil]\n3 tbsp [Lemons]\n1 tbsp [Apple Cider Vinegar]\n1 tsp [Dijon Mustard]\n1 clove [Garlic]\n1 tsp [Dried Oregano]\n1 tsp [Honey]\nto taste [Salt]\nto taste [Black Pepper]",
+      "steps": [
+        "Shake everything in a jar until emulsified.",
+        "Keeps 1 week in the fridge."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "38e36b13-4fdc-44b1-b7bf-0595eec7d996",
+      "name": "Turkey Chili",
+      "cat": "🍽️",
+      "cuisine": "🌮",
+      "ingredients": [
+        "Ground Turkey",
+        "Onions",
+        "Garlic",
+        "Mini Peppers",
+        "Kidney Beans",
+        "Black Beans",
+        "Crushed Tomatoes",
+        "Chicken Broth",
+        "Chili Powder",
+        "Cumin",
+        "Sour Cream",
+        "Cheddar Cheese"
+      ],
+      "ingredientText": "1 lb [Ground Turkey]\n1 [Onions]\n3 cloves [Garlic]\n1 cup, diced [Mini Peppers]\n1 can [Kidney Beans]\n1 can [Black Beans]\n28 oz [Crushed Tomatoes]\n1 cup [Chicken Broth]\n2 tbsp [Chili Powder]\n1 tsp [Cumin]\nto serve [Sour Cream]\nto serve [Cheddar Cheese]",
+      "steps": [
+        "Brown turkey with onion, garlic and peppers.",
+        "Add beans, tomatoes, broth and spices; simmer 30 min.",
+        "Top with sour cream and cheddar."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "39f064fb-d298-4192-b603-dd52afc3f099",
+      "name": "Freezer Pesto",
+      "cat": "🥗",
+      "cuisine": "🍝",
+      "ingredients": [
+        "Basil",
+        "Parmesan",
+        "Olive Oil",
+        "Walnuts",
+        "Garlic",
+        "Lemons",
+        "Salt"
+      ],
+      "ingredientText": "4 cups packed [Basil]\n1/2 cup grated [Parmesan]\n1/2 cup [Olive Oil]\n1/3 cup [Walnuts]\n2 cloves [Garlic]\n1/2 [Lemons]\n1/2 tsp [Salt]",
+      "steps": [
+        "Blend basil, walnuts, garlic, lemon and salt; stream in olive oil.",
+        "Stir in Parmesan (or leave it out for freezing and add when using).",
+        "Freeze in ice-cube trays, then bag."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "3ebd561a-8c7d-42e7-a831-dc14228947fa",
+      "name": "Potato Tacos",
+      "cat": "🍽️",
+      "cuisine": "🌮",
+      "ingredients": [
+        "Yellow Potatoes",
+        "Taco Seasoning",
+        "Onions",
+        "Corn Tortillas",
+        "Shredded Mexican Cheese",
+        "Salsa",
+        "Sour Cream",
+        "Avocados",
+        "Cilantro",
+        "Limes"
+      ],
+      "ingredientText": "1.5 lb [Yellow Potatoes]\n1 tbsp low sodium [Taco Seasoning]\n1/2 [Onions]\n8 [Corn Tortillas]\n1 cup [Shredded Mexican Cheese]\nto serve [Salsa]\nto serve [Sour Cream]\nto serve [Avocados]\nto serve [Cilantro]\n1 [Limes]",
+      "steps": [
+        "Dice potatoes and onion; pan-fry or roast with taco seasoning until crisp and tender (20–25 min).",
+        "Warm tortillas and fill with potatoes and cheese.",
+        "Top with salsa, sour cream, avocado, cilantro and lime."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "4008a590-d023-46a0-a067-a0d61cc42c16",
+      "name": "Shrimp Tacos",
+      "cat": "🍽️",
+      "cuisine": "🌮",
+      "ingredients": [
+        "Shrimp",
+        "Chili Powder",
+        "Cumin",
+        "Garlic Powder",
+        "Corn Tortillas",
+        "Cabbage",
+        "Sour Cream",
+        "Limes",
+        "Cilantro",
+        "Avocados",
+        "Hot Sauce"
+      ],
+      "ingredientText": "1 lb [Shrimp]\n1 tsp [Chili Powder]\n1/2 tsp [Cumin]\n1/2 tsp [Garlic Powder]\n8 [Corn Tortillas]\n2 cups shredded [Cabbage]\n1/2 cup [Sour Cream]\n2 [Limes]\nto serve [Cilantro]\n1 [Avocados]\nto taste [Hot Sauce]",
+      "steps": [
+        "Season shrimp with the spices; sear 2 min per side.",
+        "Toss cabbage with lime juice and a pinch of salt. Stir hot sauce and lime into sour cream.",
+        "Fill warm tortillas with shrimp, slaw, avocado, crema and cilantro."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "441aebbf-5949-461f-b54a-0b9e9c793692",
+      "name": "Orzo Salad with Heirloom Tomatoes",
+      "cat": "🥗",
+      "cuisine": "🫒",
+      "ingredients": [
+        "Pasta",
+        "Tomatoes",
+        "Cucumbers",
+        "Feta",
+        "Basil",
+        "Lemons",
+        "Olive Oil",
+        "Garlic"
+      ],
+      "ingredientText": "1 cup orzo [Pasta]\n2 heirloom [Tomatoes]\n1 [Cucumbers]\n1/2 cup [Feta]\n1 handful [Basil]\n1 [Lemons]\n3 tbsp [Olive Oil]\n1 clove [Garlic]",
+      "steps": [
+        "Cook orzo, rinse cool and drain.",
+        "Whisk lemon juice, olive oil, grated garlic, salt and pepper.",
+        "Toss orzo with chopped tomatoes, cucumber, feta, basil and dressing."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "472d5c7c-12e4-48d0-ac97-1c980251214c",
+      "name": "Caribbean Jerk Shrimp with Pineapple & Zoodles",
+      "cat": "🍽️",
+      "cuisine": "🍲",
+      "ingredients": [
+        "Shrimp",
+        "Jerk Seasoning",
+        "Pineapples",
+        "Zucchini",
+        "Garlic",
+        "Limes",
+        "Olive Oil",
+        "Cilantro",
+        "Green Onions"
+      ],
+      "ingredientText": "1 lb [Shrimp]\n1 tbsp [Jerk Seasoning]\n1 cup, diced [Pineapples]\n3, spiralized [Zucchini]\n2 cloves [Garlic]\n1 [Limes]\n1 tbsp [Olive Oil]\nfor topping [Cilantro]\nfor topping [Green Onions]",
+      "steps": [
+        "Toss shrimp with jerk seasoning.",
+        "Sear shrimp 2 min per side; add pineapple to caramelize 2 min.",
+        "Sauté zoodles with garlic 2–3 min (don't overcook).",
+        "Serve shrimp and pineapple over zoodles with lime, cilantro and green onions."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
       "id": "492bd47f-dd35-46d8-848b-36b49eef054f",
       "name": "Yogurt Oatmeal Bowl",
       "cat": "🍳",
@@ -1454,6 +2233,863 @@
       "ingredientText": "[Oatmeal]\n[Greek Yogurt]\n[Apples]\n[Cinnamon]\n[Honey]\n[Pumpkin Seeds]\n[Flax Seeds]",
       "steps": [],
       "updated": "2026-12-17T17:02:09.800Z"
+    },
+    {
+      "id": "50fa72d2-050a-4ad4-af3f-b04174caa794",
+      "name": "Doenjang Jjigae (Korean Soybean Paste Stew)",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Doenjang",
+        "Zucchini",
+        "Onions",
+        "Yellow Potatoes",
+        "Tofu",
+        "Jalapeños",
+        "Garlic",
+        "White Rice"
+      ],
+      "ingredientText": "1–2 tbsp [Doenjang]\n4 cups water or anchovy stock\n1, diced [Zucchini]\n1/2, diced [Onions]\n1, diced [Yellow Potatoes]\n4 oz, cubed [Tofu]\n1 optional [Jalapeños]\n1 clove, minced [Garlic]\nto serve [White Rice]",
+      "steps": [
+        "Bring stock to a simmer.",
+        "Dissolve doenjang into the liquid.",
+        "Add potato and onion; cook 10 minutes.",
+        "Add zucchini, tofu, garlic and chili.",
+        "Simmer another 10 minutes.",
+        "Serve with rice."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "57deaeba-ce1e-4259-ad55-c6d643ffec17",
+      "name": "Red Lentil & Sweet Potato Stew",
+      "cat": "🍽️",
+      "cuisine": "🍛",
+      "ingredients": [
+        "Lentils",
+        "Sweet Potatoes",
+        "Onions",
+        "Garlic",
+        "Ginger",
+        "Canned Diced Tomatoes",
+        "Vegetable Broth",
+        "Cumin",
+        "Turmeric",
+        "Spinach",
+        "Lemons"
+      ],
+      "ingredientText": "1 cup red [Lentils]\n2 [Sweet Potatoes]\n1 [Onions]\n3 cloves [Garlic]\n1 tbsp grated [Ginger]\n1 can [Canned Diced Tomatoes]\n4 cups [Vegetable Broth]\n1 tsp [Cumin]\n1 tsp [Turmeric]\n2 handfuls [Spinach]\n1 [Lemons]",
+      "steps": [
+        "Sauté onion 5 min, then garlic, ginger, cumin and turmeric 1 min.",
+        "Add lentils, cubed sweet potatoes, tomatoes and broth; simmer 25 min until thick.",
+        "Stir in spinach until wilted. Season and finish with lemon juice."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "5c7d2d05-7e10-43a4-bc82-c0b0b867c6c0",
+      "name": "Chicken & Wild Rice Soup",
+      "cat": "🍽️",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Chicken Breast",
+        "Wild Rice",
+        "Onions",
+        "Carrots",
+        "Celery",
+        "Garlic",
+        "Chicken Broth",
+        "Butter",
+        "All-Purpose Flour",
+        "Milk",
+        "Dried Thyme",
+        "Bay Leaves"
+      ],
+      "ingredientText": "1 lb [Chicken Breast]\n3/4 cup [Wild Rice]\n1 [Onions]\n2 [Carrots]\n2 stalks [Celery]\n2 cloves [Garlic]\n6 cups [Chicken Broth]\n3 tbsp [Butter]\n3 tbsp [All-Purpose Flour]\n1 cup [Milk]\n1 tsp [Dried Thyme]\n1 [Bay Leaves]",
+      "steps": [
+        "Melt butter; cook diced onion, carrots and celery 6 min, then garlic 1 min.",
+        "Stir in flour, then broth, wild rice, thyme, bay leaf and whole chicken breasts. Simmer 40 min.",
+        "Shred the chicken, stir in milk and heat through. Season to taste."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "6599727d-4e76-45b4-92b1-f644bcb68b7d",
+      "name": "Breakfast Potatoes",
+      "cat": "🍳",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Yellow Potatoes",
+        "Onions",
+        "Mini Peppers",
+        "Olive Oil",
+        "Garlic Powder",
+        "Smoked Paprika",
+        "Salt",
+        "Black Pepper"
+      ],
+      "ingredientText": "1.5 lb [Yellow Potatoes]\n1/2 [Onions]\n1 cup [Mini Peppers]\n2 tbsp [Olive Oil]\n1 tsp [Garlic Powder]\n1 tsp [Smoked Paprika]\nto taste [Salt]\nto taste [Black Pepper]",
+      "steps": [
+        "Cube potatoes; toss with oil and seasonings.",
+        "Roast at 425°F 20 min, add onion and peppers, roast 15 min more until crisp."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "65e3a4ce-09d2-4924-9d71-65c6d35b8bbe",
+      "name": "Chicken Tacos",
+      "cat": "🍽️",
+      "cuisine": "🌮",
+      "ingredients": [
+        "Chicken Thighs",
+        "Taco Seasoning",
+        "Flour Tortillas",
+        "Shredded Mexican Cheese",
+        "Salsa",
+        "Avocados",
+        "Lettuce",
+        "Sour Cream",
+        "Limes",
+        "Cilantro"
+      ],
+      "ingredientText": "1.5 lb [Chicken Thighs]\n2 tbsp low sodium [Taco Seasoning]\n8 [Flour Tortillas]\n1 cup [Shredded Mexican Cheese]\nto serve [Salsa]\nto serve [Avocados]\nto serve [Lettuce]\nto serve [Sour Cream]\n1 [Limes]\nto serve [Cilantro]",
+      "steps": [
+        "Season chicken with taco seasoning; sear or grill 5–6 min per side, rest and slice.",
+        "Warm tortillas.",
+        "Fill with chicken, cheese, lettuce, salsa, avocado and sour cream; squeeze lime. Pairs with Cheesy Fiesta Potatoes."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "65f6ba6b-0a71-40a7-8eae-75a100946027",
+      "name": "Mediterranean Cauliflower",
+      "cat": "🍽️",
+      "cuisine": "🫒",
+      "ingredients": [
+        "Cauliflower",
+        "Chickpeas",
+        "Olive Oil",
+        "Cumin",
+        "Smoked Paprika",
+        "Garlic",
+        "Lemons",
+        "Feta",
+        "Parsley",
+        "Greek Yogurt"
+      ],
+      "ingredientText": "1 head [Cauliflower]\n1 can [Chickpeas]\n3 tbsp [Olive Oil]\n1 tsp [Cumin]\n1 tsp [Smoked Paprika]\n2 cloves [Garlic]\n1 [Lemons]\nto serve [Feta]\nto serve [Parsley]\nto serve [Greek Yogurt]",
+      "steps": [
+        "Toss florets and chickpeas with olive oil, cumin, paprika and salt; roast at 425°F 25–30 min.",
+        "Stir grated garlic and lemon juice into the yogurt.",
+        "Serve with the garlicky yogurt, feta and parsley."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "763859cd-2de0-4d2b-90c9-742e1eb16274",
+      "name": "Sweet Potato & Kale Hash",
+      "cat": "🍳",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Sweet Potatoes",
+        "Onions",
+        "Kale",
+        "Eggs",
+        "Olive Oil",
+        "Cottage Cheese"
+      ],
+      "ingredientText": "2 [Sweet Potatoes]\n1/2 [Onions]\n2 handfuls [Kale]\n6 [Eggs]\n2 tbsp [Olive Oil]\n1 cup [Cottage Cheese]",
+      "steps": [
+        "Dice sweet potatoes and onion; pan-fry in olive oil 12–15 min.",
+        "Fold in kale.",
+        "Crack eggs on top, cover until set.",
+        "Serve with 1/2 cup cottage cheese each."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "76eb9a7e-ffc1-4869-a578-05eeac52ca20",
+      "name": "Lemon-Parmesan Hearts of Palm Risotto",
+      "cat": "🍽️",
+      "cuisine": "🍝",
+      "ingredients": [
+        "Hearts of Palm",
+        "Shallots",
+        "Garlic",
+        "Vegetable Broth",
+        "Parmesan",
+        "Lemons",
+        "Butter",
+        "Parsley"
+      ],
+      "ingredientText": "2 packs riced [Hearts of Palm]\n1 [Shallots]\n2 cloves [Garlic]\n1/2 cup [Vegetable Broth]\n1/2 cup grated [Parmesan]\n1 [Lemons]\n2 tbsp [Butter]\nfor topping [Parsley]",
+      "steps": [
+        "Rinse and drain the hearts of palm rice.",
+        "Soften shallot and garlic in butter 3 min.",
+        "Add hearts of palm and broth; simmer, stirring, until creamy (8–10 min).",
+        "Stir in Parmesan, lemon zest and juice; top with parsley."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "7922d3f3-1fe4-4d65-be1b-7e8a9e0cb9af",
+      "name": "Beef, Black Bean & Butternut Chili",
+      "cat": "🍽️",
+      "cuisine": "🌮",
+      "ingredients": [
+        "Ground Beef",
+        "Onions",
+        "Garlic",
+        "Butternut Squash",
+        "Black Beans",
+        "Crushed Tomatoes",
+        "Chili Powder",
+        "Cumin",
+        "Greek Yogurt",
+        "Avocados",
+        "Green Onions"
+      ],
+      "ingredientText": "1 lb lean [Ground Beef]\n1 [Onions]\n3 cloves [Garlic]\n1/2, cubed [Butternut Squash]\n1 can [Black Beans]\n28 oz [Crushed Tomatoes]\n1 tbsp [Chili Powder]\n1 tsp [Cumin]\nto serve [Greek Yogurt]\nto serve [Avocados]\nto serve [Green Onions]",
+      "steps": [
+        "Brown beef with onion and garlic.",
+        "Add squash, black beans, crushed tomatoes, chili powder and cumin; simmer 30 min.",
+        "Top with Greek yogurt, avocado and green onion."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "80e6415a-9436-4d67-8afa-3d87c1607c7a",
+      "name": "Crispy Tofu, Broccoli & Cabbage Soba",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Tofu",
+        "Soba Noodles",
+        "Broccoli",
+        "Cabbage",
+        "Garlic",
+        "Ginger",
+        "Soy Sauce",
+        "Rice Vinegar",
+        "Sesame Oil",
+        "Corn Starch",
+        "Green Onions",
+        "Sesame Seeds"
+      ],
+      "ingredientText": "1 block extra-firm [Tofu]\n1 pack buckwheat [Soba Noodles]\n1 head [Broccoli]\n1/4 head, shredded [Cabbage]\n2 cloves [Garlic]\n1 tbsp grated [Ginger]\n3 tbsp (or tamari) [Soy Sauce]\n1 tbsp [Rice Vinegar]\n1 tbsp [Sesame Oil]\n1 tbsp [Corn Starch]\nfor topping [Green Onions]\nfor topping [Sesame Seeds]",
+      "steps": [
+        "Press and cube the tofu, toss with corn starch and pan-crisp in oil; set aside.",
+        "Cook the soba and rinse.",
+        "Stir-fry broccoli and cabbage 4–5 min; add garlic and ginger.",
+        "Add soy sauce, rice vinegar and sesame oil, then toss with the soba and tofu.",
+        "Top with green onions and sesame seeds."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "81acaeee-dfc3-4b33-a2ed-af690651d15d",
+      "name": "Homemade Pickles",
+      "cat": "🥗",
+      "cuisine": "🍲",
+      "ingredients": [
+        "Cucumbers",
+        "White Vinegar",
+        "Salt",
+        "Sugar",
+        "Garlic",
+        "Dill"
+      ],
+      "ingredientText": "1 lb mini [Cucumbers]\n1 cup [White Vinegar]\n1 cup water\n1 tbsp [Salt]\n1 tbsp [Sugar]\n3 cloves [Garlic]\n1 handful [Dill]",
+      "steps": [
+        "Slice cucumbers into spears or coins and pack into a jar with garlic and dill.",
+        "Heat vinegar, water, salt and sugar until dissolved; pour over.",
+        "Cool, then refrigerate at least 24 hours. Keeps about 3 weeks."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "8a1f642f-7722-45fa-a810-1b271a4f44f9",
+      "name": "Cottage Cheese Plate with Potatoes, Eggs & Spinach",
+      "cat": "🍳",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Yellow Potatoes",
+        "Eggs",
+        "Spinach",
+        "Cottage Cheese",
+        "Grapes",
+        "Olive Oil"
+      ],
+      "ingredientText": "1.5 lb cubed [Yellow Potatoes]\n4 [Eggs]\n2 handfuls [Spinach]\n2 cups [Cottage Cheese]\nto serve [Grapes]\n1 tbsp [Olive Oil]",
+      "steps": [
+        "Roast potatoes at 425°F for 30 min (roast a double batch and reheat later in the week).",
+        "Scramble eggs with spinach.",
+        "Serve with 1 cup cottage cheese each and grapes."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "94a33157-58f7-422a-8fb9-3646718b86cd",
+      "name": "Chickpea & Kale Skillet over Couscous",
+      "cat": "🍽️",
+      "cuisine": "🫒",
+      "ingredients": [
+        "Chickpeas",
+        "Kale",
+        "Onions",
+        "Garlic",
+        "Canned Diced Tomatoes",
+        "Smoked Paprika",
+        "Cumin",
+        "Couscous",
+        "Lemons",
+        "Feta",
+        "Olive Oil"
+      ],
+      "ingredientText": "1 can [Chickpeas]\n1 bunch [Kale]\n1/2 [Onions]\n3 cloves [Garlic]\n1 can [Canned Diced Tomatoes]\n1 tsp [Smoked Paprika]\n1 tsp [Cumin]\n1 cup [Couscous]\n1 [Lemons]\nto serve [Feta]\n2 tbsp [Olive Oil]",
+      "steps": [
+        "Cook couscous.",
+        "Sauté onion in olive oil 5 min; add garlic, paprika and cumin.",
+        "Add chickpeas and tomatoes; simmer 8 min. Stir in chopped kale until wilted.",
+        "Finish with lemon; serve over couscous with feta."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "94ddacd6-5f34-43c4-b1b4-8fc9c00edb60",
+      "name": "Kale & Spinach Omelette",
+      "cat": "🍳",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Eggs",
+        "Kale",
+        "Spinach",
+        "Feta",
+        "Olive Oil",
+        "Oatmeal"
+      ],
+      "ingredientText": "3 [Eggs]\n1 handful [Kale]\n1 handful [Spinach]\n2 tbsp [Feta]\n1 tsp [Olive Oil]\n1/2 cup dry [Oatmeal]",
+      "steps": [
+        "Wilt kale and spinach in olive oil; set aside.",
+        "Pour in beaten eggs, cook until nearly set, add greens and feta, fold.",
+        "Serve with a bowl of oatmeal."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "9622c81e-ea34-47a1-843e-76c71d33e463",
+      "name": "Baked Salmon with Quinoa",
+      "cat": "🍽️",
+      "cuisine": "🫒",
+      "ingredients": [
+        "Salmon",
+        "Quinoa",
+        "Lemons",
+        "Garlic",
+        "Olive Oil",
+        "Dill",
+        "Broccoli"
+      ],
+      "ingredientText": "2 fillets [Salmon]\n1 cup dry [Quinoa]\n1 [Lemons]\n2 cloves [Garlic]\n1 tbsp [Olive Oil]\n1 tbsp fresh [Dill]\n1 head [Broccoli]",
+      "steps": [
+        "Cook quinoa (thaw salmon in the fridge the night before).",
+        "Top salmon with olive oil, garlic, lemon slices and dill; bake at 400°F 12–15 min.",
+        "Roast or steam broccoli; serve together."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "a6dafa38-2b31-4087-8092-acbb0bbfb8e2",
+      "name": "Tofu Fried Rice",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Tofu",
+        "Brown Rice",
+        "Eggs",
+        "Frozen Mixed Vegetables",
+        "Green Onions",
+        "Garlic",
+        "Soy Sauce",
+        "Sesame Oil",
+        "Vegetable Oil"
+      ],
+      "ingredientText": "1 block extra-firm [Tofu]\n3 cups cooked, day-old [Brown Rice]\n2 [Eggs]\n1.5 cups [Frozen Mixed Vegetables]\n3 [Green Onions]\n2 cloves [Garlic]\n3 tbsp [Soy Sauce]\n1 tbsp [Sesame Oil]\n1 tbsp [Vegetable Oil]",
+      "steps": [
+        "Crumble or cube tofu and brown in oil; push aside and scramble the eggs.",
+        "Add garlic, green onion whites and frozen veg; cook 3 min.",
+        "Add rice and soy sauce; fry until hot and a little crisp.",
+        "Finish with sesame oil and green onion tops."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "bcb0d16d-291a-48ed-8cba-253254134afb",
+      "name": "Gochujang Chicken & Broccoli Rice Bowls",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Chicken Thighs",
+        "Broccoli",
+        "White Rice",
+        "Gochujang",
+        "Soy Sauce",
+        "Honey",
+        "Sesame Oil",
+        "Garlic",
+        "Ginger",
+        "Green Onions",
+        "Sesame Seeds"
+      ],
+      "ingredientText": "1.5 lb [Chicken Thighs]\n1 head [Broccoli]\n1.5 cups [White Rice]\n2 tbsp [Gochujang]\n2 tbsp [Soy Sauce]\n1 tbsp [Honey]\n1 tbsp [Sesame Oil]\n2 cloves [Garlic]\n1 tbsp grated [Ginger]\nfor topping [Green Onions]\nfor topping [Sesame Seeds]",
+      "steps": [
+        "Cook the rice.",
+        "Cut chicken into bite-size pieces and sear in sesame oil 6–8 min until cooked through. Steam the broccoli.",
+        "Baby: set aside some plain chicken, broccoli and rice before adding the sauce.",
+        "Whisk gochujang, soy sauce, honey, garlic and ginger; toss with the chicken and broccoli 1–2 min.",
+        "Serve over rice with green onions and sesame seeds."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "bfa8446e-f322-4cb8-8136-4c83aaf09b4c",
+      "name": "Sardine Rice Bowl",
+      "cat": "🥪",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Sardines",
+        "Brown Rice",
+        "Cucumbers",
+        "Carrots",
+        "Kimchi",
+        "Avocados",
+        "Green Onions",
+        "Lemons"
+      ],
+      "ingredientText": "1 tin [Sardines]\n1 cup cooked [Brown Rice]\n1 [Cucumbers]\n1 [Carrots]\n1/4 cup [Kimchi]\n1/2 [Avocados]\nfor topping [Green Onions]\n1/2 [Lemons]",
+      "steps": [
+        "Warm rice.",
+        "Top with sardines, sliced cucumber and carrot (or whatever veg is in season), kimchi and avocado.",
+        "Finish with lemon and green onions."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "c0afa031-5f5b-4411-bf58-95ca61d95903",
+      "name": "Homemade Fries",
+      "cat": "🥗",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Russet Potatoes",
+        "Olive Oil",
+        "Salt",
+        "Garlic Powder",
+        "Smoked Paprika"
+      ],
+      "ingredientText": "2 lb [Russet Potatoes]\n2 tbsp [Olive Oil]\n1 tsp [Salt]\n1/2 tsp [Garlic Powder]\n1/2 tsp [Smoked Paprika]",
+      "steps": [
+        "Cut potatoes into sticks; soak in cold water 30 min, then dry well.",
+        "Toss with oil and seasonings.",
+        "Bake at 425°F 30–35 min, flipping halfway (or air-fry 18–20 min)."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "c1106f99-9c6c-4407-ba2d-863b6aecbdc3",
+      "name": "Shrimp & Quinoa with Summer Vegetables",
+      "cat": "🍽️",
+      "cuisine": "🍲",
+      "ingredients": [
+        "Shrimp",
+        "Quinoa",
+        "Zucchini",
+        "Mini Peppers",
+        "Tomatoes",
+        "Corn",
+        "Garlic",
+        "Olive Oil",
+        "Smoked Paprika",
+        "Limes"
+      ],
+      "ingredientText": "1 lb [Shrimp]\n1 cup dry [Quinoa]\n1 [Zucchini]\n1 cup [Mini Peppers]\n1 cup [Tomatoes]\n2 ears fresh [Corn]\n2 cloves [Garlic]\n2 tbsp [Olive Oil]\n1 tsp [Smoked Paprika]\n1 [Limes]",
+      "steps": [
+        "Cook quinoa.",
+        "Sauté zucchini, peppers and corn in olive oil 5 min; add garlic and tomatoes.",
+        "Season shrimp with smoked paprika; cook 2 min per side.",
+        "Toss everything with quinoa and lime."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "c24bf19a-ac75-4603-b9f9-f5baa31d58c3",
+      "name": "Black Bean Burgers",
+      "cat": "🍽️",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Black Beans",
+        "Breadcrumbs",
+        "Eggs",
+        "Onions",
+        "Garlic",
+        "Cumin",
+        "Chili Powder",
+        "Burger Buns",
+        "Cheddar Cheese",
+        "Lettuce",
+        "Tomatoes",
+        "Avocados"
+      ],
+      "ingredientText": "2 cans [Black Beans]\n1/2 cup [Breadcrumbs]\n1 [Eggs]\n1/2 [Onions]\n2 cloves [Garlic]\n1 tsp [Cumin]\n1 tsp [Chili Powder]\n4 [Burger Buns]\n4 slices [Cheddar Cheese]\nto serve [Lettuce]\nto serve [Tomatoes]\nto serve [Avocados]",
+      "steps": [
+        "Mash drained beans, leaving some texture. Mix in breadcrumbs, egg, minced onion, garlic and spices.",
+        "Form 4 patties; chill 15 min.",
+        "Pan-fry 4–5 min per side; add cheese at the end.",
+        "Serve on buns with lettuce, tomato and avocado. Good with Homemade Fries."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "c3a6cf61-a651-4671-9b91-d41762c42f42",
+      "name": "Steak Salad",
+      "cat": "🍽️",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Steak",
+        "Lettuce",
+        "Tomatoes",
+        "Cucumbers",
+        "Onions",
+        "Avocados",
+        "Feta",
+        "Olive Oil",
+        "Balsamic Vinegar",
+        "Dijon Mustard"
+      ],
+      "ingredientText": "1 lb [Steak]\n1 head [Lettuce]\n1 cup [Tomatoes]\n1 [Cucumbers]\n1/4 red [Onions]\n1 [Avocados]\n1/4 cup [Feta]\n3 tbsp [Olive Oil]\n1 tbsp [Balsamic Vinegar]\n1 tsp [Dijon Mustard]",
+      "steps": [
+        "Season steak and sear 3–4 min per side for medium-rare; rest 5 min and slice thin.",
+        "Whisk olive oil, balsamic, Dijon, salt and pepper.",
+        "Toss greens and vegetables with dressing; top with steak, avocado and feta."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "c71d0a03-4279-43d9-94f4-d552d85332e1",
+      "name": "Cheesy Fiesta Potatoes",
+      "cat": "🥗",
+      "cuisine": "🌮",
+      "ingredients": [
+        "Yellow Potatoes",
+        "Taco Seasoning",
+        "Olive Oil",
+        "Shredded Mexican Cheese",
+        "Sour Cream",
+        "Green Onions",
+        "Salsa"
+      ],
+      "ingredientText": "1.5 lb [Yellow Potatoes]\n1 tbsp low sodium [Taco Seasoning]\n2 tbsp [Olive Oil]\n1 cup [Shredded Mexican Cheese]\nto serve [Sour Cream]\nto serve [Green Onions]\nto serve [Salsa]",
+      "steps": [
+        "Cube potatoes; toss with oil and taco seasoning.",
+        "Roast at 425°F 30 min until crisp.",
+        "Top with cheese and return to the oven 3 min to melt.",
+        "Finish with sour cream, salsa and green onions."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "c9334e0d-071f-4f13-a895-ecafc7fccc78",
+      "name": "Crispy Tofu Soba with Miso-Ginger Sauce",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Tofu",
+        "Corn Starch",
+        "Soba Noodles",
+        "White Miso",
+        "Ginger",
+        "Garlic",
+        "Rice Vinegar",
+        "Honey",
+        "Soy Sauce",
+        "Sesame Oil",
+        "Cucumbers",
+        "Green Onions",
+        "Sesame Seeds"
+      ],
+      "ingredientText": "1 block extra-firm [Tofu]\n1 tbsp [Corn Starch]\n1 pack [Soba Noodles]\n2 tbsp [White Miso]\n1 tbsp grated [Ginger]\n1 clove [Garlic]\n2 tbsp [Rice Vinegar]\n1 tbsp [Honey]\n1 tbsp [Soy Sauce]\n1 tbsp [Sesame Oil]\n1 [Cucumbers]\nfor topping [Green Onions]\nfor topping [Sesame Seeds]",
+      "steps": [
+        "Press and cube tofu, toss with corn starch and pan-crisp.",
+        "Whisk miso, ginger, garlic, vinegar, honey, soy sauce, sesame oil and 2–3 tbsp warm water.",
+        "Cook and rinse soba; toss with the sauce.",
+        "Top with tofu, sliced cucumber, green onions and sesame."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "c94c98aa-3896-459b-bb89-b361134a0dc8",
+      "name": "Chicken Rice Bowl",
+      "cat": "🥪",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Chicken Breast",
+        "Brown Rice",
+        "Broccoli",
+        "Carrots",
+        "Kimchi",
+        "Soy Sauce",
+        "Sesame Seeds"
+      ],
+      "ingredientText": "1 lb [Chicken Breast]\n2 cups cooked [Brown Rice]\n1 head [Broccoli]\n2 [Carrots]\n1/2 cup [Kimchi]\n2 tbsp [Soy Sauce]\nfor topping [Sesame Seeds]",
+      "steps": [
+        "Season and cook chicken; slice.",
+        "Roast or steam broccoli and carrots (or seasonal veg).",
+        "Portion rice, chicken, veg and kimchi into containers; drizzle soy sauce and sesame."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "c95cab8a-884a-4979-bc6d-eebe95b2b702",
+      "name": "Kale & Mushroom Scramble",
+      "cat": "🍳",
+      "cuisine": "🍔",
+      "ingredients": [
+        "White Mushrooms",
+        "Kale",
+        "Olive Oil",
+        "Eggs",
+        "Cottage Cheese",
+        "Pears",
+        "Sourdough Bread"
+      ],
+      "ingredientText": "8 oz [White Mushrooms]\n2 handfuls [Kale]\n1 tbsp [Olive Oil]\n6 [Eggs]\n1 cup [Cottage Cheese]\n2 [Pears]\n2 slices [Sourdough Bread]",
+      "steps": [
+        "Sauté mushrooms and kale in olive oil.",
+        "Add whisked eggs and scramble.",
+        "Serve with 1/2 cup cottage cheese each, a pear and a slice of sourdough."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "cb524e7f-5a3b-43c7-9730-112b56772e2b",
+      "name": "Mediterranean-Style Chicken with Quinoa",
+      "cat": "🍽️",
+      "cuisine": "🫒",
+      "ingredients": [
+        "Chicken Breast",
+        "Quinoa",
+        "Olive Oil",
+        "Lemons",
+        "Garlic",
+        "Dried Oregano",
+        "Cucumbers",
+        "Tomatoes",
+        "Onions",
+        "Feta",
+        "Black Olives"
+      ],
+      "ingredientText": "1.5 lb [Chicken Breast]\n1 cup dry [Quinoa]\n3 tbsp [Olive Oil]\n1 [Lemons]\n2 cloves [Garlic]\n1 tsp [Dried Oregano]\n1 [Cucumbers]\n1 cup [Tomatoes]\n1/4 red [Onions]\n1/2 cup [Feta]\n1/4 cup [Black Olives]",
+      "steps": [
+        "Marinate chicken in olive oil, lemon, garlic and oregano (15 min+).",
+        "Cook quinoa. Grill or sear chicken 6–7 min per side.",
+        "Toss cucumber, tomatoes, red onion, olives and feta with lemon and oil.",
+        "Serve sliced chicken over quinoa with the salad."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "cb882410-a5cf-4318-aeab-2839cf063f98",
+      "name": "Roast Chicken with Gravy, Corn & Green Beans",
+      "cat": "🍽️",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Chicken Breast",
+        "Garlic Powder",
+        "Salt",
+        "Black Pepper",
+        "Butter",
+        "All-Purpose Flour",
+        "Chicken Broth",
+        "Corn",
+        "Green Beans"
+      ],
+      "ingredientText": "1.5 lb [Chicken Breast]\n1 tsp [Garlic Powder]\nto taste [Salt]\nto taste [Black Pepper]\n2 tbsp [Butter]\n2 tbsp [All-Purpose Flour]\n1.5 cups [Chicken Broth]\n4 ears [Corn]\n1 lb [Green Beans]",
+      "steps": [
+        "Season chicken; roast at 425°F 20–25 min. Boil the corn and steam the green beans.",
+        "Gravy: melt butter, whisk in flour 1 min, then broth (plus pan juices); simmer until thick.",
+        "Slice chicken and serve with gravy, corn and green beans."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "d3131a05-01dc-42c3-9cc1-5a0510dea6bb",
+      "name": "Sheet-Pan Chicken Thighs with Brussels & Red Onion",
+      "cat": "🍽️",
+      "cuisine": "🍔",
+      "ingredients": [
+        "Chicken Thighs",
+        "Brussels Sprouts",
+        "Onions",
+        "Olive Oil",
+        "Smoked Paprika",
+        "Salt",
+        "Black Pepper",
+        "Quinoa"
+      ],
+      "ingredientText": "1.5 lb [Chicken Thighs]\n1 lb, halved [Brussels Sprouts]\n1 red [Onions]\n2 tbsp [Olive Oil]\n1 tsp [Smoked Paprika]\nto taste [Salt]\nto taste [Black Pepper]\n1 cup dry [Quinoa]",
+      "steps": [
+        "Heat oven to 425°F. Toss chicken, Brussels and wedges of red onion with olive oil, salt, pepper and smoked paprika.",
+        "Roast 25–30 min.",
+        "Cook quinoa and serve underneath."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "d4e4d1c5-26ae-4e02-b945-8f4723965889",
+      "name": "Ramen Noodle Bowls",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Ramen Noodles",
+        "Chicken Broth",
+        "White Miso",
+        "Soy Sauce",
+        "Garlic",
+        "Ginger",
+        "Shiitake Mushrooms",
+        "Spinach",
+        "Eggs",
+        "Green Onions",
+        "Sesame Oil"
+      ],
+      "ingredientText": "2 packs [Ramen Noodles]\n4 cups [Chicken Broth]\n1 tbsp [White Miso]\n2 tbsp [Soy Sauce]\n2 cloves [Garlic]\n1 tbsp grated [Ginger]\n4 oz [Shiitake Mushrooms]\n2 handfuls [Spinach]\n2, soft-boiled [Eggs]\nfor topping [Green Onions]\n1 tsp [Sesame Oil]",
+      "steps": [
+        "Soft-boil eggs 6.5 min, then cool and peel.",
+        "Simmer broth with garlic, ginger, soy sauce and mushrooms 10 min; whisk in miso off the boil.",
+        "Cook noodles; add spinach to the broth to wilt.",
+        "Serve noodles in broth with eggs, green onions and sesame oil."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "dc59df6a-bbea-4ffc-8bf7-a66b6f398eb8",
+      "name": "Red Lentil Dal with Cauliflower & Spinach",
+      "cat": "🍽️",
+      "cuisine": "🍛",
+      "ingredients": [
+        "Onions",
+        "Garlic",
+        "Ginger",
+        "Cumin",
+        "Turmeric",
+        "Garam Masala",
+        "Lentils",
+        "Canned Diced Tomatoes",
+        "Cauliflower",
+        "Spinach",
+        "Greek Yogurt",
+        "Cilantro"
+      ],
+      "ingredientText": "1 [Onions]\n3 cloves [Garlic]\n1 tbsp [Ginger]\n1 tsp [Cumin]\n1 tsp [Turmeric]\n1 tsp [Garam Masala]\n1 cup red [Lentils]\n1 can [Canned Diced Tomatoes]\n3 cups water\n1/2 head [Cauliflower]\n2 handfuls [Spinach]\nto serve [Greek Yogurt]\nto serve [Cilantro]",
+      "steps": [
+        "Roast cauliflower florets at 425°F, 25 min.",
+        "Sauté onion, garlic and ginger; add cumin, turmeric and garam masala.",
+        "Add lentils, tomatoes and water; simmer 20 min.",
+        "Stir in roasted cauliflower and spinach. Top with Greek yogurt and cilantro. (Also called masoor dal.)"
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "ddeb5ea3-6138-42be-866b-765d63ff9df1",
+      "name": "Candied Nuts",
+      "cat": "🍿",
+      "cuisine": "🍲",
+      "ingredients": [
+        "Pecans",
+        "Walnuts",
+        "Brown Sugar",
+        "Butter",
+        "Cinnamon",
+        "Salt"
+      ],
+      "ingredientText": "1 cup [Pecans]\n1 cup [Walnuts]\n1/4 cup [Brown Sugar]\n2 tbsp [Butter]\n1/2 tsp [Cinnamon]\n1/4 tsp [Salt]",
+      "steps": [
+        "Melt butter with brown sugar, cinnamon and salt in a skillet.",
+        "Add nuts and stir over medium heat 4–5 min until coated and toasty.",
+        "Spread on parchment to cool; break apart."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "e25eb230-5042-45a7-90d1-39d38ee7c52e",
+      "name": "Tofu Burritos",
+      "cat": "🥪",
+      "cuisine": "🌮",
+      "ingredients": [
+        "Tofu",
+        "Taco Seasoning",
+        "Refried Beans",
+        "Brown Rice",
+        "Flour Tortillas",
+        "Shredded Mexican Cheese",
+        "Salsa",
+        "Avocados",
+        "Spinach"
+      ],
+      "ingredientText": "1 block [Tofu]\n1 tbsp low sodium [Taco Seasoning]\n1 can [Refried Beans]\n1.5 cups cooked [Brown Rice]\n4 large [Flour Tortillas]\n1 cup [Shredded Mexican Cheese]\nto serve [Salsa]\n1 [Avocados]\n1 handful [Spinach]",
+      "steps": [
+        "Crumble tofu and brown with taco seasoning and a splash of water.",
+        "Warm refried beans.",
+        "Fill tortillas with rice, beans, tofu, cheese, spinach and salsa; roll and toast seam-side down.",
+        "Wrap in foil for meal-prep lunches."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "e88852af-7b29-44c1-9ddd-8e1bdb803c77",
+      "name": "Italian Pasta Salad",
+      "cat": "🥪",
+      "cuisine": "🍝",
+      "ingredients": [
+        "Pasta",
+        "Pesto",
+        "Mayonnaise",
+        "Tomatoes",
+        "Black Olives",
+        "Parmesan"
+      ],
+      "ingredientText": "1 lb rotini [Pasta]\n1/4 cup [Pesto]\n1/3 cup [Mayonnaise]\n1 pint cherry [Tomatoes]\n1 cup mozzarella pearls\n1/2 cup sliced [Black Olives]\n1/2 cup grated [Parmesan]",
+      "steps": [
+        "Cook rotini, rinse cold and drain well.",
+        "Whisk pesto and mayonnaise.",
+        "Toss pasta with the dressing, halved tomatoes, mozzarella, olives and Parmesan. Chill 1 hour."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
+    },
+    {
+      "id": "f7ab10e8-d047-47dc-832c-05fa08999290",
+      "name": "Hummus Couscous Bowls",
+      "cat": "🍽️",
+      "cuisine": "🧆",
+      "ingredients": [
+        "Couscous",
+        "Hummus",
+        "Chickpeas",
+        "Tofu",
+        "Cucumbers",
+        "Tomatoes",
+        "Feta",
+        "Black Olives",
+        "Lemons",
+        "Parsley",
+        "Olive Oil"
+      ],
+      "ingredientText": "1 cup [Couscous]\n1/2 cup [Hummus]\n1 can [Chickpeas]\noptional, 1 block crispy [Tofu]\n1 [Cucumbers]\n1 cup [Tomatoes]\n1/4 cup [Feta]\n1/4 cup [Black Olives]\n1 [Lemons]\nfor topping [Parsley]\n2 tbsp [Olive Oil]",
+      "steps": [
+        "Cook couscous; fluff with olive oil and lemon.",
+        "Roast chickpeas (or crisp tofu cubes) at 425°F 20 min.",
+        "Build bowls: couscous, hummus, chickpeas or tofu, cucumber, tomato, olives, feta, parsley."
+      ],
+      "updated": "2026-12-17T17:31:12.310Z"
     }
   ],
   "weeks": {

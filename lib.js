@@ -24,10 +24,14 @@ const SEASON = Object.fromEntries(Object.entries({
   Persimmons: "8,9,10,11,12", Pineapples: ALL, Plums: "8,9,10,11", Pomegranates: "9,10,11,12", Potatoes: ALL, Radicchio: "9,10,11,12",
   Radishes: "3,4,5,6,7,8,9,10,11,12", Raspberries: "4,5,6,7,8", Spinach: "3,4,5,6,7,8,9,10,11,12", Squash: "6,7,8",
   Strawberries: "3,4,5,6,7,8", Tangerines: "1,2,9,10,11,12", Tomatoes: "6,7,8,9,10", Watermelons: "6,7,8", Zucchini: "6,7,8",
+  // Not on the sheet: typical US peak months.
+  "Green Onions": "3,4,5,6,7,8,9,10", Shallots: "7,8,9,10,11", "Jalapeños": "7,8,9,10", "Butternut Squash": "9,10,11,12", Dates: "9,10,11,12",
+  Basil: "6,7,8,9", Parsley: "4,5,6,7,8,9,10", Rosemary: "5,6,7,8,9,10", Thyme: "5,6,7,8,9,10", Mint: "4,5,6,7,8,9", Dill: "5,6,7,8,9",
+  Chives: "3,4,5,6,7,8,9",
 }).map(([k, v]) => [k, v.split(",").map(Number)]));
 // Other names for the same produce.
 const SEASON_ALIAS = { cuties: "Tangerines", clementines: "Tangerines", mandarins: "Tangerines", "mini peppers": "Bell Peppers", "sweet peppers": "Bell Peppers" };
-const PROCESSED = ["powder", "paste", "sauce", "tortilla", "vinegar", "cider", "juice", "flake", "dried", "canned", "oil", "butter", "chip", "bread", "extract", "jam", "broth", "ground", "starch"];
+const PROCESSED = ["powder", "paste", "sauce", "tortilla", "vinegar", "cider", "juice", "flake", "dried", "canned", "oil", "butter", "chip", "bread", "extract", "jam", "broth", "ground", "starch", "frozen", "raisin"];
 const singular = (w) => w.replace(/ies$/, "y").replace(/(o|ch|sh|ss|x)es$/, "$1").replace(/s$/, "");
 const words = (s) => norm(s).split(/[^a-z]+/).filter(Boolean).map(singular);
 // The season entry for an item: its own name, an alias, or a related name ("Shiitake Mushrooms" → Mushrooms).
@@ -41,7 +45,7 @@ function seasonOf(name) {
 // Is the item in season in the given month (any category: potatoes may be filed under Grains)?
 const inSeason = (item, now = new Date()) => !!SEASON[seasonOf(item.name)]?.includes(now.getMonth() + 1);
 const EMPTY = () => ({ items: [], recipes: [], weeks: {}, checked: [] });
-const norm = (s) => String(s).trim().toLowerCase();
+const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase(); // jalapeño = jalapeno
 const live = (list) => (list || []).filter((x) => !x.deleted);
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -63,9 +67,11 @@ function dist(a, b) {
 }
 // An item whose name is probably a misspelling of `name` (not an exact or plural match), or null.
 function closeItem(items, name) {
-  const k = key(name), max = k.length >= 8 ? 2 : k.length >= 4 ? 1 : 0;
+  const k = key(name), max = k.length >= 8 ? 2 : k.length >= 4 ? 1 : 0, w = words(name);
   if (!max || findItem(items, name)) return null;
-  return live(items).map((i) => [i, dist(k, key(i.name))]).filter(([, d]) => d <= max).sort((a, b) => a[1] - b[1])[0]?.[0] || null;
+  // Word by word, each word may only be slightly off: "Coconut Milk" is not a typo of "Coconut Oil".
+  const wordsOk = (i) => { const v = words(i.name); return v.length !== w.length || v.every((x, j) => dist(x, w[j]) <= (x.length >= 8 ? 2 : 1)); };
+  return live(items).map((i) => [i, dist(k, key(i.name))]).filter(([i, d]) => d <= max && wordsOk(i)).sort((a, b) => a[1] - b[1])[0]?.[0] || null;
 }
 // Items to suggest while typing an ingredient: name starts with it first, then contains it.
 function suggestItems(items, q, n = 6) {

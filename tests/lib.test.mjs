@@ -19,6 +19,9 @@ assert.equal(seasonOf("Black Beans"), null);
 assert.equal(seasonOf("Apple Cider Vinegar"), null);
 assert.equal(seasonOf("Garlic Powder"), null);
 assert.equal(seasonOf("Ground Ginger"), null);
+assert.equal(seasonOf("jalapeno"), "Jalapeños");
+assert.equal(seasonOf("Butternut Squash"), "Butternut Squash"); // more specific than Squash
+assert.equal(seasonOf("Frozen Mixed Vegetables"), null);
 assert.ok(inSeason({ name: "Apples", cat: "🍎" }, dec));
 assert.ok(!inSeason({ name: "Apples", cat: "🍎" }, jul));
 assert.ok(inSeason({ name: "Cilantro", cat: "🌿" }, dec));
@@ -98,6 +101,7 @@ assert.equal(findItem(pantry, "Brocoli"), undefined);
 assert.equal(closeItem(pantry, "Brocoli")?.id, "3");
 assert.equal(closeItem(pantry, "Broccoli"), null); // exact: no suggestion
 assert.equal(closeItem(pantry, "Egs"), null); // too short to guess
+assert.equal(closeItem([{ id: "o", name: "Coconut Oil" }], "Coconut Milk"), null); // a different word, not a typo
 assert.deepEqual(tagsIn("[Eggs]\n2 [egg]\n[Chia Seed]"), ["Eggs", "Chia Seed"]);
 assert.deepEqual(suggestItems(pantry, "br").map((i) => i.name), ["Broccoli", "Brown Rice"]);
 assert.deepEqual(suggestItems(pantry, "rice").map((i) => i.name), ["Brown Rice"]);
