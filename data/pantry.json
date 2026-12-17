@@ -478,6 +478,14 @@
       "updated": "2026-12-17T04:18:31.751Z"
     },
     {
+      "id": "5ca2ee01-77be-4225-9848-19cfbee929ae",
+      "name": "Croissants",
+      "cat": "🥫",
+      "status": "out",
+      "updated": "2026-12-17T17:15:37.688Z",
+      "oneOff": true
+    },
+    {
       "id": "5de985ac-99ec-4328-a288-4d1f0b2eb5db",
       "name": "Avocado Oil",
       "cat": "🥑",
