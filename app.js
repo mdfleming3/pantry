@@ -114,7 +114,10 @@ function checkbox(checked, label, onChange) {
 // ---------- Inventory ----------
 function renderInventory(root) {
   const groups = byCat(inventoryItems(db));
-  if (!groups.length) return root.append(empty("Your pantry is empty. Tap + to add an item."));
+  const add = el("button", { type: "button", className: "btn chip", textContent: "+ Add item" });
+  add.addEventListener("click", () => openItem(null));
+  root.append(el("div", { className: "toolbar" }, add));
+  if (!groups.length) return root.append(empty("Your pantry is empty. Tap + Add item to start."));
   for (const [cat, items] of groups) {
     const card = el("div", { className: "card" }, ...items.map((i) => {
       const pill = el("button", { type: "button", className: `pill ${i.status}`, textContent: LABEL[i.status] });
@@ -230,7 +233,7 @@ function setPlan(wk, fn, recipe) {
     const entries = planEntries(d, wk);
     fn(entries);
     d.weeks = { ...d.weeks, [wk]: { meals: entries, updated: stamp() } };
-    if (recipe) addMissing(d, recipe.ingredients || []);
+    if (recipe) addMissing(d, recipe.ingredients || [], true);
   });
 }
 const plan = (r, wk, day, meal) => setPlan(wk, (entries) => entries.push({ id: r.id, day, meal }), r);
@@ -248,14 +251,15 @@ function pickRecipe(wk, day, meal) {
 function showPicks() {
   const { wk, day, meal } = picking, q = pickSearch.value.trim().toLowerCase();
   const ranked = rankRecipes(db).filter((x) => !q || x.r.name.toLowerCase().includes(q) || (x.r.ingredients || []).some((n) => n.toLowerCase().includes(q)));
-  const fits = ranked.filter((x) => slotOf(x.r.cat) === meal), rest = ranked.filter((x) => slotOf(x.r.cat) !== meal);
+  // Without a search, only this meal's recipes; searching finds any recipe.
+  const fits = ranked.filter((x) => slotOf(x.r.cat) === meal), rest = q ? ranked.filter((x) => slotOf(x.r.cat) !== meal) : [];
   const go = (x) => () => { pickDialog.close(); plan(x.r, wk, day, meal); };
   const pickRow = (x) => recipeRow({ ...x, r: { ...x.r, name: `${x.r.cuisine || DEFAULT_CUISINE} ${x.r.name}` } }, go(x));
   const list = $("#pick-list");
   list.replaceChildren();
   if (fits.length) list.append(el("div", { className: "sub", textContent: `${meal} ${slotName(meal)} recipes` }), ...fits.map(pickRow));
   if (rest.length) list.append(el("div", { className: "sub", textContent: "Other recipes" }), ...rest.map(pickRow));
-  if (!ranked.length) list.append(el("p", { className: "muted", textContent: q ? "No matches. Make it a new recipe?" : "No recipes yet." }));
+  if (!fits.length && !rest.length) list.append(el("p", { className: "muted", textContent: q ? "No matches. Make it a new recipe?" : `No ${slotName(meal).toLowerCase()} recipes yet. Search to pick any recipe.` }));
 }
 pickSearch.addEventListener("input", showPicks);
 $("#pick-new").addEventListener("click", () => {
@@ -305,7 +309,7 @@ function openItem(i, grocery = false) {
   groceryMode = grocery || !!i?.oneOff;
   itemForm.reset();
   fi.name.value = i?.name || "";
-  for (const r of fi.cat) r.checked = !!i && r.value === i.cat;
+  for (const r of fi.cat) r.checked = !!i && r.value === catOf(i.cat);
   for (const r of fi.status) r.checked = r.value === (i?.status || "have");
   $("#status-field").hidden = groceryMode;
   $("#inv-field").hidden = !groceryMode;
@@ -347,45 +351,88 @@ function openRecipe(r, cat, after = null, name = "") {
   fr.name.value = r?.name || name;
   for (const x of fr.meal) x.checked = x.value === (r?.cat || cat || DEFAULT_MEAL);
   for (const x of fr.cuisine) x.checked = x.value === (r?.cuisine || DEFAULT_CUISINE);
-  fr.ingredients.value = ingredientText;
+  ingList.replaceChildren(...ingredientText.split("\n").map((l) => l.trim()).filter(Boolean).map(parseIng).map(({ amt, item }) => ingRow(amt, item)));
+  if (!ingList.children.length) ingList.append(ingRow());
   fr.steps.value = steps.map((t, i) => `${i + 1}. ${t}`).join("\n");
   $("#recipe-delete").hidden = !r;
-  showTags();
   recipeDialog.showModal();
   if (!r && !phone.matches) fr.name.focus();
 }
-// Live check of the tagged ingredients against the pantry.
-function showTags() {
-  const tags = tagsIn(fr.ingredients.value);
-  $("#recipe-tags").replaceChildren(...(tags.length ? tags.map(tagPill) : [el("span", { className: "muted", textContent: "Tag ingredients to check them against your pantry." })]));
+
+// ---------- ingredient rows: amount + ingredient; the ingredient box suggests inventory items as you type ----------
+const ingList = $("#ing-list");
+// "2 cups [Oats], rolled" → amount "2 cups, rolled", item "Oats". A line with no [ ] is the item itself.
+function parseIng(line) {
+  const m = line.match(/^(.*?)\[([^\[\]]*)\]?(.*)$/);
+  if (!m) return { amt: "", item: line };
+  return { amt: `${m[1].trim()}${m[3].trim() ? (m[3].trim().startsWith(",") ? "" : " ") + m[3].trim() : ""}`.trim(), item: m[2].trim() };
 }
-fr.ingredients.addEventListener("input", showTags);
-// Wrap the selected words (or the word at the cursor) in [ ].
-const tagBtn = $("#tag-btn");
-tagBtn.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the textarea's selection
-tagBtn.addEventListener("click", () => {
-  const t = fr.ingredients, v = t.value;
-  let a = t.selectionStart, b = t.selectionEnd;
-  if (a === b) { while (a > 0 && /[\w'-]/.test(v[a - 1])) a--; while (b < v.length && /[\w'-]/.test(v[b])) b++; }
-  const word = v.slice(a, b).trim();
-  if (!word) return;
-  t.setRangeText(`[${word}]`, a, b, "end");
-  t.focus();
-  showTags();
-});
-// Tagged ingredients you don't have go on the grocery list (new ones are added to the pantry as Out; Not Needed ones become Out).
-function addMissing(d, names) {
+function ingRow(amt = "", item = "") {
+  const a = el("input", { className: "ing-amt", value: amt, placeholder: "Amount", autocomplete: "off", enterKeyHint: "next" });
+  const it = el("input", { className: "ing-item", value: item, placeholder: "Ingredient", autocomplete: "off", enterKeyHint: "next" });
+  const x = el("button", { type: "button", className: "x", textContent: "✕" });
+  const sug = el("div", { className: "ing-sug" }), hint = el("div", { className: "ing-hint" });
+  a.setAttribute("aria-label", "Amount"); it.setAttribute("aria-label", "Ingredient"); x.setAttribute("aria-label", "Remove ingredient");
+  const r = el("div", { className: "ing-row" }, el("div", { className: "ing-line" }, a, it, x), sug, hint);
+  const set = (name) => { it.value = name; refresh(false); };
+  // Under the box: what it matches in the inventory, a "did you mean" for a likely typo, or that it's new.
+  function refresh(open = true) {
+    const v = it.value.trim(), match = v && findItem(db.items, v), near = v && !match && closeItem(db.items, v);
+    hint.replaceChildren();
+    if (match) hint.append(`✓ ${match.name} · ${LABEL[match.status] || ""}`);
+    else if (near) { const b = el("button", { type: "button", textContent: `Did you mean ${near.name}?` }); b.addEventListener("click", () => set(near.name)); hint.append(b); }
+    const list = open && v ? suggestItems(db.items, v).filter((i) => !match || i.id !== match.id) : [];
+    if (v && !match && !near && !list.length) hint.append("New: added to your inventory as Out");
+    sug.replaceChildren(...list.map((i) => {
+      const b = el("button", { type: "button", className: "btn chip", textContent: i.name });
+      b.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the keyboard up
+      b.addEventListener("click", () => { set(i.name); next(); });
+      return b;
+    }));
+  }
+  // Enter: amount → ingredient → a new row (or the next one).
+  function next() {
+    const n = r.nextElementSibling || ingList.appendChild(ingRow());
+    n.querySelector(".ing-amt").focus();
+  }
+  a.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); it.focus(); } });
+  it.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const first = sug.querySelector("button");
+    if (first && !findItem(db.items, it.value)) set(first.textContent); // take the top suggestion
+    if (it.value.trim()) next();
+  });
+  it.addEventListener("input", () => refresh());
+  it.addEventListener("blur", () => setTimeout(() => sug.replaceChildren(), 150));
+  x.addEventListener("click", () => { r.remove(); if (!ingList.children.length) ingList.append(ingRow()); });
+  refresh(false);
+  return r;
+}
+$("#ing-add").addEventListener("click", () => { const n = ingRow(); ingList.append(n); n.querySelector(".ing-amt").focus(); });
+// The rows as ingredient lines, each item spelled as it is in the inventory: "2 cups [Oats]".
+function ingText() {
+  return [...ingList.children].map((r) => {
+    const amt = r.querySelector(".ing-amt").value.trim(), v = r.querySelector(".ing-item").value.trim();
+    if (!v) return amt;
+    return `${amt ? amt + " " : ""}[${findItem(db.items, v)?.name || v}]`;
+  }).filter(Boolean).join("\n");
+}
+
+// Tagged ingredients not in the pantry are added to it as Out (so they're on the grocery list).
+// Planning a recipe also puts its Not Needed ingredients on the list.
+function addMissing(d, names, planning = false) {
   for (const name of names) {
     const x = findItem(d.items, name);
     if (!x) d.items.push({ id: crypto.randomUUID(), name, cat: DEFAULT_CAT, status: "out", updated: stamp() });
-    else if (x.status === "none") Object.assign(x, { status: "out", updated: stamp() });
+    else if (planning && x.status === "none") Object.assign(x, { status: "out", updated: stamp() });
   }
 }
 recipeForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = fr.name.value.trim();
   if (!name) return;
-  const ingredientText = fr.ingredients.value.trim(), ingredients = tagsIn(ingredientText);
+  const ingredientText = ingText(), ingredients = tagsIn(ingredientText);
   const data = { name, cat: fr.meal.value || DEFAULT_MEAL, cuisine: fr.cuisine.value || DEFAULT_CUISINE, ingredients, ingredientText, steps: parseSteps(fr.steps.value), notes: undefined, updated: stamp() }; // notes: the old single-text format
   const id = editingRecipe || crypto.randomUUID(), then = afterSave;
   afterSave = null;
@@ -413,7 +460,6 @@ for (const d of [itemDialog, recipeDialog, viewDialog, pickDialog, settingsDialo
   d.addEventListener("pointerdown", (e) => { downOutside = e.target === d && outside(e); });
   d.addEventListener("click", (e) => { if (downOutside && e.target === d && outside(e)) d.close(); downOutside = false; });
 }
-$("#add-btn").addEventListener("click", () => openItem(null, currentView() === "list")); // on Grocery, + adds to the list
 
 // ---------- settings ----------
 function openSettings() {

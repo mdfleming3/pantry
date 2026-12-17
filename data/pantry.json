@@ -25,9 +25,9 @@
     {
       "id": "10657fbd-b46c-40ed-99e5-d5c352a5cee7",
       "name": "Oatmeal",
-      "cat": "🍞",
+      "cat": "🥔",
       "status": "have",
-      "updated": "2026-12-17T04:18:39.949Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "109ce34a-9258-4dc4-8e0d-e11286555ff3",
@@ -39,9 +39,9 @@
     {
       "id": "12d5adac-1eae-4717-a9b6-763814f146e6",
       "name": "Brazil Nut",
-      "cat": "🥫",
+      "cat": "🥑",
       "status": "out",
-      "updated": "2026-12-17T04:36:58.119Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "21ee9459-7a31-42a9-a7cd-5820dea9d4c7",
@@ -60,9 +60,9 @@
     {
       "id": "2b0130a9-9676-453e-80a7-dc101f029da3",
       "name": "Sunflower Seeds",
-      "cat": "🥫",
+      "cat": "🥑",
       "status": "have",
-      "updated": "2026-12-17T04:38:03.327Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "2d057db4-ede0-4df1-a9c3-123b096e1320",
@@ -116,16 +116,16 @@
     {
       "id": "41ee18c3-c5a2-4666-8683-86253e7de971",
       "name": "Sweet Potatoes",
-      "cat": "🍞",
+      "cat": "🥔",
       "status": "have",
-      "updated": "2026-12-17T05:04:07.746Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "4447abaa-3c5f-44be-b93f-2ea1a0048107",
       "name": "Macadamia nuts",
-      "cat": "🥫",
+      "cat": "🥑",
       "status": "have",
-      "updated": "2026-12-17T04:37:51.545Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "4651dba7-2d24-4ed7-a68b-56947323f0de",
@@ -179,9 +179,9 @@
     {
       "id": "60a8f97f-ee0e-433d-ab52-d78ab721ba8a",
       "name": "Sourdough Bread",
-      "cat": "🍞",
+      "cat": "🥔",
       "status": "out",
-      "updated": "2026-12-17T05:06:36.931Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "6189bcc5-5657-4ce4-aec1-9b0f4a1e59d6",
@@ -193,9 +193,9 @@
     {
       "id": "6259a7a3-b3b2-4b58-9bf3-4d171ada8371",
       "name": "Bulgur",
-      "cat": "🍞",
+      "cat": "🥔",
       "status": "have",
-      "updated": "2026-12-17T11:23:16.901Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "62cf14a9-493e-4492-b6cf-3eb3c1d59cd9",
@@ -235,9 +235,9 @@
     {
       "id": "6c20209a-d734-4327-a711-f3c9e7f40da4",
       "name": "Flax Seeds",
-      "cat": "🧂",
+      "cat": "🥑",
       "status": "have",
-      "updated": "2026-12-17T04:18:26.218Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "6e5d5b1e-e946-4a5f-bbb8-20314fb1925e",
@@ -249,9 +249,9 @@
     {
       "id": "6efefa56-8d59-4e31-8fb7-bf4f38c38f55",
       "name": "Quinoa",
-      "cat": "🍞",
+      "cat": "🥔",
       "status": "have",
-      "updated": "2026-12-17T04:44:02.690Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "714c9a2e-5ddd-4bc8-94d0-90ebc20cd3de",
@@ -361,16 +361,16 @@
     {
       "id": "90d130e9-dff8-465b-9861-f3af84e57919",
       "name": "Walnuts",
-      "cat": "🥫",
+      "cat": "🥑",
       "status": "have",
-      "updated": "2026-12-17T04:38:06.048Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "92679b31-ae81-4048-a1b9-0631d5c664d8",
       "name": "Pumpkin Seeds",
-      "cat": "🥫",
+      "cat": "🥑",
       "status": "have",
-      "updated": "2026-12-17T04:19:09.254Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "97be5c6b-dbe1-444d-92df-1313a56bfaa3",
@@ -410,9 +410,9 @@
     {
       "id": "a2c5b29b-bda1-4c28-88fb-17f359c25500",
       "name": "Chia Seeds",
-      "cat": "🥫",
+      "cat": "🥑",
       "status": "have",
-      "updated": "2026-12-17T04:37:36.684Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "ab27b8f5-4fbc-4c07-ad24-e9dcef6bb19a",
@@ -503,14 +503,15 @@
       "name": "Flaxseed",
       "cat": "🥫",
       "status": "have",
-      "updated": "2026-12-17T04:37:48.258Z"
+      "deleted": true,
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "c26c4a90-acca-4d53-bf1a-2fc43dfa17b4",
       "name": "Russet Potatoes",
-      "cat": "🍞",
+      "cat": "🥔",
       "status": "have",
-      "updated": "2026-12-17T04:44:30.015Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     },
     {
       "id": "c40e263e-c559-42db-a5bd-3f1dd0ee59e2",
@@ -648,9 +649,9 @@
     {
       "id": "ff298de5-a1d7-43f9-9965-f6828f5c8390",
       "name": "Brown Rice",
-      "cat": "🍞",
+      "cat": "🥔",
       "status": "have",
-      "updated": "2026-12-17T04:43:49.616Z"
+      "updated": "2026-12-17T16:43:52.000Z"
     }
   ],
   "recipes": [

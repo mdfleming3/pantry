@@ -1,8 +1,10 @@
 // Pure helpers shared by the app (and unit tested in tests/lib.test.mjs).
-const CATS = [["🍎", "Fruits"], ["🥬", "Vegetables"], ["🌿", "Herbs"], ["🍗", "Protein"], ["🧀", "Dairy"], ["🥫", "Pantry"], ["🍞", "Grains"],
-  ["🧂", "Spices"], ["🍿", "Snacks"]];
+const CATS = [["🍎", "Fruits"], ["🥬", "Vegetables"], ["🌿", "Herbs"], ["🍗", "Protein"], ["🧀", "Dairy"], ["🥑", "Fats"], ["🥫", "Pantry"],
+  ["🥔", "Carbs"], ["🧂", "Spices"], ["🍿", "Snacks"]];
 const DEFAULT_CAT = "🥫";
-const catName = (c) => (CATS.find(([e]) => e === c) || [, ""])[1];
+const CAT_ALIAS = { "🍞": "🥔" }; // Grains became Carbs
+const catOf = (c) => CAT_ALIAS[c] || c;
+const catName = (c) => (CATS.find(([e]) => e === catOf(c)) || [, ""])[1];
 const STATUS = ["have", "low", "out", "none"]; // none = Not Needed: kept in the inventory, never on the grocery list
 const nextStatus = (s) => STATUS[(STATUS.indexOf(s) + 1) % STATUS.length];
 const NEEDED = ["low", "out"];
@@ -44,24 +46,50 @@ const pad = (n) => String(n).padStart(2, "0");
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const weekOf = (now = new Date(), offset = 0) => ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + 7 * offset)); // Sunday
 
-const findItem = (items, name) => live(items).find((i) => norm(i.name) === norm(name));
+// Matching key: case, plurals and spacing don't matter ("Chia Seed" = "chia seeds", "Flaxseed" = "Flax Seeds").
+const key = (s) => words(s).join("");
+const findItem = (items, name) => live(items).find((i) => norm(i.name) === norm(name)) || live(items).find((i) => key(i.name) === key(name));
+// Edit distance, for "did you mean" on likely typos.
+function dist(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// An item whose name is probably a misspelling of `name` (not an exact or plural match), or null.
+function closeItem(items, name) {
+  const k = key(name), max = k.length >= 8 ? 2 : k.length >= 4 ? 1 : 0;
+  if (!max || findItem(items, name)) return null;
+  return live(items).map((i) => [i, dist(k, key(i.name))]).filter(([, d]) => d <= max).sort((a, b) => a[1] - b[1])[0]?.[0] || null;
+}
+// Items to suggest while typing an ingredient: name starts with it first, then contains it.
+function suggestItems(items, q, n = 6) {
+  const k = key(q), lq = norm(q);
+  if (!k) return [];
+  const score = (i) => (norm(i.name).startsWith(lq) ? 0 : words(i.name).some((w) => w.startsWith(k)) ? 1 : key(i.name).includes(k) ? 2 : 9);
+  return live(items).filter((i) => !i.oneOff).map((i) => [i, score(i)]).filter(([, s]) => s < 9)
+    .sort((a, b) => a[1] - b[1] || a[0].name.localeCompare(b[0].name)).slice(0, n).map(([i]) => i);
+}
 const inStock = (items, name) => { const i = findItem(items, name); return !!i && (i.status === "have" || i.status === "low"); };
 
 // [[cat, items sorted by name]] in CATS order; unknown categories go under Pantry.
 function byCat(items) {
   const m = new Map(CATS.map(([c]) => [c, []]));
-  for (const i of items) m.get(m.has(i.cat) ? i.cat : DEFAULT_CAT).push(i);
+  for (const i of items) m.get(m.has(catOf(i.cat)) ? catOf(i.cat) : DEFAULT_CAT).push(i);
   return [...m].filter(([, l]) => l.length).map(([c, l]) => [c, l.sort((a, b) => a.name.localeCompare(b.name))]);
 }
 
 // Ingredients tagged in a recipe's text as [name], e.g. "Whisk 3 [eggs] with [milk]". Unique, first spelling kept.
 function tagsIn(text) {
   const seen = new Map();
-  for (const [, t] of String(text || "").matchAll(/\[([^\[\]\n]+)\]/g)) if (t.trim() && !seen.has(norm(t))) seen.set(norm(t), t.trim());
+  for (const [, t] of String(text || "").matchAll(/\[([^\[\]\n]+)\]/g)) if (t.trim() && !seen.has(key(t))) seen.set(key(t), t.trim());
   return [...seen.values()];
 }
 // Names of recipes that use an item.
-const usedIn = (data, item) => live(data.recipes).filter((r) => (r.ingredients || []).some((n) => norm(n) === norm(item.name))).map((r) => r.name);
+const usedIn = (data, item) => live(data.recipes).filter((r) => (r.ingredients || []).some((n) => key(n) === key(item.name))).map((r) => r.name);
 
 const groceryItems = (data) => live(data.items).filter((i) => NEEDED.includes(i.status));
 // Inventory: everything except one-off grocery items (added on the list only, gone after shopping).
@@ -147,4 +175,4 @@ function merge(a, b, now = Date.now()) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, CATS, catName, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };
+if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, CATS, catName, catOf, key, closeItem, suggestItems, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };

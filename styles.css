@@ -132,7 +132,7 @@ dialog input:focus, dialog textarea:focus { outline: none; border-color: var(--m
   form .actions .btn-ghost { order: 1; }
   form .actions .btn-primary { order: 2; flex: 1; }
   form .actions .btn-danger { order: 3; flex-basis: 100%; }
-  #cat-picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; }
+  #cat-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.4rem; }
   #cat-picker span { width: 100%; }
   .tabs a { font-size: 0.85rem; }
 }
@@ -194,3 +194,16 @@ dialog h3 { font: 600 0.8rem var(--sans); color: var(--muted); text-transform: u
 dialog label.check { display: flex; gap: 0.6rem; align-items: flex-start; color: var(--text); font-size: 0.95rem; cursor: pointer; }
 dialog label.check input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0.15rem 0 0; accent-color: var(--ok); }
 dialog label.check small { display: block; color: var(--muted); font-size: 0.8rem; }
+
+/* Recipe ingredients: one row per ingredient (amount + item), suggestions and a match hint underneath */
+.ing-row { margin-bottom: 0.55rem; }
+.ing-line { display: flex; gap: 0.4rem; align-items: center; }
+dialog .ing-line input:not([type=checkbox]):not([type=radio]) { margin-top: 0; min-width: 0; padding: 0.55rem 0.7rem; }
+dialog .ing-line .ing-amt { flex: 0 0 6.5rem; width: 6.5rem; }
+dialog .ing-line .ing-item { flex: 1; width: auto; }
+.ing-sug { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ing-sug:not(:empty) { padding: 0.4rem 0 0.1rem; }
+.ing-hint { font-size: 0.78rem; color: var(--muted); padding: 0.15rem 0.2rem 0; min-height: 0; }
+.ing-hint:empty { display: none; }
+.ing-hint button { all: unset; color: var(--warn); cursor: pointer; text-decoration: underline; }
+#ing-add { margin-top: 0.1rem; }

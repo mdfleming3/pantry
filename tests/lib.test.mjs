@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { tagsIn, usedIn, nextStatus, inSeason, seasonOf, inventoryItems, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
+const { tagsIn, usedIn, nextStatus, catName, findItem, closeItem, suggestItems, inSeason, seasonOf, inventoryItems, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
 
 assert.equal(nextStatus("have"), "low");
 assert.equal(nextStatus("low"), "out");
@@ -85,3 +85,17 @@ assert.equal(slotOf("🍰"), "🍽️");
 assert.equal(slotOf("🥪"), "🥪");
 
 console.log("ok");
+
+// matching: case, plurals and spacing find the same item; likely typos are suggested, not matched
+const pantry = [{ id: "1", name: "Chia Seeds" }, { id: "2", name: "Flax Seeds" }, { id: "3", name: "Broccoli" }, { id: "4", name: "Eggs" }, { id: "5", name: "Brown Rice" }];
+assert.equal(findItem(pantry, "chia seed")?.id, "1");
+assert.equal(findItem(pantry, "Flaxseed")?.id, "2");
+assert.equal(findItem(pantry, "egg")?.id, "4");
+assert.equal(findItem(pantry, "Brocoli"), undefined);
+assert.equal(closeItem(pantry, "Brocoli")?.id, "3");
+assert.equal(closeItem(pantry, "Broccoli"), null); // exact: no suggestion
+assert.equal(closeItem(pantry, "Egs"), null); // too short to guess
+assert.deepEqual(tagsIn("[Eggs]\n2 [egg]\n[Chia Seed]"), ["Eggs", "Chia Seed"]);
+assert.deepEqual(suggestItems(pantry, "br").map((i) => i.name), ["Broccoli", "Brown Rice"]);
+assert.deepEqual(suggestItems(pantry, "rice").map((i) => i.name), ["Brown Rice"]);
+assert.equal(catName("🍞"), "Carbs"); // old Grains items show under Carbs
