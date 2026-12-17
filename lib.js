@@ -27,6 +27,7 @@ const SEASON = Object.fromEntries(Object.entries({
 }).map(([k, v]) => [k, v.split(",").map(Number)]));
 // Other names for the same produce.
 const SEASON_ALIAS = { cuties: "Tangerines", clementines: "Tangerines", mandarins: "Tangerines", "mini peppers": "Bell Peppers", "sweet peppers": "Bell Peppers" };
+const PROCESSED = ["powder", "paste", "sauce", "tortilla", "vinegar", "cider", "juice", "flake", "dried", "canned", "oil", "butter", "chip", "bread", "extract", "jam", "broth", "ground", "starch"];
 const singular = (w) => w.replace(/ies$/, "y").replace(/(o|ch|sh|ss|x)es$/, "$1").replace(/s$/, "");
 const words = (s) => norm(s).split(/[^a-z]+/).filter(Boolean).map(singular);
 // The season entry for an item: its own name, an alias, or a related name ("Shiitake Mushrooms" → Mushrooms).
@@ -34,6 +35,7 @@ function seasonOf(name) {
   const n = norm(name);
   if (SEASON_ALIAS[n]) return SEASON_ALIAS[n];
   const w = words(name), has = (k) => { const kw = words(k); return kw.every((x) => w.includes(x)); };
+  if (w.some((x) => PROCESSED.includes(x))) return null; // Garlic Powder, Apple Cider Vinegar, Tomato Paste aren't produce
   return Object.keys(SEASON).filter(has).sort((a, b) => words(b).length - words(a).length)[0] || null;
 }
 // Is the item in season in the given month (any category: potatoes may be filed under Grains)?
