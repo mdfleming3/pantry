@@ -6,9 +6,364 @@
       "cat": "🍎",
       "status": "have",
       "updated": "2026-12-17T04:10:34.133Z"
+    },
+    {
+      "id": "10657fbd-b46c-40ed-99e5-d5c352a5cee7",
+      "name": "Oatmeal",
+      "cat": "🍞",
+      "status": "have",
+      "updated": "2026-12-17T04:18:39.949Z"
+    },
+    {
+      "id": "109ce34a-9258-4dc4-8e0d-e11286555ff3",
+      "name": "Sardines",
+      "cat": "🍗",
+      "status": "have",
+      "updated": "2026-12-17T04:45:47.495Z"
+    },
+    {
+      "id": "12d5adac-1eae-4717-a9b6-763814f146e6",
+      "name": "Brazil Nut",
+      "cat": "🥫",
+      "status": "out",
+      "updated": "2026-12-17T04:36:58.119Z"
+    },
+    {
+      "id": "2b0130a9-9676-453e-80a7-dc101f029da3",
+      "name": "Sunflower Seeds",
+      "cat": "🥫",
+      "status": "have",
+      "updated": "2026-12-17T04:38:03.327Z"
+    },
+    {
+      "id": "3ff6149d-60f2-4be7-a4f2-1aaac5beeffb",
+      "name": "Kefir",
+      "cat": "🧀",
+      "status": "have",
+      "updated": "2026-12-17T04:43:16.768Z"
+    },
+    {
+      "id": "41ee18c3-c5a2-4666-8683-86253e7de971",
+      "name": "Sweet Potatoes",
+      "cat": "🍞",
+      "status": "have",
+      "updated": "2026-12-17T05:04:07.746Z"
+    },
+    {
+      "id": "4447abaa-3c5f-44be-b93f-2ea1a0048107",
+      "name": "Macadamia nuts",
+      "cat": "🥫",
+      "status": "have",
+      "updated": "2026-12-17T04:37:51.545Z"
+    },
+    {
+      "id": "4cf041bc-980b-4e06-9185-c05ad543cfa1",
+      "name": "Pomegranate Seeds",
+      "cat": "🍎",
+      "status": "have",
+      "updated": "2026-12-17T04:37:56.068Z"
+    },
+    {
+      "id": "557ed793-cb78-448a-b63e-5a63752a4940",
+      "name": "Blueberries",
+      "cat": "🍎",
+      "status": "out",
+      "updated": "2026-12-17T04:37:17.157Z"
+    },
+    {
+      "id": "5be79b98-c6c8-4563-aab5-55c2c07ff18a",
+      "name": "Greek Yogurt",
+      "cat": "🧀",
+      "status": "have",
+      "updated": "2026-12-17T04:18:31.751Z"
+    },
+    {
+      "id": "60a8f97f-ee0e-433d-ab52-d78ab721ba8a",
+      "name": "Sourdough Bread",
+      "cat": "🍞",
+      "status": "out",
+      "updated": "2026-12-17T05:06:36.931Z"
+    },
+    {
+      "id": "6259a7a3-b3b2-4b58-9bf3-4d171ada8371",
+      "name": "Bulgur",
+      "cat": "🍞",
+      "status": "have",
+      "updated": "2026-12-17T11:23:16.901Z"
+    },
+    {
+      "id": "62cf14a9-493e-4492-b6cf-3eb3c1d59cd9",
+      "name": "Chickpeas",
+      "cat": "🍗",
+      "status": "have",
+      "updated": "2026-12-17T05:02:46.307Z"
+    },
+    {
+      "id": "65154586-8099-4ea7-8f3b-08141a03a33d",
+      "name": "Chicken Thighs",
+      "cat": "🍗",
+      "status": "low",
+      "updated": "2026-12-17T05:02:17.853Z"
+    },
+    {
+      "id": "6a27314f-85f5-4a53-904d-e4049f9a4952",
+      "name": "Apples",
+      "cat": "🍎",
+      "status": "have",
+      "updated": "2026-12-17T04:19:20.165Z"
+    },
+    {
+      "id": "6c20209a-d734-4327-a711-f3c9e7f40da4",
+      "name": "Flax Seeds",
+      "cat": "🧂",
+      "status": "have",
+      "updated": "2026-12-17T04:18:26.218Z"
+    },
+    {
+      "id": "6e5d5b1e-e946-4a5f-bbb8-20314fb1925e",
+      "name": "Bananas",
+      "cat": "🍎",
+      "status": "have",
+      "updated": "2026-12-17T04:42:31.921Z"
+    },
+    {
+      "id": "6efefa56-8d59-4e31-8fb7-bf4f38c38f55",
+      "name": "Quinoa",
+      "cat": "🍞",
+      "status": "have",
+      "updated": "2026-12-17T04:44:02.690Z"
+    },
+    {
+      "id": "714c9a2e-5ddd-4bc8-94d0-90ebc20cd3de",
+      "name": "Almond Milk",
+      "cat": "🧀",
+      "status": "have",
+      "updated": "2026-12-17T04:37:12.108Z"
+    },
+    {
+      "id": "723db43e-d461-4979-b0e1-ca2ea4b42e61",
+      "name": "Smoked Paprika",
+      "cat": "🧂",
+      "status": "have",
+      "updated": "2026-12-17T04:44:59.113Z"
+    },
+    {
+      "id": "7915e2d7-4c92-4055-a06b-c3660c22732c",
+      "name": "Honey",
+      "cat": "🥫",
+      "status": "have",
+      "updated": "2026-12-17T04:19:08.124Z"
+    },
+    {
+      "id": "798d2a93-d028-4e69-abe2-ee32b888ec02",
+      "name": "Spinach",
+      "cat": "🥬",
+      "status": "have",
+      "updated": "2026-12-17T04:38:35.746Z"
+    },
+    {
+      "id": "7dc607a1-fb2c-40c4-85fe-ebd7084f985b",
+      "name": "Black Beans",
+      "cat": "🍗",
+      "status": "have",
+      "updated": "2026-12-17T05:01:51.918Z"
+    },
+    {
+      "id": "8076c57e-2b29-47d3-aeb5-b6e4c5e82ecd",
+      "name": "Cocoa Powder",
+      "cat": "🥫",
+      "status": "have",
+      "updated": "2026-12-17T04:37:40.417Z"
+    },
+    {
+      "id": "81a18120-6e96-4938-b927-402baf01b2d8",
+      "name": "Chicken Breast",
+      "cat": "🍗",
+      "status": "have",
+      "updated": "2026-12-17T05:02:03.277Z"
+    },
+    {
+      "id": "8383e537-4036-48a5-9e19-22db40b74d47",
+      "name": "Cuties",
+      "cat": "🍎",
+      "status": "have",
+      "updated": "2026-12-17T05:03:40.376Z"
+    },
+    {
+      "id": "89aaaed7-997a-4998-981b-3ff1d947d83d",
+      "name": "Mini Peppers",
+      "cat": "🥬",
+      "status": "have",
+      "updated": "2026-12-17T05:03:25.817Z"
+    },
+    {
+      "id": "8c95d6ff-8844-450d-a58d-425962247bdf",
+      "name": "Shrimp",
+      "cat": "🍗",
+      "status": "have",
+      "updated": "2026-12-17T04:46:00.068Z"
+    },
+    {
+      "id": "90d130e9-dff8-465b-9861-f3af84e57919",
+      "name": "Walnuts",
+      "cat": "🥫",
+      "status": "have",
+      "updated": "2026-12-17T04:38:06.048Z"
+    },
+    {
+      "id": "92679b31-ae81-4048-a1b9-0631d5c664d8",
+      "name": "Pumpkin Seeds",
+      "cat": "🥫",
+      "status": "have",
+      "updated": "2026-12-17T04:19:09.254Z"
+    },
+    {
+      "id": "97be5c6b-dbe1-444d-92df-1313a56bfaa3",
+      "name": "Broccoli",
+      "cat": "🥬",
+      "status": "out",
+      "updated": "2026-12-17T04:38:48.680Z"
+    },
+    {
+      "id": "9f341a5f-2139-4b17-8cef-fadfc17af8db",
+      "name": "Trout",
+      "cat": "🍗",
+      "status": "have",
+      "updated": "2026-12-17T11:22:51.899Z"
+    },
+    {
+      "id": "a0578acf-05c8-4aa7-ac9e-f15a4767e935",
+      "name": "Tofu",
+      "cat": "🍗",
+      "status": "have",
+      "updated": "2026-12-17T11:22:05.837Z"
+    },
+    {
+      "id": "a2c5b29b-bda1-4c28-88fb-17f359c25500",
+      "name": "Chia Seeds",
+      "cat": "🥫",
+      "status": "have",
+      "updated": "2026-12-17T04:37:36.684Z"
+    },
+    {
+      "id": "ace834bf-c062-49d3-80cc-74dfc3d97416",
+      "name": "Cauliflower",
+      "cat": "🥬",
+      "status": "low",
+      "updated": "2026-12-17T04:39:06.297Z"
+    },
+    {
+      "id": "ae08476e-058e-403a-bbbc-d05a8e1988a1",
+      "name": "Cinnamon",
+      "cat": "🧂",
+      "status": "have",
+      "updated": "2026-12-17T04:17:54.543Z"
+    },
+    {
+      "id": "b81c0085-87bc-4231-a2cc-d8d809b42192",
+      "name": "Carrots",
+      "cat": "🥬",
+      "status": "out",
+      "updated": "2026-12-17T04:42:48.488Z"
+    },
+    {
+      "id": "c1267d40-cdf5-4bee-9e11-2c39795b4c4e",
+      "name": "Flaxseed",
+      "cat": "🥫",
+      "status": "have",
+      "updated": "2026-12-17T04:37:48.258Z"
+    },
+    {
+      "id": "c26c4a90-acca-4d53-bf1a-2fc43dfa17b4",
+      "name": "Russet Potatoes",
+      "cat": "🍞",
+      "status": "have",
+      "updated": "2026-12-17T04:44:30.015Z"
+    },
+    {
+      "id": "c6613f02-5255-423d-b918-3b705053bbe6",
+      "name": "Ground Beef",
+      "cat": "🍗",
+      "status": "out",
+      "updated": "2026-12-17T05:02:32.464Z"
+    },
+    {
+      "id": "d2f481d6-3439-4bf7-88ad-5a6c19c3c4c0",
+      "name": "Lentils",
+      "cat": "🍗",
+      "status": "have",
+      "updated": "2026-12-17T05:01:42.216Z"
+    },
+    {
+      "id": "d6be084c-fce8-4341-982f-f5000e534513",
+      "name": "Cherries",
+      "cat": "🍎",
+      "status": "out",
+      "updated": "2026-12-17T04:37:25.616Z"
+    },
+    {
+      "id": "e530ca3c-626d-4220-9754-fc19aa843cac",
+      "name": "Shiitake Mushrooms",
+      "cat": "🥬",
+      "status": "out",
+      "updated": "2026-12-17T05:03:07.602Z"
+    },
+    {
+      "id": "ff298de5-a1d7-43f9-9965-f6828f5c8390",
+      "name": "Brown Rice",
+      "cat": "🍞",
+      "status": "have",
+      "updated": "2026-12-17T04:43:49.616Z"
     }
   ],
-  "recipes": [],
-  "weeks": {},
+  "recipes": [
+    {
+      "id": "1ab4dabd-cea3-4691-9195-731fbaacbda8",
+      "name": "Nutty Pudding",
+      "cat": "🍳",
+      "cuisine": "🍲",
+      "ingredients": [
+        "Macadamia nuts",
+        "Walnuts",
+        "Brazil Nut",
+        "Chia Seed",
+        "Flaxseed",
+        "Sunflower Seeds",
+        "Cinnamon",
+        "Cocoa Powder",
+        "Blueberries",
+        "Cherries",
+        "Pomegranate Seeds",
+        "Almond Milk"
+      ],
+      "ingredientText": "[Macadamia nuts]\n[Walnuts]\n[Brazil Nut]\n[Chia Seed]\n[Flaxseed]\n[Sunflower Seeds]\n[Cinnamon]\n[Cocoa Powder]\n[Blueberries]\n[Raspberries\n[Cherries]\n[Pomegranate Seeds]\n[Almond Milk]",
+      "steps": [],
+      "updated": "2026-12-17T04:36:58.118Z"
+    },
+    {
+      "id": "492bd47f-dd35-46d8-848b-36b49eef054f",
+      "name": "Yogurt Bowl",
+      "cat": "🍳",
+      "cuisine": "🍲",
+      "ingredients": [
+        "Oatmeal",
+        "Greek Yogurt",
+        "Apples",
+        "Cinnamon",
+        "Honey",
+        "Pumpkin Seeds",
+        "Flax Seeds"
+      ],
+      "ingredientText": "[Oatmeal]\n[Greek Yogurt]\n[Apples]\n[Cinnamon]\n[Honey]\n[Pumpkin Seeds]\n[Flax Seeds]",
+      "steps": [],
+      "updated": "2026-12-17T04:17:24.607Z"
+    }
+  ],
+  "weeks": {
+    "2026-12-13": {
+      "meals": [],
+      "updated": "2026-12-17T04:41:45.143Z"
+    }
+  },
   "checked": []
 }
