@@ -1,10 +1,41 @@
 // Pure helpers shared by the app (and unit tested in tests/lib.test.mjs).
-const CATS = [["🍎", "Fruits"], ["🥬", "Vegetables"], ["🍗", "Protein"], ["🧀", "Dairy"], ["🥫", "Pantry"], ["🍞", "Grains"],
-  ["🧂", "Spices"], ["🧊", "Frozen"], ["🍿", "Snacks"], ["🥤", "Drinks"], ["🧻", "Household"]];
+const CATS = [["🍎", "Fruits"], ["🥬", "Vegetables"], ["🌿", "Herbs"], ["🍗", "Protein"], ["🧀", "Dairy"], ["🥫", "Pantry"], ["🍞", "Grains"],
+  ["🧂", "Spices"], ["🍿", "Snacks"]];
 const DEFAULT_CAT = "🥫";
 const catName = (c) => (CATS.find(([e]) => e === c) || [, ""])[1];
-const STATUS = ["have", "low", "out"];
+const STATUS = ["have", "low", "out", "none"]; // none = Not Needed: kept in the inventory, never on the grocery list
 const nextStatus = (s) => STATUS[(STATUS.indexOf(s) + 1) % STATUS.length];
+const NEEDED = ["low", "out"];
+
+// ---------- in season ----------
+// Months (1-12) each fruit and vegetable is in season, from the In-Season Fruits & Veggies sheet.
+const ALL = "1,2,3,4,5,6,7,8,9,10,11,12";
+const SEASON = Object.fromEntries(Object.entries({
+  Apples: "9,10,11,12", Apricots: "6,7", Artichokes: "3,4,5,6", Asparagus: "3,4,5", Avocados: ALL, Bananas: ALL, Beets: ALL,
+  "Bell Peppers": "6,7,8,9,10,11,12", Blackberries: "4,5,6,7,8", Blueberries: "4,5,6,7,8", Broccoli: "4,5,6,7,8,9,10,11,12",
+  "Brussels Sprouts": "9,10,11,12", Cabbage: "9,10,11,12", Cantaloupes: "6,7,8", Carrots: ALL, Cauliflower: "4,5,6,7,8,9,10,11,12",
+  Celery: "3,4,5,6,7,8,9,10,11,12", Cherries: "7,8,9", Cilantro: "3,4,5,6,7,8,9,10,11,12", Corn: "4,5,6,7,8", Cranberries: "9,10,11,12",
+  Cucumbers: "6,7,8", Eggplant: "7,8,9,10,11,12", Fig: "9,10,11,12", Garlic: ALL, Ginger: ALL, Grapefruits: "1,2,8,9", Grapes: "8,9,10",
+  "Green Beans": "6,7,8", Guava: "6,7,8,9,10,11,12", Kale: "4,5,6,7,8,9,10,11,12", Kiwis: "8,9,10,11,12", Leeks: "3,4,5,6,7,8,9,10,11,12",
+  Lemons: ALL, Lettuce: "3,4,5,6,7,8,9,10,11,12", Limes: ALL, Mangoes: "6,7,8,9,10,11,12", Mushrooms: ALL, Nectarines: "6,7,8,9,10",
+  Onions: ALL, Oranges: "1,2,12", Papayas: "6,7,8,9,10,11,12", Peaches: "6,7,8,9,10", Pears: "9,10,11,12", Peas: "3,4,5,6,7",
+  Persimmons: "8,9,10,11,12", Pineapples: ALL, Plums: "8,9,10,11", Pomegranates: "9,10,11,12", Potatoes: ALL, Radicchio: "9,10,11,12",
+  Radishes: "3,4,5,6,7,8,9,10,11,12", Raspberries: "4,5,6,7,8", Spinach: "3,4,5,6,7,8,9,10,11,12", Squash: "6,7,8",
+  Strawberries: "3,4,5,6,7,8", Tangerines: "1,2,9,10,11,12", Tomatoes: "6,7,8,9,10", Watermelons: "6,7,8", Zucchini: "6,7,8",
+}).map(([k, v]) => [k, v.split(",").map(Number)]));
+// Other names for the same produce.
+const SEASON_ALIAS = { cuties: "Tangerines", clementines: "Tangerines", mandarins: "Tangerines", "mini peppers": "Bell Peppers", "sweet peppers": "Bell Peppers" };
+const singular = (w) => w.replace(/ies$/, "y").replace(/(o|ch|sh|ss|x)es$/, "$1").replace(/s$/, "");
+const words = (s) => norm(s).split(/[^a-z]+/).filter(Boolean).map(singular);
+// The season entry for an item: its own name, an alias, or a related name ("Shiitake Mushrooms" → Mushrooms).
+function seasonOf(name) {
+  const n = norm(name);
+  if (SEASON_ALIAS[n]) return SEASON_ALIAS[n];
+  const w = words(name), has = (k) => { const kw = words(k); return kw.every((x) => w.includes(x)); };
+  return Object.keys(SEASON).filter(has).sort((a, b) => words(b).length - words(a).length)[0] || null;
+}
+// Is the item in season in the given month (any category: potatoes may be filed under Grains)?
+const inSeason = (item, now = new Date()) => !!SEASON[seasonOf(item.name)]?.includes(now.getMonth() + 1);
 const EMPTY = () => ({ items: [], recipes: [], weeks: {}, checked: [] });
 const norm = (s) => String(s).trim().toLowerCase();
 const live = (list) => (list || []).filter((x) => !x.deleted);
@@ -14,7 +45,7 @@ const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate(
 const weekOf = (now = new Date(), offset = 0) => ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + 7 * offset)); // Sunday
 
 const findItem = (items, name) => live(items).find((i) => norm(i.name) === norm(name));
-const inStock = (items, name) => { const i = findItem(items, name); return !!i && i.status !== "out"; };
+const inStock = (items, name) => { const i = findItem(items, name); return !!i && (i.status === "have" || i.status === "low"); };
 
 // [[cat, items sorted by name]] in CATS order; unknown categories go under Pantry.
 function byCat(items) {
@@ -32,7 +63,9 @@ function tagsIn(text) {
 // Names of recipes that use an item.
 const usedIn = (data, item) => live(data.recipes).filter((r) => (r.ingredients || []).some((n) => norm(n) === norm(item.name))).map((r) => r.name);
 
-const groceryItems = (data) => live(data.items).filter((i) => i.status !== "have");
+const groceryItems = (data) => live(data.items).filter((i) => NEEDED.includes(i.status));
+// Inventory: everything except one-off grocery items (added on the list only, gone after shopping).
+const inventoryItems = (data) => live(data.items).filter((i) => !i.oneOff);
 
 // ---------- meals ----------
 const MEAL_CATS = [["🍳", "Breakfast"], ["🥪", "Lunch"], ["🍽️", "Dinner"], ["🍿", "Snack"], ["🥗", "Side"], ["🍰", "Dessert"]];
@@ -114,4 +147,4 @@ function merge(a, b, now = Date.now()) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, CATS, catName, nextStatus, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };
+if (typeof module !== "undefined") module.exports = { tagsIn, usedIn, CATS, catName, nextStatus, inSeason, seasonOf, SEASON, inventoryItems, EMPTY, weekOf, findItem, byCat, groceryItems, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, rankRecipes, groceryText, merge };

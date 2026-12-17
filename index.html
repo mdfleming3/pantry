@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Pantry">
   <meta name="theme-color" content="#212121">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <nav class="tabs">
@@ -31,22 +31,24 @@
       <div class="tags" id="cat-picker">
         <label title="Fruits"><input type="radio" name="cat" value="🍎"><span>🍎</span></label>
         <label title="Vegetables"><input type="radio" name="cat" value="🥬"><span>🥬</span></label>
+        <label title="Herbs"><input type="radio" name="cat" value="🌿"><span>🌿</span></label>
         <label title="Protein"><input type="radio" name="cat" value="🍗"><span>🍗</span></label>
         <label title="Dairy"><input type="radio" name="cat" value="🧀"><span>🧀</span></label>
         <label title="Pantry"><input type="radio" name="cat" value="🥫"><span>🥫</span></label>
         <label title="Grains"><input type="radio" name="cat" value="🍞"><span>🍞</span></label>
         <label title="Spices"><input type="radio" name="cat" value="🧂"><span>🧂</span></label>
-        <label title="Frozen"><input type="radio" name="cat" value="🧊"><span>🧊</span></label>
         <label title="Snacks"><input type="radio" name="cat" value="🍿"><span>🍿</span></label>
-        <label title="Drinks"><input type="radio" name="cat" value="🥤"><span>🥤</span></label>
-        <label title="Household"><input type="radio" name="cat" value="🧻"><span>🧻</span></label>
       </div>
-      <div class="field-label">Status</div>
-      <div class="tags words">
-        <label><input type="radio" name="status" value="have"><span>Have</span></label>
-        <label><input type="radio" name="status" value="low"><span>Low</span></label>
-        <label><input type="radio" name="status" value="out"><span>Out</span></label>
+      <div id="status-field">
+        <div class="field-label">Status</div>
+        <div class="tags words">
+          <label><input type="radio" name="status" value="have"><span>Have</span></label>
+          <label><input type="radio" name="status" value="low"><span>Low</span></label>
+          <label><input type="radio" name="status" value="out"><span>Out</span></label>
+          <label><input type="radio" name="status" value="none"><span>Not Needed</span></label>
+        </div>
       </div>
+      <label class="check" id="inv-field"><input type="checkbox" name="inv"><span>Also add to inventory<small>Unticked, it drops off the list once you're done shopping.</small></span></label>
       <div class="actions">
         <button type="button" class="btn btn-danger" id="item-delete">Delete</button>
         <span class="spacer"></span>
@@ -139,7 +141,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="lib.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

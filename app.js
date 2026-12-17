@@ -66,7 +66,8 @@ async function sync() {
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const statusEl = $("#status");
-const LABEL = { have: "Have", low: "Low", out: "Out" };
+const LABEL = { have: "Have", low: "Low", out: "Out", none: "Not Needed" };
+const title = (i) => (inSeason(i) ? `${i.name} 🌱` : i.name); // 🌱 = in season this month
 const VIEWS = { "": renderMeals, inventory: renderInventory, list: renderGrocery };
 
 function setStatus(msg, isError = false) {
@@ -112,13 +113,13 @@ function checkbox(checked, label, onChange) {
 
 // ---------- Inventory ----------
 function renderInventory(root) {
-  const groups = byCat(live(db.items));
+  const groups = byCat(inventoryItems(db));
   if (!groups.length) return root.append(empty("Your pantry is empty. Tap + to add an item."));
   for (const [cat, items] of groups) {
     const card = el("div", { className: "card" }, ...items.map((i) => {
       const pill = el("button", { type: "button", className: `pill ${i.status}`, textContent: LABEL[i.status] });
       pill.addEventListener("click", () => change((d) => { const x = d.items.find((y) => y.id === i.id); x.status = nextStatus(x.status); x.updated = stamp(); }));
-      return el("article", { className: "task" }, ...row(i.name, "", () => openItem(i), pill));
+      return el("article", { className: "task" + (i.status === "none" ? " idle" : "") }, ...row(title(i), "", () => openItem(i), pill));
     }));
     root.append(collapsible(`${cat} ${catName(cat)}`, items.length, card, `pantry.${cat}Closed`));
   }
@@ -127,7 +128,9 @@ function renderInventory(root) {
 // ---------- Grocery ----------
 function renderGrocery(root) {
   const need = groceryItems(db);
-  if (!need.length) return root.append(empty("Nothing to buy. Items marked Low or Out show up here."));
+  const add = el("button", { type: "button", className: "btn chip", textContent: "+ Add item" });
+  add.addEventListener("click", () => openItem(null, true));
+  if (!need.length) return root.append(el("div", { className: "toolbar" }, add), empty("Nothing to buy. Items marked Low or Out show up here."));
   const checked = new Set(db.checked.filter((id) => need.some((i) => i.id === id)));
   const copy = el("button", { type: "button", className: "btn chip", textContent: "Copy as text" });
   copy.addEventListener("click", async () => {
@@ -136,17 +139,18 @@ function renderGrocery(root) {
   });
   const done = el("button", { type: "button", className: "btn btn-primary chip", textContent: `Done shopping (${checked.size})`, disabled: !checked.size });
   done.addEventListener("click", () => change((d) => {
-    for (const x of d.items) if (checked.has(x.id)) Object.assign(x, { status: "have", updated: stamp() });
+    // Bought: inventory items become Have; one-off items are done and drop off.
+    for (const x of d.items) if (checked.has(x.id)) Object.assign(x, x.oneOff ? { deleted: true } : { status: "have" }, { updated: stamp() });
     d.checked = []; d.checkedAt = stamp();
   }));
-  root.append(el("div", { className: "toolbar" }, copy, el("span", { className: "spacer" }), done));
+  root.append(el("div", { className: "toolbar" }, add, copy, el("span", { className: "spacer" }), done));
   for (const [cat, items] of byCat(need)) {
     root.append(collapsible(`${cat} ${catName(cat)}`, items.length, el("div", { className: "card" }, ...items.map((i) => {
       const cb = checkbox(checked.has(i.id), `Got ${i.name}`, (on) => change((d) => {
         d.checked = on ? [...new Set([...d.checked, i.id])] : d.checked.filter((x) => x !== i.id);
         d.checkedAt = stamp();
       }));
-      return el("article", { className: "task" + (checked.has(i.id) ? " done" : "") }, cb, ...row(i.name, [LABEL[i.status], usedIn(db, i).join(", ")].filter(Boolean).join(" · for "), () => openItem(i)));
+      return el("article", { className: "task" + (checked.has(i.id) ? " done" : "") }, cb, ...row(title(i), [i.oneOff ? "One-off" : LABEL[i.status], usedIn(db, i).join(", ")].filter(Boolean).join(" · for "), () => openItem(i)));
     })), `pantry.list${cat}Closed`));
   }
 }
@@ -293,13 +297,19 @@ $("#rv-edit").addEventListener("click", () => { viewDialog.close(); openRecipe(v
 
 // ---------- item sheet ----------
 const itemDialog = $("#item-dialog"), itemForm = $("#item-form"), fi = itemForm.elements;
-let editingItem = null;
-function openItem(i) {
+// Grocery mode: adding from the Grocery list, or editing a one-off. It goes on the list as Out; "Also add to inventory"
+// decides whether it stays after shopping (unticked = a one-off that drops off once bought).
+let editingItem = null, groceryMode = false;
+function openItem(i, grocery = false) {
   editingItem = i?.id || null;
+  groceryMode = grocery || !!i?.oneOff;
   itemForm.reset();
   fi.name.value = i?.name || "";
   for (const r of fi.cat) r.checked = !!i && r.value === i.cat;
   for (const r of fi.status) r.checked = r.value === (i?.status || "have");
+  $("#status-field").hidden = groceryMode;
+  $("#inv-field").hidden = !groceryMode;
+  fi.inv.checked = false;
   $("#item-delete").hidden = !i;
   itemDialog.showModal();
   if (!i && !phone.matches) fi.name.focus();
@@ -309,9 +319,12 @@ itemForm.addEventListener("submit", (e) => {
   const name = fi.name.value.trim();
   if (!name) return;
   const data = { name, cat: fi.cat.value || DEFAULT_CAT, status: fi.status.value || "have", updated: stamp() };
+  if (groceryMode) Object.assign(data, { status: "out", oneOff: fi.inv.checked ? undefined : true });
   itemDialog.close();
   change((d) => {
     const x = editingItem ? d.items.find((y) => y.id === editingItem) : findItem(d.items, name); // adding a name you have updates it
+    if (x && !x.oneOff && groceryMode) data.oneOff = undefined; // already in the inventory: just put it on the list
+    if (x && !fi.cat.value) data.cat = x.cat; // no category picked: keep the one it has
     if (x) Object.assign(x, data); else d.items.push({ id: crypto.randomUUID(), ...data });
   });
 });
@@ -360,9 +373,13 @@ tagBtn.addEventListener("click", () => {
   t.focus();
   showTags();
 });
-// Tagged ingredients you don't have go on the grocery list (new ones are added to the pantry as Out).
+// Tagged ingredients you don't have go on the grocery list (new ones are added to the pantry as Out; Not Needed ones become Out).
 function addMissing(d, names) {
-  for (const name of names) if (!findItem(d.items, name)) d.items.push({ id: crypto.randomUUID(), name, cat: DEFAULT_CAT, status: "out", updated: stamp() });
+  for (const name of names) {
+    const x = findItem(d.items, name);
+    if (!x) d.items.push({ id: crypto.randomUUID(), name, cat: DEFAULT_CAT, status: "out", updated: stamp() });
+    else if (x.status === "none") Object.assign(x, { status: "out", updated: stamp() });
+  }
 }
 recipeForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -396,7 +413,7 @@ for (const d of [itemDialog, recipeDialog, viewDialog, pickDialog, settingsDialo
   d.addEventListener("pointerdown", (e) => { downOutside = e.target === d && outside(e); });
   d.addEventListener("click", (e) => { if (downOutside && e.target === d && outside(e)) d.close(); downOutside = false; });
 }
-$("#add-btn").addEventListener("click", () => openItem(null));
+$("#add-btn").addEventListener("click", () => openItem(null, currentView() === "list")); // on Grocery, + adds to the list
 
 // ---------- settings ----------
 function openSettings() {

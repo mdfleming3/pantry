@@ -1,10 +1,26 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { tagsIn, usedIn, nextStatus, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
+const { tagsIn, usedIn, nextStatus, inSeason, seasonOf, inventoryItems, merge, rankRecipes, groceryItems, groceryText, byCat, planEntries, parseSteps, recipeParts, byMeal, byCuisine, slotOf, weekOf, EMPTY } = createRequire(import.meta.url)("../lib.js");
 
 assert.equal(nextStatus("have"), "low");
 assert.equal(nextStatus("low"), "out");
-assert.equal(nextStatus("out"), "have");
+assert.equal(nextStatus("out"), "none");
+assert.equal(nextStatus("none"), "have");
+
+// in season: own name, plural/singular, related names and aliases
+const dec = new Date(2026, 11, 17), jul = new Date(2026, 6, 1);
+assert.equal(seasonOf("Shiitake Mushrooms"), "Mushrooms");
+assert.equal(seasonOf("Cuties"), "Tangerines");
+assert.equal(seasonOf("Mini Peppers"), "Bell Peppers");
+assert.equal(seasonOf("Pomegranate Seeds"), "Pomegranates");
+assert.equal(seasonOf("tomato"), "Tomatoes");
+assert.equal(seasonOf("Chickpeas"), null);
+assert.equal(seasonOf("Black Beans"), null);
+assert.ok(inSeason({ name: "Apples", cat: "🍎" }, dec));
+assert.ok(!inSeason({ name: "Apples", cat: "🍎" }, jul));
+assert.ok(inSeason({ name: "Cilantro", cat: "🌿" }, dec));
+assert.ok(inSeason({ name: "Russet Potatoes", cat: "🍞" }, dec));
+assert.ok(!inSeason({ name: "Strawberries", cat: "🍎" }, dec));
 
 // merge: newest `updated` wins per id; tombstones beat older edits; adds from both sides survive
 const now = Date.parse("2026-12-16T12:00:00Z");
@@ -31,6 +47,10 @@ assert.deepEqual(p.checked, []);
 
 // grocery: Low and Out only, grouped by category order
 const data = { ...EMPTY(), items: [I("milk", "low", "t", { cat: "🧀" }), I("kale", "out", "t"), I("eggs", "have", "t"), I("gone", "out", "t", { deleted: true })] };
+data.items.push(I("skip", "none", "t"), I("candles", "out", "t", { oneOff: true }));
+assert.deepEqual(groceryItems(data).map((i) => i.id).sort(), ["candles", "kale", "milk"]); // Not Needed stays off
+assert.ok(!inventoryItems(data).some((i) => i.id === "candles")); // one-offs live on the list only
+data.items = data.items.filter((i) => !["skip", "candles"].includes(i.id));
 assert.deepEqual(groceryItems(data).map((i) => i.id).sort(), ["kale", "milk"]);
 assert.deepEqual(byCat(groceryItems(data)).map(([c]) => c), ["🥬", "🧀"]);
 assert.equal(groceryText(data), "🥬 Vegetables\n- kale\n\n🧀 Dairy\n- milk (low)");
