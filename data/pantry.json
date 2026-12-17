@@ -177,6 +177,13 @@
       "updated": "2026-12-17T04:18:31.751Z"
     },
     {
+      "id": "60a3caa6-4d3a-4b67-b4c6-2d1820ae4f71",
+      "name": "Sesame Oil",
+      "cat": "🥫",
+      "status": "out",
+      "updated": "2026-12-17T16:53:57.394Z"
+    },
+    {
       "id": "60a8f97f-ee0e-433d-ab52-d78ab721ba8a",
       "name": "Sourdough Bread",
       "cat": "🥔",
@@ -373,11 +380,25 @@
       "updated": "2026-12-17T16:43:52.000Z"
     },
     {
+      "id": "9687cc57-cff5-4d36-b184-6966fe4475c3",
+      "name": "Green Onions",
+      "cat": "🥫",
+      "status": "out",
+      "updated": "2026-12-17T16:53:57.395Z"
+    },
+    {
       "id": "97be5c6b-dbe1-444d-92df-1313a56bfaa3",
       "name": "Broccoli",
       "cat": "🥬",
       "status": "out",
       "updated": "2026-12-17T04:38:48.680Z"
+    },
+    {
+      "id": "9b685784-2e0e-4cce-9869-58bb1e720cf5",
+      "name": "Rice Vinegar",
+      "cat": "🥫",
+      "status": "out",
+      "updated": "2026-12-17T16:53:57.394Z"
     },
     {
       "id": "9d692797-eae8-4a18-a22e-59f3921f2bb4",
@@ -598,6 +619,13 @@
       "updated": "2026-12-17T16:22:09.000Z"
     },
     {
+      "id": "e143f32f-f40f-4cf2-b811-0ddf9534b21c",
+      "name": "Sesame Seeds",
+      "cat": "🥫",
+      "status": "out",
+      "updated": "2026-12-17T16:53:57.394Z"
+    },
+    {
       "id": "e530ca3c-626d-4220-9754-fc19aa843cac",
       "name": "Shiitake Mushrooms",
       "cat": "🥬",
@@ -617,6 +645,13 @@
       "cat": "🥬",
       "status": "out",
       "updated": "2026-12-17T16:28:20.138Z"
+    },
+    {
+      "id": "ec2874ce-11b4-41af-99b0-eeca851c0546",
+      "name": "Corn Starch",
+      "cat": "🥫",
+      "status": "out",
+      "updated": "2026-12-17T16:53:57.395Z"
     },
     {
       "id": "effcf19e-eb5d-4b40-a879-113aa8ab8e5e",
@@ -677,6 +712,26 @@
       "ingredientText": "[Macadamia nuts]\n[Walnuts]\n[Brazil Nut]\n[Chia Seed]\n[Flaxseed]\n[Sunflower Seeds]\n[Cinnamon]\n[Cocoa Powder]\n[Blueberries]\n[Raspberries\n[Cherries]\n[Pomegranate Seeds]\n[Almond Milk]",
       "steps": [],
       "updated": "2026-12-17T04:36:58.118Z"
+    },
+    {
+      "id": "1fbf0b90-a5c4-4f7a-b16c-40f107bfe97c",
+      "name": "General Tso's Tofu",
+      "cat": "🍽️",
+      "cuisine": "🥢",
+      "ingredients": [
+        "Rice Vinegar",
+        "Sesame Oil",
+        "Brown Rice",
+        "Sesame Seeds",
+        "Green Onions",
+        "Tofu",
+        "Corn Starch"
+      ],
+      "ingredientText": "[Rice Vinegar]\n[Sesame Oil]\n[Brown Rice]\n[Sesame Seeds]\n[Green Onions]\n[Tofu]\n[Corn Starch]",
+      "steps": [
+        "TBD"
+      ],
+      "updated": "2026-12-17T16:53:57.393Z"
     },
     {
       "id": "492bd47f-dd35-46d8-848b-36b49eef054f",
