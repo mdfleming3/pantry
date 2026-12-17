@@ -2052,6 +2052,18 @@
       "updated": "2026-12-17T17:31:12.310Z"
     },
     {
+      "id": "30638ecb-073d-41c8-bc36-adcf112b234b",
+      "name": "Bananas",
+      "cat": "🍿",
+      "cuisine": "🍲",
+      "ingredients": [
+        "Bananas"
+      ],
+      "ingredientText": "[Bananas]",
+      "steps": [],
+      "updated": "2026-12-17T17:54:23.465Z"
+    },
+    {
       "id": "32e0172a-36fa-4c2f-b5e0-7dc6faae2f20",
       "name": "Mediterranean Dressing",
       "cat": "🥗",
@@ -3140,9 +3152,14 @@
           "special": "out",
           "day": 6,
           "meal": "🍽️"
+        },
+        {
+          "id": "30638ecb-073d-41c8-bc36-adcf112b234b",
+          "day": 6,
+          "meal": "🍿"
         }
       ],
-      "updated": "2026-12-17T17:51:25.870Z"
+      "updated": "2026-12-17T17:54:23.483Z"
     },
     "2026-12-20": {
       "meals": [
