@@ -3250,9 +3250,16 @@
           ],
           "day": 6,
           "meal": "🍳"
+        },
+        {
+          "items": [
+            "Macadamia nuts"
+          ],
+          "day": 6,
+          "meal": "🍳"
         }
       ],
-      "updated": "2026-12-18T19:31:40.716Z"
+      "updated": "2026-12-18T19:31:51.421Z"
     }
   },
   "checked": [],
