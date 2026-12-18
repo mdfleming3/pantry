@@ -3245,21 +3245,13 @@
         },
         {
           "items": [
-            "Apples",
-            "Oatmeal"
-          ],
-          "day": 6,
-          "meal": "🍳"
-        },
-        {
-          "items": [
             "Macadamia nuts"
           ],
           "day": 6,
           "meal": "🍳"
         }
       ],
-      "updated": "2026-12-18T19:31:51.421Z"
+      "updated": "2026-12-18T19:31:54.522Z"
     }
   },
   "checked": [],
